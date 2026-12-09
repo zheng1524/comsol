@@ -1,0 +1,8 @@
+.venv*/
+__pycache__/
+*.pyc
+*.class
+*.mph
+*.mph.*
+*.log
+rerun/

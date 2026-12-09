@@ -1,0 +1,13 @@
+{
+  "version": "rod-1", "units": "SI", "parameter_source": "Exploratory assumptions for all geometry, material, mounting, field and constraint parameters. Standard gravity approximated as 9.81 m/s^2. No measured robot data.",
+  "L": 0.04, "W": 0.008, "H": 0.003, "shell": 0.0002,
+  "E_gel": 300000, "rho_gel": 1050, "E_shell": 400000, "rho_shell": 1120,
+  "w_mag": 0.003, "h_mean": 0.0012, "h_span": 0.0008, "E_mag": 4000000, "rho_mag": 2700,
+  "Mr": 90000, "B": 0.04, "g": 9.81, "center": 0.026, "margin": 0.001, "gap": 0.001,
+  "modules": [
+    {"name": "battery", "length": 0.007, "width": 0.003, "height": 0.0015, "density": 2600, "E": 20000000},
+    {"name": "pcb", "length": 0.005, "width": 0.003, "height": 0.001, "density": 1950, "E": 80000000}
+  ],
+  "N": 96, "fractions": [0, 0.25, 0.5, 0.75, 1], "tol": 1e-10, "max_newton": 24,
+  "sag_limit": 0.345, "strain_limit": 0.08
+}

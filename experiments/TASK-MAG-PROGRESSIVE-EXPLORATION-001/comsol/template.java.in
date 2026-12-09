@@ -1,0 +1,83 @@
+import com.comsol.model.*;
+import com.comsol.model.physics.*;
+import com.comsol.model.util.*;
+
+public class CLASSNAME {
+    static long clock=System.nanoTime();
+    static void mark(String phase) {
+        long now=System.nanoTime();
+        System.out.println("PHASE "+phase+" "+(now-clock)*1e-9);
+        clock=now;
+    }
+    public static Model run() {
+        Model m=ModelUtil.create("BeamModel");
+        m.param().set("ramp","0");
+        m.param().set("Bstar","FIELD[T]");
+        m.param().set("Mr","MAGNETIZATION[A/m]");
+        m.component().create("c",true);
+        m.component("c").geom().create("g",2);
+        double[] xpos=new double[]{VERTICES};
+        m.component("c").geom("g").create("outline","Polygon");
+        m.component("c").geom("g").feature("outline").set("type","open");
+        m.component("c").geom("g").feature("outline").set("x",xpos);
+        m.component("c").geom("g").feature("outline").set("y",new double[xpos.length]);
+        m.component("c").geom("g").run();
+        double[][] points=m.component("c").geom("g").getVertexCoord();
+        int root=0,tip=0;
+        for(int j=0;j<points[0].length;j++) {
+            if(Math.abs(points[0][j])<1e-10) root=j+1;
+            if(Math.abs(points[0][j]-xpos[xpos.length-1])<1e-10) tip=j+1;
+        }
+        if(root==0 || tip==0) throw new IllegalArgumentException("Missing beam endpoint");
+        m.component("c").variable().create("section");
+        SECTION_VARIABLES
+        m.component("c").physics().create("b","HermitianBeam","g");
+        Physics b=m.component("c").physics("b");
+        b.selection().all();
+        b.feature("emm1").set("E_mat","userdef");
+        b.feature("emm1").set("E","EAsec/Asec");
+        b.feature("emm1").set("nu_mat","userdef");
+        b.feature("emm1").set("nu","0.3");
+        b.feature("emm1").set("rho_mat","userdef");
+        b.feature("emm1").set("rho","masslin/Asec");
+        b.feature("csd1").set("CrossSectionDefinition","UserDefined");
+        b.feature("csd1").set("area","Asec");
+        b.feature("csd1").set("Izz","EIsec*Asec/EAsec");
+        b.create("fix","Fixed",0);
+        b.feature("fix").selection().set(root);
+        b.create("load","EdgeLoad",1);
+        b.feature("load").selection().all();
+        b.feature("load").set("LoadTypeForce","ForceLength");
+        b.feature("load").set("FeperLength",new String[]{"0","-masslin*GRAVITY[m/s^2]*min(1,1+ramp)","0"});
+        b.feature("load").set("MeperLengthB","Mr*Amag*Bstar*max(0,ramp)*cos(thZ)");
+        m.component("c").mesh().create("mesh");
+        m.component("c").mesh("mesh").create("size1","Size");
+        m.component("c").mesh("mesh").feature("size1").set("custom","on");
+        m.component("c").mesh("mesh").feature("size1").set("hmaxactive","on");
+        m.component("c").mesh("mesh").feature("size1").set("hmax",0.00020);
+        m.component("c").mesh("mesh").create("edges","Edge");
+        m.component("c").mesh("mesh").feature("edges").selection().geom("g",1);
+        m.component("c").mesh("mesh").feature("edges").selection().all();
+        mark("create_s");
+        m.component("c").mesh("mesh").run();
+        mark("mesh_s");
+        m.study().create("std");
+        m.study("std").create("stat","Stationary");
+        m.study("std").feature("stat").set("geometricNonlinearity","on");
+        m.study("std").feature("stat").set("useparam","on");
+        m.study("std").feature("stat").set("pname",new String[]{"ramp"});
+        m.study("std").feature("stat").set("plistarr",new String[]{"range(-1,0.05,1)"});
+        m.study("std").feature("stat").set("punit",new String[]{""});
+        m.study("std").run();
+        mark("solve_s");
+        m.result().numerical().create("tip","EvalPoint");
+        m.result().numerical("tip").selection().set(tip);
+        m.result().numerical("tip").set("expr",new String[]{"ramp","u","v"});
+        double[][] vals=m.result().numerical("tip").getReal();
+        for(int j=0;j<vals[0].length;j++)
+            System.out.println("BEAM_TIP "+vals[0][j]+" "+vals[1][j]+" "+vals[2][j]);
+        mark("extract_s");
+        return m;
+    }
+    public static void main(String[] args) {run();}
+}

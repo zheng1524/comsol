@@ -1,0 +1,360 @@
+{
+  "config": {
+    "version": "rod-1",
+    "units": "SI",
+    "parameter_source": "Exploratory assumptions for all geometry, material, mounting, field and constraint parameters. Standard gravity approximated as 9.81 m/s^2. No measured robot data.",
+    "L": 0.04,
+    "W": 0.008,
+    "H": 0.003,
+    "shell": 0.0002,
+    "E_gel": 300000,
+    "rho_gel": 1050,
+    "E_shell": 400000,
+    "rho_shell": 1120,
+    "w_mag": 0.003,
+    "h_mean": 0.0012,
+    "h_span": 0.0008,
+    "E_mag": 4000000,
+    "rho_mag": 2700,
+    "Mr": 90000,
+    "B": 0.04,
+    "g": 9.81,
+    "center": 0.026,
+    "margin": 0.001,
+    "gap": 0.001,
+    "modules": [
+      {
+        "name": "battery",
+        "length": 0.007,
+        "width": 0.003,
+        "height": 0.0015,
+        "density": 2600,
+        "E": 20000000
+      },
+      {
+        "name": "pcb",
+        "length": 0.005,
+        "width": 0.003,
+        "height": 0.001,
+        "density": 1950,
+        "E": 80000000
+      }
+    ],
+    "N": 96,
+    "fractions": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "tol": 1e-10,
+    "max_newton": 24,
+    "sag_limit": 0.55,
+    "strain_limit": 0.12
+  },
+  "records": [
+    {
+      "x": [
+        0,
+        0
+      ],
+      "status": "ok",
+      "reason": "",
+      "feasible": true,
+      "loads": [
+        {
+          "iterations": 3,
+          "residual": 1.5635659433854698e-11,
+          "converged": true,
+          "fraction": 0
+        },
+        {
+          "iterations": 3,
+          "residual": 7.577272143066693e-15,
+          "converged": true,
+          "fraction": 0.25
+        },
+        {
+          "iterations": 3,
+          "residual": 1.7898703352781098e-13,
+          "converged": true,
+          "fraction": 0.5
+        },
+        {
+          "iterations": 3,
+          "residual": 4.280017312785489e-12,
+          "converged": true,
+          "fraction": 0.75
+        },
+        {
+          "iterations": 3,
+          "residual": 2.5925823987638097e-12,
+          "converged": true,
+          "fraction": 1
+        }
+      ],
+      "J": 0.40792266122407833,
+      "h": [
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012,
+        0.0012
+      ],
+      "centers": [
+        0.023203947368421053,
+        0.033828947368421056
+      ],
+      "module_masses": [
+        8.190000000000001e-05,
+        2.9250000000000003e-05
+      ],
+      "d": 0.010625,
+      "volume": 1.4400000000000002e-07,
+      "mass": 0.001319797,
+      "tip_off": -0.012170848357565621,
+      "curvature_off": 32.4356058572276,
+      "sag": 0.3042712089391405,
+      "tip_on": 0.016316906448963133,
+      "curvature_on": 28.444472053058863,
+      "delta": 0.028487754806528754,
+      "strain": 0.0486534087858414,
+      "constraints": [
+        -0.24572879106085954,
+        -0.0713465912141586
+      ],
+      "solve_s": 0.004937100002280204
+    },
+    {
+      "x": [
+        0,
+        -0.9
+      ],
+      "status": "ok",
+      "reason": "",
+      "feasible": true,
+      "loads": [
+        {
+          "iterations": 4,
+          "residual": 2.646494134950217e-14,
+          "converged": true,
+          "fraction": 0
+        },
+        {
+          "iterations": 3,
+          "residual": 5.384581669432009e-15,
+          "converged": true,
+          "fraction": 0.25
+        },
+        {
+          "iterations": 4,
+          "residual": 1.5903944827755367e-14,
+          "converged": true,
+          "fraction": 0.5
+        },
+        {
+          "iterations": 4,
+          "residual": 2.9976021664879227e-14,
+          "converged": true,
+          "fraction": 0.75
+        },
+        {
+          "iterations": 3,
+          "residual": 1.0382313064827287e-11,
+          "converged": true,
+          "fraction": 1
+        }
+      ],
+      "J": 0.4930005712878993,
+      "h": [
+        0.00047999999999999985,
+        0.00047999999999999985,
+        0.00047999999999999985,
+        0.00047999999999999985,
+        0.0019199999999999998,
+        0.0019199999999999998,
+        0.0019199999999999998,
+        0.0019199999999999998
+      ],
+      "centers": [
+        0.023203947368421053,
+        0.033828947368421056
+      ],
+      "module_masses": [
+        8.190000000000001e-05,
+        2.9250000000000003e-05
+      ],
+      "d": 0.010625,
+      "volume": 1.44e-07,
+      "mass": 0.001319797,
+      "tip_off": -0.015265738085237401,
+      "curvature_off": 41.28170081794392,
+      "sag": 0.38164345213093503,
+      "tip_on": 0.019720022851515973,
+      "curvature_on": 40.077638169969894,
+      "delta": 0.034985760936753374,
+      "strain": 0.06192255122691588,
+      "constraints": [
+        -0.168356547869065,
+        -0.058077448773084114
+      ],
+      "solve_s": 0.004063199998199707
+    },
+    {
+      "x": [
+        0,
+        0.9
+      ],
+      "status": "ok",
+      "reason": "",
+      "feasible": true,
+      "loads": [
+        {
+          "iterations": 3,
+          "residual": 1.3739009929736312e-14,
+          "converged": true,
+          "fraction": 0
+        },
+        {
+          "iterations": 3,
+          "residual": 3.191891195797325e-15,
+          "converged": true,
+          "fraction": 0.25
+        },
+        {
+          "iterations": 3,
+          "residual": 2.0816681711721685e-15,
+          "converged": true,
+          "fraction": 0.5
+        },
+        {
+          "iterations": 3,
+          "residual": 5.8494875609937935e-15,
+          "converged": true,
+          "fraction": 0.75
+        },
+        {
+          "iterations": 3,
+          "residual": 1.5307199952019346e-14,
+          "converged": true,
+          "fraction": 1
+        }
+      ],
+      "J": 0.22108431069730933,
+      "h": [
+        0.0019199999999999998,
+        0.0019199999999999998,
+        0.0019199999999999998,
+        0.0019199999999999998,
+        0.00047999999999999985,
+        0.00047999999999999985,
+        0.00047999999999999985,
+        0.00047999999999999985
+      ],
+      "centers": [
+        0.023203947368421053,
+        0.033828947368421056
+      ],
+      "module_masses": [
+        8.190000000000001e-05,
+        2.9250000000000003e-05
+      ],
+      "d": 0.010625,
+      "volume": 1.4400000000000002e-07,
+      "mass": 0.001319797,
+      "tip_off": -0.007372635410706722,
+      "curvature_off": 19.177597271426535,
+      "sag": 0.18431588526766804,
+      "tip_on": 0.008843372427892373,
+      "curvature_on": 20.77265783532239,
+      "delta": 0.016216007838599094,
+      "strain": 0.03115898675298359,
+      "constraints": [
+        -0.365684114732332,
+        -0.0888410132470164
+      ],
+      "solve_s": 0.004553899998427369
+    },
+    {
+      "x": [
+        1,
+        -0.5,
+        -0.3,
+        0.7
+      ],
+      "status": "ok",
+      "reason": "",
+      "feasible": true,
+      "loads": [
+        {
+          "iterations": 4,
+          "residual": 1.7111312367035225e-14,
+          "converged": true,
+          "fraction": 0
+        },
+        {
+          "iterations": 3,
+          "residual": 1.0533240946131173e-14,
+          "converged": true,
+          "fraction": 0.25
+        },
+        {
+          "iterations": 3,
+          "residual": 1.166371166316793e-11,
+          "converged": true,
+          "fraction": 0.5
+        },
+        {
+          "iterations": 3,
+          "residual": 5.5736970594466584e-11,
+          "converged": true,
+          "fraction": 0.75
+        },
+        {
+          "iterations": 3,
+          "residual": 7.593536910377452e-12,
+          "converged": true,
+          "fraction": 1
+        }
+      ],
+      "J": 0.47506164045217353,
+      "h": [
+        0.0006799999999999999,
+        0.0006799999999999999,
+        0.0009199999999999999,
+        0.0009199999999999999,
+        0.00188,
+        0.00188,
+        0.0013199999999999998,
+        0.0013199999999999998
+      ],
+      "centers": [
+        0.02225,
+        0.0365
+      ],
+      "module_masses": [
+        8.190000000000001e-05,
+        2.9250000000000003e-05
+      ],
+      "d": 0.014250000000000002,
+      "volume": 1.44e-07,
+      "mass": 0.0013197970000000002,
+      "tip_off": -0.014225998494866611,
+      "curvature_off": 39.43406332285409,
+      "sag": 0.3556499623716653,
+      "tip_on": 0.019002465618086942,
+      "curvature_on": 35.176339854200876,
+      "delta": 0.033228464112953555,
+      "strain": 0.05915109498428113,
+      "constraints": [
+        -0.19435003762833475,
+        -0.060848905015718865
+      ],
+      "solve_s": 0.003492800002277363
+    }
+  ]
+}

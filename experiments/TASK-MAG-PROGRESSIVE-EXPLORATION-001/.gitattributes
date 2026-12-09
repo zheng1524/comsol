@@ -1,0 +1,5 @@
+# The run manifest fingerprints the bytes of these two source files.
+src/beam.py text eol=lf
+src/compare.py text eol=lf
+*.mph binary
+*.png binary

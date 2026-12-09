@@ -1,0 +1,13 @@
+{
+  "run": "progressive-11.jsonl",
+  "designs": 200,
+  "identical_except": [
+    "solve_s",
+    "optimizer_s",
+    "wall_s"
+  ],
+  "replay_exact": true,
+  "resume_from_complete_rows": 99,
+  "partial_bytes": 19,
+  "resume_exact": true
+}

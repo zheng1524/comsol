@@ -1,0 +1,59 @@
+import com.comsol.model.*;
+import com.comsol.model.util.*;
+public class CLASSNAME {
+    static long previous=System.nanoTime();
+    static void mark(String name) {
+        long t=System.nanoTime();
+        System.out.println("PHASE "+name+" "+(t-previous)*1e-9);
+        previous=t;
+    }
+    public static Model run() {
+        Model m=ModelUtil.create("Elastica");
+        m.param().set("ramp","0");
+        m.param().set("Bref","FIELD[T]");
+        m.param().set("Mr","MAGNETIZATION[A/m]");
+        m.param().set("Kref","1e-5[N*m^2]");
+        m.component().create("c",true);
+        m.component("c").geom().create("g",1);
+        m.component("c").geom("g").create("iv","Interval");
+        m.component("c").geom("g").feature("iv").set("p",new double[]{VERTICES});
+        m.component("c").geom("g").run();
+        m.component("c").variable().create("section");
+        SECTION_VARIABLES
+        m.component("c").physics().create("ang","CoefficientFormPDE","g");
+        m.component("c").physics("ang").feature("cfeq1").set("c","EIsec/Kref");
+        m.component("c").physics("ang").feature("cfeq1").set("a","0");
+        m.component("c").physics("ang").feature("cfeq1").set("f","(Mr*Amag*Bref*ramp-Wtail)*cos(u)/Kref");
+        m.component("c").physics("ang").create("root","DirichletBoundary",0);
+        m.component("c").physics("ang").feature("root").selection().set(1);
+        m.component("c").physics("ang").feature("root").set("r","0");
+        m.component("c").mesh().create("me");
+        m.component("c").mesh("me").create("size1","Size");
+        m.component("c").mesh("me").feature("size1").set("custom","on");
+        m.component("c").mesh("me").feature("size1").set("hmaxactive","on");
+        m.component("c").mesh("me").feature("size1").set("hmax",0.0002);
+        m.component("c").mesh("me").create("edge","Edge");
+        m.component("c").mesh("me").feature("edge").selection().geom("g",1);
+        m.component("c").mesh("me").feature("edge").selection().all();
+        mark("create_s");
+        m.component("c").mesh("me").run();
+        mark("mesh_s");
+        m.study().create("std");
+        m.study("std").create("stat","Stationary");
+        m.study("std").feature("stat").set("useparam","on");
+        m.study("std").feature("stat").set("pname",new String[]{"ramp"});
+        m.study("std").feature("stat").set("plistarr",new String[]{"0 0.25 0.5 0.75 1"});
+        m.study("std").feature("stat").set("punit",new String[]{""});
+        m.study("std").run();
+        mark("solve_s");
+        m.result().numerical().create("int","IntLine");
+        m.result().numerical("int").selection().all();
+        m.result().numerical("int").set("expr", new String[]{"ramp/Lbeam","cos(u)-1","sin(u)"});
+        double[][] values=m.result().numerical("int").getReal();
+        for(int j=0;j<values[0].length;j++)
+            System.out.println("BEAM_TIP "+(Math.rint(values[0][j]*100)/100)+" "+values[1][j]+" "+values[2][j]);
+        mark("extract_s");
+        return m;
+    }
+    public static void main(String[] args) {run();}
+}
