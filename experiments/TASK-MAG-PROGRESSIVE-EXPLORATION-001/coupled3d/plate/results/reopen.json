@@ -1,0 +1,21 @@
+{
+  "input": "solved_Coupled.mph",
+  "output": "reopened.mph",
+  "batch_s": 35.74010879999696,
+  "solution_parts_sha256": {
+    "solution1.mphbin": "9214169b9b0f18158cb7310c40f50dbac5eea30f00a7c628d6752bf3cb3c5968",
+    "solution2.mphbin": "7d4140ba4c6a031aa060c25f86fedc85c5096bec755cab582fcfd7c9ec5be8bb",
+    "solution3.mphbin": "93d2cdcca963644cb743c6f51582307528f5e907238087d1d51d74d4413f7a4b",
+    "solution4.mphbin": "55462caf21689cf58d8cc8e2e0a0d5238aeb2d02124a3ffc776e2ff926c57d95",
+    "solution5.mphbin": "ccdc4be09708a0007a7dbb4ee206cd1a05eba71900012e8568bcf389071d4862",
+    "solution6.mphbin": "0b9ff093eec589754af1583452976d7ba7c8bc953e90e0a9192b43a8e71eefd5",
+    "solutionblock1.mphbin": "20c07e1533ea71a7f9b6226ccbc2082207e5d98d5190d592302cc20ec66f33fa",
+    "solutionstatic1.mphbin": "2c897cbcf1c4affd67fdbea3f060d00cb9c082f84542563b93ef79c8c5414482",
+    "solutionstatic2.mphbin": "3fd190106d84d0e8fc7e23828b4c0015d89770b192230482872c42b7ce35da4c",
+    "solutionstatic3.mphbin": "3fd190106d84d0e8fc7e23828b4c0015d89770b192230482872c42b7ce35da4c",
+    "solutionstatic4.mphbin": "3fd190106d84d0e8fc7e23828b4c0015d89770b192230482872c42b7ce35da4c",
+    "solutionstatic5.mphbin": "3fd190106d84d0e8fc7e23828b4c0015d89770b192230482872c42b7ce35da4c",
+    "solutionstatic6.mphbin": "3fd190106d84d0e8fc7e23828b4c0015d89770b192230482872c42b7ce35da4c"
+  },
+  "same_parts_and_bytes": true
+}

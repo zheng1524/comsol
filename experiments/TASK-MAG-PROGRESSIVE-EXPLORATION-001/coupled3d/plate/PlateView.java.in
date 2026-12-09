@@ -1,0 +1,35 @@
+    static void addView(Model m) {
+        m.result().dataset().create("plateonly","Solution");
+        m.result().dataset("plateonly").set("solution","sol1");
+        m.result().dataset("plateonly").selection().geom("geom1",3);
+        m.result().dataset("plateonly").selection().set(3);
+        m.result().create("plateMotion","PlotGroup3D");
+        m.result("plateMotion").label("Plate vertical displacement (solved 3D quarter)");
+        m.result("plateMotion").set("data","plateonly");
+        m.result("plateMotion").create("surf","Surface");
+        m.result("plateMotion").feature("surf").set("expr","w");
+        m.result("plateMotion").feature("surf").set("unit","mm");
+        m.result("plateMotion").run();
+        m.result().create("fieldSlices","PlotGroup3D");
+        m.result("fieldSlices").label("Magnetic flux density (solved 3D quarter)");
+        m.result("fieldSlices").set("data","current3d");
+        m.result("fieldSlices").create("slice","Multislice");
+        m.result("fieldSlices").feature("slice").set("expr","mfnc.normB");
+        m.result("fieldSlices").run();
+        m.result().numerical().create("samples","Eval");
+        m.result().numerical("samples").set("data","plateonly");
+        m.result().numerical("samples").set("expr",new String[]{"X/1[mm]","Y/1[mm]","Z/1[mm]",
+                "w/1[mm]","mfnc.normB/1[T]","solid.mises/1[MPa]"});
+        double[][][] d=m.result().numerical("samples").getData();
+        double top=-1000*m.param().evaluate("dm");
+        int count=0;
+        for(int j=0;j<d[0][0].length;j++) {
+            if(Math.abs(d[2][0][j]-top)>1e-6) continue;
+            StringBuilder row=new StringBuilder("PLATE_POINT");
+            for(double[][] quantity:d) row.append(" ").append(quantity[0][j]);
+            System.out.println(row);
+            count++;
+        }
+        if(count<20) throw new IllegalStateException("Missing material top-face samples");
+        System.out.println("PLATE_VIEW "+count);
+    }

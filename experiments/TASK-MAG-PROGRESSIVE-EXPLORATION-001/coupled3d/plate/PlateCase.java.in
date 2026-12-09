@@ -1,0 +1,49 @@
+import com.comsol.model.*;
+import com.comsol.model.util.ModelUtil;
+
+public class PlateCase {
+    @VIEW_METHOD@
+    public static Model run() throws Exception {
+        long start = System.nanoTime();
+        Model model = ModelUtil.loadCopy("Coupled", @MODEL@);
+        model.study("std1").feature("param").active(false);
+        model.param().set("dm", "@GAP@[mm]");
+        model.param().set("hp", "@THICKNESS@[mm]");
+        if (@CONTROL@) {
+            model.component("comp1").multiphysics("mmfnc1").active(false);
+        }
+        if (@ACCURACY@ > 0) model.param("par2").set("ap","@ACCURACY@");
+        model.sol("sol1").clearSolutionData();
+        model.component("comp1").geom("geom1").run();
+        model.component("comp1").mesh("mesh1").run();
+        model.component("comp1").cpl().create("plateavg", "Average");
+        model.component("comp1").cpl("plateavg").selection().geom("geom1",3);
+        model.component("comp1").cpl("plateavg").selection().set(3);
+        long meshed = System.nanoTime();
+        model.sol("sol1").runAll();
+        long solved = System.nanoTime();
+        model.result().dataset().create("current3d","Solution");
+        model.result().dataset("current3d").set("solution","sol1");
+        model.result().numerical().create("metrics","EvalGlobal");
+        model.result().numerical("metrics").set("data","current3d");
+        model.result().numerical("metrics").set("expr",new String[]{
+            "dm","hp","comp1.maxop1(w)","comp1.plateavg(mfnc.normB)",
+            "comp1.maxop1(solid.mises)","4*comp1.mfnc.Forcez_0","-4*comp1.solid.RFtotalz"
+        });
+        model.result().numerical("metrics").set("unit",new String[]{
+            "mm","mm","mm","T","MPa","N","N"
+        });
+        double[][] result = model.result().numerical("metrics").getReal();
+        StringBuilder row = new StringBuilder("PLATE_RESULT");
+        for (double[] quantity: result) {
+            if (quantity.length != 1 || !Double.isFinite(quantity[0]))
+                throw new IllegalStateException("Expected one finite stationary solution per output");
+            row.append(" ").append(quantity[0]);
+        }
+        row.append(" ").append((meshed-start)*1e-9).append(" ").append((solved-meshed)*1e-9);
+        System.out.println(row);
+        @VIEW_CALL@
+        return model;
+    }
+    public static void main(String[] args) throws Exception { run(); }
+}

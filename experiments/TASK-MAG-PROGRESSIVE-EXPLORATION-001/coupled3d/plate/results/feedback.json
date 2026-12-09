@@ -1,0 +1,9 @@
+[
+  {
+    "id": "feedback",
+    "gap_mm": 5,
+    "plate_mm": 0.75,
+    "target_w_mm": 1.5661004570650616,
+    "proposal": "unbracketed target; bounded slope-directed trial"
+  }
+]

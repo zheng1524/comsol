@@ -1,0 +1,8 @@
+[
+  {"id": "baseline", "gap_mm": 5, "plate_mm": 1.0},
+  {"id": "thin", "gap_mm": 5, "plate_mm": 0.85},
+  {"id": "thick", "gap_mm": 5, "plate_mm": 1.15},
+  {"id": "uncoupled", "gap_mm": 5, "plate_mm": 1.0, "control": true},
+  {"id": "fine", "gap_mm": 5, "plate_mm": 1.0, "mesh_accuracy": 0.25},
+  {"id": "view_baseline", "gap_mm": 5, "plate_mm": 1.0, "surface": true}
+]
