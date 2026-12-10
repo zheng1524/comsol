@@ -1,0 +1,56 @@
+{
+  "baseline": {
+    "ref": "405e2e9c0fdce396-ref-primary",
+    "low": "405e2e9c0fdce396-low-primary"
+  },
+  "low-C-23": {
+    "ref": "a57546ab4f6ae46f-ref-primary",
+    "low": "a57546ab4f6ae46f-low-primary",
+    "low_mesh": "a57546ab4f6ae46f-low-mesh"
+  },
+  "low-D-23": {
+    "ref": "b1f40ffbf572b53d-ref-primary",
+    "low": "b1f40ffbf572b53d-low-primary",
+    "low_mesh": "b1f40ffbf572b53d-low-mesh"
+  },
+  "low-P-23": {
+    "ref": "337cf913ca505d25-ref-primary",
+    "low": "337cf913ca505d25-low-primary",
+    "low_mesh": "337cf913ca505d25-low-mesh"
+  },
+  "ref-C-23": {
+    "ref": "405e2e9c0fdce396-ref-primary",
+    "low": "405e2e9c0fdce396-low-primary"
+  },
+  "ref-D-23": {
+    "ref": "405e2e9c0fdce396-ref-primary",
+    "low": "405e2e9c0fdce396-low-primary"
+  },
+  "ref-F-23": {
+    "ref": "405e2e9c0fdce396-ref-primary",
+    "low": "405e2e9c0fdce396-low-primary"
+  },
+  "ref-P-23": {
+    "ref": "405e2e9c0fdce396-ref-primary",
+    "low": "405e2e9c0fdce396-low-primary"
+  },
+  "ref_distinct": {
+    "ref": "ae7ed4dc1ee37f06-ref-primary",
+    "low": "ae7ed4dc1ee37f06-low-primary"
+  },
+  "audit_ref": {
+    "timestep": "405e2e9c0fdce396-ref-dt",
+    "long": "405e2e9c0fdce396-ref-long",
+    "space": "405e2e9c0fdce396-ref-mesh"
+  },
+  "audit_low": {
+    "timestep": "a57546ab4f6ae46f-low-dt",
+    "long": "a57546ab4f6ae46f-low-long",
+    "space": "a57546ab4f6ae46f-low-mesh"
+  },
+  "audit_distinct": {
+    "timestep": "ae7ed4dc1ee37f06-ref-dt",
+    "long": "ae7ed4dc1ee37f06-ref-long",
+    "space": "ae7ed4dc1ee37f06-ref-mesh"
+  }
+}

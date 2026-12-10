@@ -1,0 +1,48 @@
+{
+  "submissions": 63,
+  "forward_solves": 63,
+  "forward_steps": 3262664,
+  "sum_call_seconds": 1633.5551367999724,
+  "formal_candidates": 144,
+  "retries": 0,
+  "suites": {
+    "elastic": {
+      "checks": {
+        "weak_fine": true,
+        "fine_dt": false,
+        "finer": false,
+        "fine_long": true
+      },
+      "tolerance_mm": 0.08713062550027306,
+      "ready": false
+    },
+    "viscous": {
+      "checks": {
+        "visc": false,
+        "visc_dt": false,
+        "visc_finer": true,
+        "visc_long": false
+      },
+      "tolerance_mm": 0.1192384546396978,
+      "ready": false
+    },
+    "viscous_third": {
+      "checks": {
+        "visc_finer": true,
+        "third_dt": true,
+        "quarter": true,
+        "third_long": true
+      },
+      "tolerance_mm": 0.13356453977232433,
+      "ready": true
+    }
+  },
+  "formal_forwards": 72,
+  "formal_steps": 5169667,
+  "formal_sum_call_s": 3565.9839894999604,
+  "review_forwards": 23,
+  "review_steps": 2154000,
+  "review_sum_call_s": 1701.0213916999855,
+  "local_run_span_s_including_intervening_work": 2199.600503921509,
+  "sum_forward_call_s": 6900.560517999918
+}

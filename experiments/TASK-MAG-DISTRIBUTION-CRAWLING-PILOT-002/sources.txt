@@ -1,0 +1,4 @@
+Python 3.13.12, 64-bit Windows, AMD Ryzen 7 6800H, 8 physical cores, 15.2 GiB installed RAM.
+Source baseline repository commit 061727c8c8c044e67eaafb1de6fa40fd0a2503d2.
+Numerical kernels are serial CPU float64. Render snapshots store particle coordinates in float32 mm.
+Dependency versions are pinned in requirements.txt. No external solver runs in this pilot.

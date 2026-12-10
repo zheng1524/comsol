@@ -1,0 +1,7 @@
+*.npz
+!reference.npz
+!weak_fine.npz
+!fine_dt.npz
+!gait_ref_samples.npz
+!gait_low_samples.npz
+

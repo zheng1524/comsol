@@ -1,0 +1,16 @@
+{
+  "inheritance_same_labels_positions_and_cycle_outputs": true,
+  "free_max_minus_min_xcom_mm": 3.730349362740526e-14,
+  "no_field_mean_mm": 1.512551202065282e-06,
+  "no_field_mean_support_over_weight": 1.0000000133378646,
+  "softer_module_strain": 0.02103062049366211,
+  "doubled_modulus_strain": 0.014495524492499134,
+  "nominal_mass_mg": 384.59999999999997,
+  "heavier_mass_mg": 411.15,
+  "primary_no_field_mm": 0.00010501394897000083,
+  "primary_free_x_range_mm": 9.237055564881302e-14,
+  "primary_static_support_over_weight": 0.9999735466178094,
+  "primary_module_strain": 0.025707940898712645,
+  "primary_double_stiffness_strain": 0.017860079328643197,
+  "primary_heavier_step_mm": 0.5619453089626822
+}

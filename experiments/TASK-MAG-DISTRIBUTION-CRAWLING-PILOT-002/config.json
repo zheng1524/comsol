@@ -1,0 +1,64 @@
+{
+  "cell_m": 0.001,
+  "depth_m": 0.003,
+  "nx": 24,
+  "ny": 8,
+  "soft_cells": 58,
+  "mag_cells": 32,
+  "coating_cells": 1,
+  "rho": [
+    0,
+    1050,
+    1550,
+    2350,
+    1800
+  ],
+  "young_Pa": [
+    0,
+    12000,
+    18000,
+    120000,
+    120000
+  ],
+  "poisson": 0.3,
+  "remanent_M_A_m": 55000,
+  "g_m_s2": 9.81,
+  "B_T": 0.018,
+  "period_s": 0.12,
+  "settle_periods": 2,
+  "warm_periods": 2,
+  "score_periods": 4,
+  "dt_s": 0.00004,
+  "friction": {
+    "ref": 0.55,
+    "low": 0.18
+  },
+  "frames_per_cycle": 12,
+  "smoothing_cells": 1.15,
+  "module_wh_cells": [
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "module_origins": [
+    [
+      4,
+      2
+    ],
+    [
+      17,
+      2
+    ]
+  ],
+  "layout_travel_cells": [
+    3,
+    1
+  ],
+  "magnetic_pattern": "material left/right opposing x; rotating elliptical uniform field, x amplitude 0.5 B and y amplitude B",
+  "source": "All dimensional values are exploratory, uncalibrated SI inputs. Constitutive form after Zhao et al. 2019."
+}

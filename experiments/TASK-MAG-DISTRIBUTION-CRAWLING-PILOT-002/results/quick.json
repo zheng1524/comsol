@@ -1,0 +1,106 @@
+{
+  "torque": [
+    {
+      "angle_deg": 0,
+      "torque_Nm": 2.970000000000002e-06,
+      "expected_Nm": 2.97e-06,
+      "net_force_N": 4.135903062765138e-20
+    },
+    {
+      "angle_deg": 90,
+      "torque_Nm": 1.615587133892632e-22,
+      "expected_Nm": 1.8186004967338194e-22,
+      "net_force_N": 4.135903062765138e-20
+    },
+    {
+      "angle_deg": 180,
+      "torque_Nm": -2.9700000000000016e-06,
+      "expected_Nm": -2.97e-06,
+      "net_force_N": 8.271806125530276e-20
+    }
+  ],
+  "slider": [
+    {
+      "angle_deg": 15,
+      "v_m_s": 0.0,
+      "expected_m_s": 0,
+      "normal_impulse_per_kg": 9.475732355895762
+    },
+    {
+      "angle_deg": 40,
+      "v_m_s": 2.1725536581765077,
+      "expected_m_s": 2.172553658176504,
+      "normal_impulse_per_kg": 7.5148959869971055
+    }
+  ],
+  "liftoff_velocity": [
+    1.0,
+    0.1
+  ],
+  "geometry_only_screen": {
+    "seed": 22,
+    "counts": {
+      "sub_2cell_feature": 403,
+      "ok": 413,
+      "disconnected": 208
+    }
+  },
+  "labels_sha": "405e2e9c0fdce396922436fa2792555d23ee35b4cfb6b1f9f36657f5453b7f97",
+  "integer_counts": [
+    94,
+    58,
+    32,
+    6,
+    2
+  ],
+  "inheritance": [
+    true,
+    true
+  ],
+  "probes": [
+    {
+      "index": 0,
+      "delta": 0.45,
+      "cells_changed": 27,
+      "status": "ok"
+    },
+    {
+      "index": 3,
+      "delta": 0.45,
+      "cells_changed": 34,
+      "status": "ok"
+    },
+    {
+      "index": 6,
+      "delta": 0.45,
+      "cells_changed": 6,
+      "status": "ok"
+    },
+    {
+      "index": 10,
+      "delta": 0.45,
+      "cells_changed": 17,
+      "status": "ok"
+    },
+    {
+      "index": 22,
+      "delta": 0.45,
+      "cells_changed": 7,
+      "status": "sub_2cell_feature"
+    }
+  ],
+  "exact_geometric_inertia": [
+    {
+      "module": 3,
+      "kg": 4.23e-05,
+      "kg_m2": 4.582500000000001e-11,
+      "analytic_kg_m2": 4.5825e-11
+    },
+    {
+      "module": 4,
+      "kg": 1.0800000000000002e-05,
+      "kg_m2": 4.500000000000001e-12,
+      "analytic_kg_m2": 4.5000000000000014e-12
+    }
+  ]
+}
