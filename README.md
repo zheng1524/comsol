@@ -2,6 +2,8 @@
 
 本仓库记录磁驱软结构的数值实验，随各轮实验发布可核查的结果、模型输入与复现代码。
 
+继续 002 时可查[项目工作约定讨论稿](docs/PROJECT_WORKFLOW_PROPOSAL.md)，按本次变更选择需复核的步骤。已有候选可直接使用[打印几何转换程序与验证样件](fabrication/README.md)。
+
 | 实验 | 主要结果 | 资料 |
 |---|---|---|
 | TASK-MAG-DISTRIBUTION-CRAWLING-PILOT-002 · 带载磁驱爬行 | 二维硬磁连续体按质心逐周期位移评价，两种摩擦地面共享驱动，独立比较粗空间、直接细空间与渐进搜索。 | [本轮实测结果与复现](experiments/TASK-MAG-DISTRIBUTION-CRAWLING-PILOT-002/README.md) |

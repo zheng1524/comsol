@@ -1,0 +1,44 @@
+{
+  "design_sha": "a57546ab4f6ae46f3d4db45dade0725e42cabe6d35ec878a9482c85b8fe148b0",
+  "slicer_version": "1.3.0",
+  "layer_mm": 0.2,
+  "3mf_triangles_match_placed_stls": true,
+  "stls": {
+    "soft_01": {
+      "layers": 15,
+      "area_mm2_each": 16.0,
+      "matched_source_cells_each_layer": true
+    },
+    "soft_02": {
+      "layers": 15,
+      "area_mm2_each": 42.0,
+      "matched_source_cells_each_layer": true
+    },
+    "mag_plus_x_01": {
+      "layers": 15,
+      "area_mm2_each": 7.0,
+      "matched_source_cells_each_layer": true
+    },
+    "mag_plus_x_02": {
+      "layers": 15,
+      "area_mm2_each": 1.0,
+      "matched_source_cells_each_layer": true
+    },
+    "mag_plus_x_03": {
+      "layers": 15,
+      "area_mm2_each": 2.0,
+      "matched_source_cells_each_layer": true
+    },
+    "mag_minus_x_01": {
+      "layers": 15,
+      "area_mm2_each": 22.0,
+      "matched_source_cells_each_layer": true
+    },
+    "body_fit": {
+      "layers": 15,
+      "area_mm2_each": 90.0,
+      "matched_source_cells_each_layer": true
+    }
+  },
+  "direct_3mf_produced_slices": false
+}
