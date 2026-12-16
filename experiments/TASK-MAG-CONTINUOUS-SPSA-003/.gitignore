@@ -1,0 +1,7 @@
+local/
+rerun*/
+*.status
+*.recovery*
+results/raw/
+results/private/
+*.lock

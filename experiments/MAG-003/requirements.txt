@@ -1,0 +1,6 @@
+-r ../TASK-MAG-DISTRIBUTION-CRAWLING-PILOT-002/requirements.txt
+lib3mf==2.5.0
+ezdxf==1.4.5
+typing_extensions==4.16.0
+reportlab==4.4.9
+pypdf==6.21.4

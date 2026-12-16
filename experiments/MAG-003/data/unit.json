@@ -1,0 +1,10 @@
+{
+  "grad_Pa_F": 2.19279172597453e-08,
+  "grad_Pa_R": 3.5540097087505274e-08,
+  "slide_0.2_m_s": 0.0,
+  "slide_0.55_m_s": 0.0,
+  "slide_0.8_m_s": 0.2500000000000003,
+  "separating": true,
+  "free_approach": true,
+  "mass_mg": 384.6
+}

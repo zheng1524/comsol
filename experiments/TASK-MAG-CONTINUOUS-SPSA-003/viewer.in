@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>带载爬行 · 同相位比较</title>
+<style>
+:root{color-scheme:light;--ink:#123447;--faint:#536e7a;--teal:#08695e;--rule:#d7e1e5;--b:#4d6385;--soft:#c2e1e9;--mag:#145971;--cell:#f3b955;--pcb:#b85230;--signal:#b63727;--panel:#fff;--paper:#eff4f4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.5 "Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1110px;padding:20px 32px 30px;margin:auto}header,.row,.tools,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{margin:4px 0 14px}small,footer,.muted{color:var(--faint);font-size:13px}h1{margin:0;font-size:clamp(21px,3.2vw,33px);letter-spacing:.04em}
+h2{font-size:16px;margin:0}select,button{font:inherit;border:1px solid #a8bbc5;background:var(--panel);color:var(--ink);padding:7px 12px;border-radius:6px;max-width:100%;cursor:pointer}
+button{background:var(--teal);color:white;border-color:var(--teal);min-width:80px}label{display:flex;gap:8px;align-items:center}
+select{min-width:0}.controls{padding:13px 0;border-block:1px solid #bfcfd5}
+#condition{margin-top:9px}.paper{background:var(--panel);margin-top:15px;padding:18px 25px;border-radius:10px}
+.legend{justify-content:flex-start;gap:12px;font-size:13px}.legend span:before{content:"";display:inline-block;width:14px;height:10px;background:var(--c);margin-right:5px}
+.geometry{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:22px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+canvas{display:block;width:100%}.body{aspect-ratio:4.17}.trace{height:130px}
+dt{color:var(--faint);font-size:13px}dl{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px;margin:10px 0 0}dd{margin:0;text-align:right;font-size:15px}
+.g1{color:var(--b)}.g2{color:var(--teal)}
+.player{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 0 12px}.player input{flex:1;min-width:120px;accent-color:var(--teal);cursor:pointer}
+#time{min-width:165px;text-align:right}.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.charts h2{font-size:14px}footer{margin-top:14px}.state{font-size:12px;padding:3px 7px;background:var(--paper);border-radius:4px}.warn{color:var(--signal)}
+@media(max-width:740px){main{padding:12px}.paper{padding:14px}.geometry,.charts{grid-template-columns:1fr;gap:5px}.geometry{padding-bottom:14px}.stats dl{grid-template-columns:1fr 1fr}.player #time{width:100%;text-align:left}button,select{min-height:44px}.controls label{max-width:100%}.body{aspect-ratio:3.85}.legend{gap:8px}.trace{height:110px}}
+</style></head>
+<body><main>
+<header><div><small>磁驱软体机器人　 /　 003.1　 /　 COMSOL 6.1</small><h1>带载爬行的同相位比较</h1></div><small>计分 4 个周期　·　每周期 120 ms</small></header>
+<section class="controls"><div class="tools">
+<label>共同工况<select id="env"></select></label><label>与 B 对照<select id="design"></select></label>
+</div><div id="condition" class="muted" aria-live="polite"></div></section>
+<section class="paper">
+<div class="row"><div class="legend"><span style="--c:var(--soft)">软体</span><span style="--c:var(--mag)">磁层</span><span style="--c:var(--cell)">电池</span><span style="--c:var(--pcb)">PCB</span><span style="--c:var(--signal)">质心</span></div><small>共同坐标系 · 无变形放大 · 底边刻度 1 mm</small></div>
+<div class="geometry"><canvas id="body0" class="body" aria-label="初始构型运动"></canvas><div class="stats" id="stats0"></div></div>
+<div class="geometry"><canvas id="body1" class="body" aria-label="对照构型运动"></canvas><div class="stats" id="stats1"></div></div>
+<div class="player"><button id="play">播放</button><input type="range" id="frame" min="0" max="240" value="0" aria-label="同步播放帧"><output id="time"></output></div>
+<div class="charts"><div><h2>相对计分起点的质心水平位移 (mm)</h2><canvas id="travel" class="trace"></canvas></div>
+<div><h2>前半身法向冲量占比 (%)</h2><canvas id="support" class="trace"></canvas></div></div>
+<div class="row"><small id="key"></small><small>横轴为计分开始后的周期数。虚线标出 40% 和 60%。</small></div>
+</section><footer>每周期展示全部 60 个保存相位，慢放。轮廓坐标量化至 0.001 mm，质心取整机质量积分。前部占比按刚结束的 2 ms 区间内法向冲量计算，与计分一致。计分前连续沉降和预热各两周期。场强、摩擦及刚度均为探索设定。</footer>
+</main>
+<script type="application/json" id="data">@DATA@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),db=JSON.parse(el("data").textContent);
+const names={B:"B 初始构型",U:"预检更新中心",A:"A 自适应筛选（六维）",F:"F 统一升阶",D:"D 直接九维",N:"N 名义训练（六维）"};
+const envs={nominal:"名义",low:"低摩擦",high:"高摩擦",H1:"留出 H1",H2:"留出 H2",H3:"留出 H3"};
+const statusText={stable:"稳定前进",physical_failure:"物理失效",slow_or_unstable:"慢或不稳"};
+const styles=getComputedStyle(document.documentElement),color=name=>styles.getPropertyValue("--"+name).trim();
+const palette=["soft","mag","cell","pcb"].map(color),colors=[color("b"),color("teal")];
+const idx=el("frame"),button=el("play"),condition=el("env"),design=el("design");
+let tracks=[],timer=null;
+for(const e in db.runs)condition.add(new Option(envs[e],e));
+for(const k in db.runs.nominal)if(k!=="B")design.add(new Option(names[k],k));
+function context(c){
+ const d=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return [g,w,h]
+}
+function line(g,x,y,X,Y,c,lw=1){
+ g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=c;g.lineWidth=lw;g.stroke()
+}
+function body(r,j,n){
+ const [g,w,h]=context(el("body"+j));
+ if(!r.xy){g.fillStyle=color("signal");g.fillText("求解未完成，没有运动帧",12,45);return}
+ const bounds=tracks.map(t=>t.bounds||[0,24,5]),xmin=Math.min(-1,...bounds.map(b=>b[0])),xmax=Math.max(25,...bounds.map(b=>b[1])),ymax=Math.max(5,...bounds.map(b=>b[2]));
+ const scale=Math.min(w/(xmax-xmin+1.6),(h-17)/(ymax+.24)),X=x=>w/2+(x-(xmin+xmax)/2)*scale,Y=y=>h-11-y*scale;
+ g.lineJoin="round";line(g,X(xmin-.4),Y(0),X(xmax+.4),Y(0),color("faint"),1.4);
+ for(let i=Math.ceil(xmin);i<=xmax;i++)line(g,X(i),Y(0),X(i),Y(0)+(i%5?4:8),color("faint"),.9);
+ r.paths.forEach((path,i)=>{
+   g.beginPath();path.forEach((k,m)=>{const p=4*(n*r.nv+k),x=X(r.buf.getInt16(p,true)/1000),y=Y(r.buf.getInt16(p+2,true)/1000);
+     if(m)g.lineTo(x,y);else g.moveTo(x,y)});
+   g.closePath();g.fillStyle=palette[i];g.fill();g.strokeStyle=color("ink");g.lineWidth=.85;g.stroke()
+ });
+ let x=X(r.com[n][0]),y=Y(r.com[n][1]);
+ g.beginPath();g.arc(x,y,4.25,0,Math.PI*2);g.fillStyle=color("signal");g.fill();g.strokeStyle=color("panel");g.lineWidth=1.5;g.stroke();
+}
+function number(x,d){return x==null?"—":x.toFixed(d)}
+function stats(r,j,n){
+ const ok=r.status==="stable",key=j?design.value:"B",h=el("stats"+j);
+ h.innerHTML='<div class="row"><h2 class="g'+(j+1)+'">'+names[key]+'</h2><span class="state '+(ok?'':'warn')+'">'+(statusText[r.status]||"未完成")+'</span></div>'+
+ '<dl><dt>平均步长</dt><dd>'+number(r.S,4)+' mm</dd><dt>当前水平位移</dt><dd>'+number(r.dx?.[n],4)+' mm</dd><dt>前部冲量占比</dt><dd>'+number(r.support?.[n],1)+' %</dd></dl>'
+}
+function chart(id,key,n){
+ const [g,w,h]=context(el(id)),front=key==="support",all=tracks.flatMap(r=>r[key]||[]);
+ let lo=front?0:Math.floor(Math.min(...all,0)*10)/10,hi=front?100:Math.ceil(Math.max(...all,.01)*10)/10;
+ const X=i=>40+(w-52)*i/240,Y=v=>h-22-(h-35)*(v-lo)/(hi-lo);
+ g.font="12px sans-serif";g.fillStyle=color("faint");g.textAlign="right";
+ for(let i=0;i<=4;i++){
+  let v=lo+i*(hi-lo)/4;
+  line(g,40,Y(v),w-12,Y(v),color("rule"));g.fillText(number(v,front?0:2),35,Y(v)+4)
+ }
+ if(front){g.setLineDash([3,4]);for(const m of [40,60])line(g,40,Y(m),w-12,Y(m),color("faint"));g.setLineDash([])}
+ g.textAlign="center";for(let i=0;i<5;i++)g.fillText(i,X(i*60),h-5);
+ tracks.forEach((r,j)=>{
+  if(!r[key])return;
+  g.strokeStyle=colors[j];g.lineWidth=1.8;g.beginPath();
+  r[key].forEach((v,i)=>{if(v!=null){if(!i||r[key][i-1]==null)g.moveTo(X(i),Y(v));else g.lineTo(X(i),Y(v))}});
+  g.stroke();if(r[key][n]!=null){g.beginPath();g.arc(X(n),Y(r[key][n]),3,0,Math.PI*2);g.fillStyle=colors[j];g.fill()}
+ });
+ line(g,X(n),8,X(n),h-22,color("signal"),1.1)
+}
+function draw(){
+ const n=Number(idx.value);
+ tracks.forEach((r,j)=>{body(r,j,n);stats(r,j,n)});
+ el("time").textContent="t / T  "+(4+n/60).toFixed(2)+"　相位 "+(n%60*6)+"°";
+ chart("travel","dx",n);chart("support","support",n)
+}
+function select(){
+ const run=db.runs[condition.value],v=db.env[condition.value];
+ tracks=[run.B,run[design.value]];
+ tracks.forEach(r=>{if(r.xy&&!r.buf)r.buf=new DataView(Uint8Array.from(atob(r.xy),x=>x.charCodeAt(0)).buffer)});
+ el("condition").textContent="摩擦系数 "+v[0]+"　　软材 "+(12*v[1]).toFixed(2)+" kPa　　磁材 "+(18*v[2]).toFixed(2)+" kPa　　场幅 "+(4.5*v[3]).toFixed(3)+" mT";
+ el("key").innerHTML='<b class="g1">● '+names.B+'</b>　<b class="g2">● '+names[design.value]+'</b>';
+ draw()
+}
+function pause(){clearInterval(timer);timer=null;button.textContent="播放"}
+button.onclick=()=>{if(timer!==null){pause();return}if(idx.value==="240")idx.value=0;button.textContent="暂停";
+ timer=setInterval(()=>{idx.value=Number(idx.value)+1;draw();if(idx.value==="240")pause()},36)};
+idx.oninput=()=>{pause();draw()};condition.onchange=design.onchange=select;
+window.addEventListener("resize",draw);select();
+</script></body></html>

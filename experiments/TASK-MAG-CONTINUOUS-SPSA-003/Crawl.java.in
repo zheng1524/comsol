@@ -1,0 +1,144 @@
+import com.comsol.model.*;
+import com.comsol.model.util.ModelUtil;
+import java.util.*;
+
+public class Crawl {
+  static Model m;
+  static void out(String line){System.out.println("S3 "+line);}
+  static void v(String a,String b){m.component("c").variable("fields").set(a,b);}
+  static long tick(){return System.nanoTime();}
+  static double sec(long start){return (tick()-start)*1e-9;}
+  static String key(double[][] x, int[][] q, int i){
+    double a=0,b=0;
+    for(int[] p:q){a+=x[0][p[i]];b+=x[1][p[i]];}
+    return Math.round(a*1e11)+":"+Math.round(b*1e11);
+  }
+  static double[][] measure(String tag,String type,int[] sel,String... expr){
+    m.result().numerical().create(tag,type);
+    NumericalFeature n=m.result().numerical(tag);
+    if(sel==null)n.selection().all();else n.selection().set(sel);
+    n.set("expr",expr);return n.getReal();
+  }
+  static int[] ints(Set<Integer> s){int[] r=new int[s.size()];int i=0;for(int j:s)r[i++]=j;return r;}
+  static void solve(String name,String mode,String text,String[] p) {
+    long begin=tick();out("BEGIN "+name);
+    boolean strip=mode.equals("strip"),slider=mode.equals("slider");
+    Scanner in=new Scanner(text).useLocale(Locale.US);
+    int nv=in.nextInt(),nq=in.nextInt(),nb=in.nextInt();
+    double[][] x=new double[2][nv];int[][] q=new int[4][nq],edge=new int[2][nb];
+    int[] k=new int[nq];
+    for(int i=0;i<nv;i++)for(int j=0;j<2;j++)x[j][i]=in.nextDouble();
+    Map<String,Integer> kind=new HashMap<String,Integer>();
+    for(int i=0;i<nq;i++){
+      for(int j=0;j<4;j++)q[j][i]=in.nextInt();
+      k[i]=in.nextInt();kind.put(key(x,q,i),k[i]);
+    }
+    Set<String> contact=new HashSet<String>();
+    for(int i=0;i<nb;i++){
+      edge[0][i]=in.nextInt();edge[1][i]=in.nextInt();contact.add(key(x,edge,i));
+    }
+    m=ModelUtil.create("Robot");
+    m.component().create("c",true);m.component("c").geom().create("g",2);
+    MeshSequence mesh=m.component("c").mesh().create("mesh","g");
+    mesh.data().setVertex(x);mesh.data().setElem("quad",q);mesh.data().setElemEntity("quad",k);
+    mesh.data().createMesh();
+    double[][] xx=mesh.getVertex();
+    int[][] qq=mesh.getElem("quad"),ee=mesh.getElem("edg");
+    int[] dom=mesh.getElemEntity("quad"),bd=mesh.getElemEntity("edg");
+    Map<Integer,Integer> map=new TreeMap<Integer,Integer>();Set<Integer> ground=new TreeSet<Integer>();
+    if(dom.length!=nq||xx[0].length!=nv)throw new IllegalStateException("mesh size");
+    for(int i=0;i<nq;i++){
+      int id=kind.get(key(xx,qq,i));int d=dom[i];
+      if(map.containsKey(d)&&map.get(d)!=id)throw new IllegalStateException("mixed domain");
+      map.put(d,id);
+    }
+    for(int i=0;i<bd.length;i++)if(contact.contains(key(xx,ee,i)))ground.add(bd[i]);
+    int count=0;
+    for(int i=0;i<bd.length;i++)if(ground.contains(bd[i]))count++;
+    if(count!=nb||ground.isEmpty())throw new IllegalStateException("floor selection");
+    int[] floor=ints(ground);
+    out("MAP "+map+" bottom "+ground+" nv "+nv+" nq "+nq+" mesh_s "+sec(begin));
+    String[] params={"muF","eSoft","eMag","Bpk","per","knF","vrF","etaF","eLoad","senseF","phiOff","phiOne","phiTwo"};
+    for(int i=0;i<params.length;i++)m.param().set(params[i],p[i]);
+    String[] rho={"0","1050","1550","2350","1800"},E={"0","eSoft","eMag","eLoad","eLoad"};
+    m.component("c").variable().create("fields");
+    String tag="0";
+    for(int d:map.keySet())tag="if(dom=="+d+","+map.get(d)+","+tag+")";
+    v("matID",tag);
+    v("rhoA","if(matID==1,1050,if(matID==2,1550,if(matID==3,2350,1800)))");
+    v("gs","if(matID==1,eSoft,if(matID==2,eMag,eLoad))/2.6");
+    v("xiA","x/0.024[m]");
+    v("thetaA",strip?"0":"pi/2*(1+tanh((xiA-0.5)/0.06)/tanh(0.5/0.06))+phiOff+phiOne*cos(pi*xiA)+phiTwo*cos(2*pi*xiA)");
+    v("mxA","if(matID==2,55000*cos(thetaA),0)");v("myA","if(matID==2,55000*sin(thetaA),0)");
+    v("cycA","t/per-2");v("ramA","max(0,min(1,cycA))");
+    v("envA",strip?"Bpk":"Bpk*ramA^2*(3-2*ramA)");
+    v("bxA",strip?"envA*cos(2*pi*cycA)":"senseF*0.5*envA*cos(2*pi*cycA)");
+    v("byA","envA*sin(2*pi*cycA)");
+    v("gravA",strip?"0":"9.81*min(1,t/(0.5*per))");
+    v("axA",slider?"gravA*if(t<2*per,0,if(t<3*per,0.1,0.55))":"0");
+    // SI numerical displacement, reference x,y. Plane strain F33=1.
+    v("f11","1+ux*1[m]");v("f12","uy*1[m]");v("f21","vx*1[m]");v("f22","1+vy*1[m]");
+    v("ja","f11*f22-f12*f21");v("bulkA","gs*(1.5*log(ja)-1)/ja");
+    v("l11","(d(ux,t)*f22-d(uy,t)*f21)*1[m*s]/ja");
+    v("l12","(d(uy,t)*f11-d(ux,t)*f12)*1[m*s]/ja");
+    v("l21","(d(vx,t)*f22-d(vy,t)*f21)*1[m*s]/ja");
+    v("l22","(d(vy,t)*f11-d(vx,t)*f12)*1[m*s]/ja");
+    v("s11","2*etaF*l11");v("s12","etaF*(l12+l21)");v("s22","2*etaF*l22");
+    v("p11","gs*f11+(bulkA+s11)*f22-s12*f12-bxA*mxA");
+    v("p12","gs*f12-(bulkA+s11)*f21+s12*f11-bxA*myA");
+    v("p21","gs*f21-(bulkA+s22)*f12+s12*f22-byA*mxA");
+    v("p22","gs*f22+(bulkA+s22)*f11-s12*f21-byA*myA");
+    v("gapA","y/1[m]+v");v("dnA","max(-gapA,0)");v("pnA","knF*dnA^2/(dnA+1e-6)");
+    v("txA","-muF*pnA*tanh(ut*1[s]/vrF)");
+    m.component("c").physics().create("p","WeakFormPDE","g");
+    m.component("c").physics("p").field("dimensionless").component(new String[]{"u","v"});
+    m.component("c").physics("p").prop("ShapeProperty").set("order",1);
+    m.component("c").physics("p").feature("wfeq1").set("weak",new String[]{
+      "0.003*(rhoA*(utt*1[s^2]-axA)*test(u)+p11*test(ux)*1[m]+p12*test(uy)*1[m])",
+      "0.003*(rhoA*(vtt*1[s^2]+gravA)*test(v)+p21*test(vx)*1[m]+p22*test(vy)*1[m])"});
+    if(!strip){
+      m.component("c").physics("p").create("floor","WeakContribution",1);
+      m.component("c").physics("p").feature("floor").selection().set(floor);
+      m.component("c").physics("p").feature("floor").set("weakExpression","-0.003*(txA*test(u)+pnA*test(v))");
+    }
+    m.study().create("st");m.study("st").create("time","Transient");
+    String times="range(0,"+p[13]+","+p[14]+")";
+    m.study("st").feature("time").set("tlist",times);
+    m.sol().create("sol");m.sol("sol").study("st");m.sol("sol").attach("st");
+    m.sol("sol").create("ss","StudyStep");m.sol("sol").feature("ss").set("study","st");
+    m.sol("sol").feature("ss").set("studystep","time");m.sol("sol").create("v1","Variables");
+    m.sol("sol").feature("v1").set("control","time");m.sol("sol").create("t1","Time");
+    SolverFeature f=m.sol("sol").feature("t1");
+    f.set("tlist",times);f.set("timemethod","genalpha");f.set("rhoinf",Double.parseDouble(p[16]));
+    f.set("tstepsgenalpha","manual");f.set("timestepgenalpha",p[15]);f.set("rtol",1e-6);
+    f.set("atolglobalmethod","unscaled");f.set("atolglobalvaluemethod","manual");f.set("atolglobal","1e-9");
+    f.set("consistent","off");f.create("fc","FullyCoupled");f.feature().remove("fcDef");
+    f.feature("fc").set("dtech","auto");f.feature("fc").set("initstep",1.0);f.feature("fc").set("maxiter",16);
+    out("START "+sec(begin));long start=tick();m.sol("sol").runAll();out("SOLVED "+sec(start));long read=tick();
+    double[][] body=measure("body","IntSurface",null,"rhoA","rhoA*(x/1[m]+u)","rhoA*gapA","rhoA*ut","rhoA*vt",
+      "rhoA*((x/1[m]+u-0.004)*vt-(gapA-0.0005)*ut)","(f11*mxA+f12*myA)*byA-(f21*mxA+f22*myA)*bxA",
+      "if(matID==1,1,0)","if(matID==2,1,0)","if(matID==3,1,0)","if(matID==4,1,0)",
+      "if(matID==1,x/1[m],0)","if(matID==2,x/1[m],0)","if(matID==3,x/1[m],0)","if(matID==4,x/1[m],0)",
+      "if(matID==1,y/1[m],0)","if(matID==2,y/1[m],0)","if(matID==3,y/1[m],0)","if(matID==4,y/1[m],0)",
+      "if(matID==2,mxA,0)","if(matID==2,myA,0)","rhoA*gs");
+    double[][] force=measure("force","IntLine",floor,"if(x<0.012[m],pnA,0)","if(x>=0.012[m],pnA,0)","txA","txA*ut","pnA*vt");
+    double[] tt=m.sol("sol").getPVals();
+    for(int i=0;i<tt.length;i++){
+      String s="DATA "+tt[i];for(double[] a:body)s+=" "+a[i];for(double[] a:force)s+=" "+a[i];out(s);
+    }
+    m.result().numerical().create("nds","Interp");m.result().numerical("nds").set("expr",new String[]{"u","v"});
+    m.result().numerical("nds").setInterpolationCoordinates(x);
+    double[][][] uv=m.result().numerical("nds").getData();
+    for(int i=0;i<tt.length;i++){
+      StringBuilder s=new StringBuilder("NODE "+i);
+      for(int j=0;j<2;j++)for(double a:uv[j][i])s.append(" ").append((float)(a*1000.));
+      out(s.toString());
+    }
+    out("DONE "+sec(read));
+  }
+  public static void main(String[] args) throws Exception {
+    out("VERSION "+ModelUtil.getComsolVersion());
+    @CALLS@
+  }
+  @CASES@
+}

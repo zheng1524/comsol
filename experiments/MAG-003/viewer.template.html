@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAG 003 ｜ 带载磁驱软体实验</title>
+<style>
+:root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#152f42;background:#eff4f4;font-size:16px;--green:#006e65;--hair:#d7e2e4}
+*{box-sizing:border-box}body{margin:0}main,header{width:min(1130px,95%);margin:auto}header{padding:32px 0 15px}h1{margin:10px 0 13px;letter-spacing:-.025em;font-size:clamp(25px,3.4vw,38px)}small,.subtle{color:#536b7b}strong{color:var(--green)}.kicker{font:600 12px Consolas,monospace;letter-spacing:2px;color:var(--green)}
+p{font-size:15px;line-height:1.8;margin:8px 0 13px}h2{font-size:22px;margin:0 0 10px}h3{font-size:18px;margin:19px 0 7px}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin:15px 0 0;border-bottom:1px solid #c6d5d8}
+button,a{font:inherit;cursor:pointer}button{color:#204157;font-weight:600;background:#fff;border-radius:6px;padding:8px 16px;border:1px solid var(--hair);font-size:14px}
+button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}
+nav button{background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding:10px 3px;font-size:16px}
+nav button[aria-pressed=true]{background:none;color:var(--green);border-bottom-color:var(--green)}
+section{margin:0 0 25px;background:#fff;border-radius:10px;border:1px solid var(--hair);padding:clamp(15px,2.7vw,33px)}
+.row,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row.spread{justify-content:space-between}.legend{font-size:13px;gap:10px 18px;color:#466175;margin:10px 0}
+.legend i{width:12px;height:12px;display:inline-block;border-radius:2px;margin-right:6px;vertical-align:-1px}
+canvas,img{width:100%;display:block}canvas{border-radius:8px;margin:12px 0 5px}img{margin:14px auto}
+input{accent-color:var(--green)}label{display:flex;align-items:center;gap:12px;font-size:14px}input[type=range]{flex:1;min-width:80px}output{font:600 14px Consolas,monospace;color:var(--green)}
+.note{padding:12px 18px;background:#eef7f4;border-left:4px solid #218e80;margin:18px 0 0;font-size:14px;line-height:1.8}
+footer{color:#567081;padding-bottom:28px;font-size:13px;line-height:1.7}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--hair);padding:11px}th{color:#476273;background:#f2f7f7}tr.current td{color:var(--green);font-weight:bold}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:start} .roll{overflow:auto}.roll table{min-width:480px}
+@media(max-width:750px){.cols{display:block}nav{gap:6px 14px}nav button{font-size:14px}button{font-size:13px;padding:8px}p{font-size:14px}header{padding-top:17px}#scrub{order:3;min-width:100%}}
+</style></head>
+<body>
+<header><div class="kicker">MAG 003 &nbsp; / &nbsp; 2026.12.13 &nbsp; / &nbsp; 计算实验</div>
+<h1>在两种地面运送同一对负载</h1>
+<p><strong>建议先试制 B。</strong> 它只需 3 个材料分件，细网格连续十周期前进 4.55 / 6.39 mm。两款的制造尺寸都是 24 × 6 × 3 mm，整机模型质量 384.6 mg。</p>
+<nav aria-label="查看实验环节"><button data-tab="gait">连续运动</button><button data-tab="assembly">三维装配</button><button data-tab="design">函数与搜索</button><button data-tab="checks">物理复核</button><button data-tab="trial">首件试制</button></nav>
+</header><main>
+<section id="gait">
+<div class="row spread"><h2>四个周期，同一标尺</h2><div class="row"><button data-env="ref">参考地面 · 0.55</button><button data-env="low">低摩擦 · 0.18</button></div></div>
+<p class="subtle">回放 1/3 mm 有限元网格的真实计算帧。白圈为质心，蓝点表示过去 5 ms 的法向支撑，点的大小随冲量份额变化。</p>
+<div class="row"><button id="play" class="primary">播放</button><button id="reset">回到起点</button>
+<input id="scrub" aria-label="计分进度" type="range" min="0" max="96" step="1" value="33"><output id="time"></output></div>
+<canvas width="2060" height="1130" id="motion" role="img" aria-label="同一时刻的三台软体，横向质心位移、地面接触和磁场"></canvas>
+<div class="legend"></div>
+<div class="note">停顿和回滑仍计入净位移。每 0.12 s 取相同磁场相位比较整机质心。优化时只对持续前进与结构完整性评分，A 和 B 在详细复算里都自发出现拱起和支撑转移。</div>
+<img alt="连续质心轨迹和法向冲量时空分布" src="@@07@@">
+</section>
+<section id="assembly" hidden><div class="row spread"><h2>参考构形与分件位置</h2><div class="row"><button data-part="0">A · 6 件</button><button data-part="1">B · 3 件</button></div></div>
+<p id="dims"></p>
+<div class="row"><label style="flex:1">观察方位<input type="range" min="8" max="73" id="angle" value="28"></label>
+<label style="flex:1">分解距离<input type="range" min="0" max="100" id="lift" value="46"></label>
+<button id="closeup">合拢</button><button id="separate">完全拆分</button></div>
+<canvas id="parts" width="2060" height="1030" role="img" aria-label="未变形设计的三维分材料装配和两块被动载荷"></canvas>
+<div class="legend"></div><p class="subtle">分解只沿 Z 轴分离材料和嵌件，便于观察。打印坐标取合拢状态。两枚等效块只作定位示意，打印件里是通孔。</p>
+<img src="@@08@@" alt="两套装配的材料方向与嵌件位置"></section>
+<section id="design" hidden><h2>函数能否自己长出局部结构？</h2>
+<p>一个空间函数同时返回占据评分和磁材评分。先保留模块和软包覆，再按排序取定额。全局参数允许轴线平直、起拱或反弯。可变核组再允许增加、删除、移动或缩放局部高斯函数。</p>
+<div class="note"><b>B 的核中心为 (17.70, 3.43) mm。</b> 删除这个局部项后，只有 5 个格子改变。1/3 mm 网格上，两地较小步长由 0.492 降至 0.068 mm/周期。仅清零它的磁材权重后为 0.516。局部几何和材料重新排序值得分开验证。</div>
+<img src="@@09@@" alt="B 方案去核与移除磁材权重的逐格对照">
+<p>下图演示 E 组种子 109 的真实演化路径。该路径在低摩擦加密复评中倒退。B 来自另一个种子 73。</p>
+<img src="@@02@@" alt="局部函数的亲子变化"><img src="@@03@@" alt="三种子的评价次数与时间对照"><img src="@@04@@" alt="步态和算法的散点比较">
+<p>粗网格的 E、P 中位数接近，三种子难以支持算法胜负。共有 326 个不同的双地面逐步前进设计，增加旧步态条件将筛掉其中 123 个。此数基于同一批轨迹的回放筛选。</p></section>
+<section id="checks" hidden><h2>哪些结论经得起复算？</h2>
+<p>下表每格为参考 / 低摩擦地面的净步长，单位 mm/周期。相同标签、质量与驱动，只改表中指定因素。MPM 的接触与判据来自前一版独立实现。</p>
+<div class="roll"><table><thead><tr><th>计算条件</th><th>起点</th><th>A</th><th>B</th></tr></thead><tbody>
+<tr><td>1 mm 初筛</td><td>0.327 / 0.057</td><td>0.440 / 0.448</td><td>0.347 / 0.537</td></tr>
+<tr><td>0.5 mm</td><td>0.303 / 0.064</td><td>0.587 / 0.522</td><td>0.541 / 0.735</td></tr>
+<tr><td>1/3 mm</td><td>0.309 / 0.103</td><td>0.557 / 0.498</td><td>0.492 / 0.638</td></tr>
+<tr class="current"><td>0.25 mm</td><td>0.296 / 0.092</td><td>0.526 / 0.404</td><td>0.464 / 0.639</td></tr>
+<tr><td>0.5 mm 旋转磁能</td><td>0.263 / 0.040</td><td>0.560 / 0.475</td><td>0.542 / 0.705</td></tr>
+<tr><td>MPM 1/3 mm</td><td>0.203 / 0.095</td><td>0.613 / 0.118</td><td>0.573 / 0.766</td></tr>
+</tbody></table></div>
+<div class="note">预先冻结的筛选规则选出 A。后续更细网格和独立算法改变了两地较小步长的排序。B 更值得先试制，仍需实物标定。模型对 A 的低摩擦预测分歧尤其大。</div>
+<img src="@@05@@" alt="对比网格和求解器"><img src="@@06@@" alt="摩擦、场强和干预测试"><img src="@@01@@" alt="预检与控制组">
+</section>
+<section id="trial" hidden><h2>首件建议，从配合试片开始</h2>
+<div class="cols"><div><h3>1　确认孔位和收缩</h3><p>先打 fit_coupon.stl。缺口朝左上，两排分别对应 PCB 和电池。每侧预留量从左到右为 0、0.05、0.10、0.15 mm。再用 body_fit.stl 做尺寸试装。</p>
+<h3>2　区分两种材料和两个方向</h3><p>B 的软材为 174 mm³，+X 和 −X 磁材分别为 21 和 75 mm³。保持分件共坐标。STL 以毫米导入，Z=0 放平台。3MF 记录装配与颜色，本机旧版切片器请走 STL 路径。</p></div>
+<div><h3>3　验证承载与驱动</h3><p>选用被动替代件，校准质量、刚度、黏结和实际剩磁。浇注模可试外形，内腔没有磁区隔板。磁场、材料和摩擦数值均为未标定的试验假设。</p>
+<h3>4　记录同相位步长</h3><p>测量地面摩擦。固定同一外场，先无场沉降两周期，再预热三周期。采集连续十步与接触视频，按全质量质心计算正向和回滑。</p></div></div>
+<div class="note">此包提供名义几何和二维动力学证据。孔位未补偿，面外翘曲、分区黏结、真实嵌件的磁性以及磁化工序未验证。</div>
+<img src="@@08@@" alt="名义装配与材料方向"></section>
+<footer>MAG 003　·　二维平面应变计算　/　等厚拉伸的三维制造几何　/　未进行实物打印或测试<br>本页全部数据内嵌，离线可用。详细模型、账本与逐次复算记录见项目报告。</footer></main>
+<script>
+const data=@@payload@@;
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+let env="ref",part=1,timer=null;
+function pressed(k,v){all('[data-'+k+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[k]===String(v))))}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function tab(k){stop();all('section').forEach(p=>p.hidden=p.id!==k);pressed('tab',k)}
+all('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+all('.legend').forEach(el=>el.innerHTML=[1,2,5,3,4].map((n,i)=>'<span><i style="background:'+data.colors[n]+'"></i>'+['软材','磁材 +X','磁材 −X','电池等效块','PCB 等效块'][i]+'</span>').join(''));
+const ink='#152F42',teal='#00776E',gray='#557084',blue='#295EB5';
+function base(id,h){const c=$(id).getContext("2d");c.setTransform(2,0,0,2,0,0);c.fillStyle='#f4f8f9';c.fillRect(0,0,1030,h);return c}
+function write(c,x,y,s,size=15,color=ink,bold=false){c.fillStyle=color;c.font=(bold?'600 ':'')+size+'px "Microsoft YaHei",sans-serif';c.fillText(s,x,y)}
+function line(c,a,b,col,w=1){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+function dot(c,p,r,col){c.beginPath();c.arc(...p,r,0,7);c.fillStyle=col;c.fill()}
+function frame(){
+ const c=base('motion',565),j=+$('scrub').value,m=data.motion[env],B=m[0].field[j];
+ $('time').textContent=(j/24).toFixed(2)+' T   /   '+5*j+' ms';
+ write(c,22,31,'水平累计位移',15,gray);write(c,225,31,'前进方向   +X    →',15,gray);
+ write(c,662,31,'磁场   ('+B[0].toFixed(2)+', '+B[1].toFixed(2)+') mT',15,gray);
+ const tip=[953+5*B[0],25-5*B[1]];line(c,[953,25],tip,'#C34343',2);dot(c,tip,3,'#C34343');
+ m.forEach((r,i)=>{
+  const y=205+166*i,k=23,pt=(x,v)=>[222+k*x,y-k*v],xy=r.xy[j];
+  for(let t=0;t<=32;t+=4){line(c,pt(t,0),pt(t,6.65),'#d8e3e7');if(i===2)write(c,pt(t,0)[0]-6,y+21,t,12,gray)}
+  line(c,pt(0,0),pt(32,0),ink,1.4);
+  for(const [kind,loops] of Object.entries(r.loops)){
+    c.beginPath();for(const ids of loops){ids.forEach((n,q)=>{let p=pt(xy[2*n]/1000,xy[2*n+1]/1000);if(q)c.lineTo(...p);else c.moveTo(...p)});c.closePath()}
+    c.fillStyle=data.colors[kind];c.fill('evenodd')
+  }
+  r.contact[j].forEach(([x,a])=>dot(c,pt(x,0),1.8+6*Math.sqrt(a),blue));
+  for(let t=1;t<=j;t++)line(c,pt(...r.com[t-1]),pt(...r.com[t]),ink,1.5);
+  let p=pt(...r.com[j]);dot(c,p,6.6,ink);dot(c,p,5,'white');dot(c,p,2.7,ink);
+  let dx=r.com[j][0]-r.com[0][0];
+  write(c,23,y-86,['起点  19','A   固定核','B   可变核'][i],20,ink,true);
+  write(c,23,y-51,(dx>=0?'+':'')+dx.toFixed(3)+' mm',21,teal,true)
+ });write(c,982,558,'mm',13,gray)
+}
+$('play').onclick=()=>{if(timer)return stop();if(+$('scrub').value>=96)$('scrub').value=0;$('play').textContent='暂停';timer=setInterval(()=>{$('scrub').value=+$('scrub').value+1;frame();if(+$('scrub').value===96)stop()},80)};
+$('reset').onclick=()=>{stop();$('scrub').value=0;frame()};$('scrub').oninput=()=>{stop();frame()};
+all('[data-env]').forEach(b=>b.onclick=()=>{env=b.dataset.env;pressed('env',env);frame()});
+function model(){
+ const c=base('parts',515),a=data.labels[part],phi=+$('angle').value*Math.PI/180,S=Math.sin(phi),C=Math.cos(phi),lift=+$('lift').value/100;
+ const layer=t=>[0,0,1,2,2,1][t],kind=(x,y)=>{let t=a[y]?.[x]||0;return t===2&&x>=12?5:t};
+ const p=(x,y,z)=>[C*x-S*y,-.54*(S*x+C*y)-.842*z];
+ let list=[],xs=[],ys=[];
+ const color=(tag,f)=>'rgb('+data.colors[tag].slice(1).match(/../g).map(t=>Math.round(parseInt(t,16)*f)).join(',')+')';
+ function patch(points,tag,f){list.push([points,color(tag,f)]);points.forEach(([x,y])=>{xs.push(x);ys.push(y)})}
+ for(let l=0;l<3;l++)for(let y=7;y>=0;y--)for(let x=23;x>=0;x--){
+  let t=kind(x,y);if(!t||layer(t)!==l)continue;
+  const z=5*l*lift,Q=[[x,y],[x+1,y],[x+1,y+1],[x,y+1]],U=Q.map(([x,y])=>p(x,y,z+3)),D=Q.map(([x,y])=>p(x,y,z));
+  for(const [i,j,v,f] of [[0,1,kind(x,y-1),.78],[3,0,kind(x-1,y),.61]])if(!v||layer(v)!==l)patch([D[i],D[j],U[j],U[i]],t,f);
+  patch(U,t,1)
+ }
+ const lo=Math.min(...xs),hi=Math.max(...xs),bot=Math.min(...ys),top=Math.max(...ys),k=Math.min(920/(hi-lo),423/(top-bot));
+ const conv=([x,y])=>[515+(x-(hi+lo)/2)*k,255+(y-(bot+top)/2)*k];
+ list.forEach(([poly,col])=>{c.beginPath();poly.forEach((v,n)=>n?c.lineTo(...conv(v)):c.moveTo(...conv(v)));c.closePath();c.fillStyle=c.strokeStyle=col;c.lineWidth=.75;c.fill();c.stroke()});
+ write(c,22,32,part?'B  /  5fc4b02493fb':'A  /  9c7a22e9a497',15,gray,true);
+ write(c,22,493,'24 × 6 × 3 mm    ·    Z 向分解    '+Math.round(lift*100)+'%',15,gray);
+ $('dims').textContent=part?'B   软材 174 mm³   /   正向磁材 21 mm³   /   反向磁材 75 mm³':'A   软材 174 mm³   /   正向磁材 12 mm³   /   反向磁材 84 mm³'
+}
+$('angle').oninput=$('lift').oninput=model;$('separate').onclick=()=>{$('lift').value=100;model()};$('closeup').onclick=()=>{$('lift').value=0;model()};
+all('[data-part]').forEach(b=>b.onclick=()=>{part=+b.dataset.part;pressed('part',part);model()});
+tab('gait');pressed('env',env);pressed('part',part);frame();model();
+</script></body></html>

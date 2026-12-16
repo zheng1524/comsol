@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "design_sha": "5fc4b02493fb20f536efff10ddf43e8016821d4bebe80ae83c2dc2b950095999",
+    "cell_mm": 1.0,
+    "depth_mm": 3.0,
+    "origins": [
+      [
+        4,
+        3
+      ],
+      [
+        18,
+        2
+      ]
+    ],
+    "module_wh_cells": [
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "exporter_sha256": "0279094f41d423bb543380a6fd6a6157bf689f3ec6de2e0e6a1460339127eacc",
+    "lib3mf": "2.5.0"
+  },
+  "source_record": "reserve.json",
+  "source_record_sha256": "66fc83a4024a29d2a2aa5e4f593355aa10ed9189fb63932150a6b530fb92194c",
+  "source_config_sha256": "635579471fd479ecaab06f115bc458ac700faa50f03c8f8ce4893c470ebfb11e",
+  "units": "mm",
+  "size_mm": [
+    24.0,
+    6.0,
+    3.0
+  ],
+  "parts_mm3": {
+    "soft_01": 174.0,
+    "mag_plus_x_01": 21.0,
+    "mag_minus_x_01": 75.0
+  },
+  "body_mm3": 270.0,
+  "pocket_volumes_mm3": [
+    18,
+    6
+  ],
+  "sha256": {
+    "body_fit.stl": "4ca64da92dc184cc804f979e3e363486918cca99db7d9797b86d81f483c7b968",
+    "layout.svg": "1a915bbc689ea1c2aad1b377a3a62c56bd442873c3b852d01a8e491e1b7969a5",
+    "mag_minus_x_01.stl": "5b47fda7b84f2efdba13d57c68f8f29007c9adf128bde3ff8af17c8f5553348a",
+    "mag_plus_x_01.stl": "410ce220634566aae5fb3dee553f32095c9478ebc931c4ebe9af9e50f75925af",
+    "materials.3mf": "f61dd2516778e687e838c0cd0d92593fb530abd3175468bd59483651101597b6",
+    "soft_01.stl": "cf8e6ad7b3fe3f6a26c04bde5314794643b6565cc72b5d3799ad9ed472918ad7"
+  }
+}

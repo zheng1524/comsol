@@ -1,0 +1,11 @@
+{
+  "version": "003.1",
+  "seed": 23,
+  "rounds": 12,
+  "methods": ["A", "F", "D", "N"],
+  "workers": 6,
+  "training_slots": 96,
+  "review_slots": 30,
+  "final_audit_slots": 16,
+  "baseline_audit_reused_from": ["repeat", "half", "mesh", "long"]
+}

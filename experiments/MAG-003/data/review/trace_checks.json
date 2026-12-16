@@ -1,0 +1,128 @@
+[
+  {
+    "file": "085eece81c2e-low-fine.npz",
+    "frames": 217,
+    "boundary_edges": 198,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 3.97904784676939e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "085eece81c2e-ref-fine.npz",
+    "frames": 217,
+    "boundary_edges": 198,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 3.4563166551038194e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "55c45dde7552-low-fine.npz",
+    "frames": 217,
+    "boundary_edges": 192,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 3.164583972647961e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "55c45dde7552-ref-fine.npz",
+    "frames": 217,
+    "boundary_edges": 192,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 3.5643372697791165e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "5fc4b02493fb-low-fine.npz",
+    "frames": 217,
+    "boundary_edges": 186,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 4.249804419487191e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "5fc4b02493fb-ref-fine.npz",
+    "frames": 217,
+    "boundary_edges": 186,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 3.269922821402815e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "9c7a22e9a497-low-fine.npz",
+    "frames": 217,
+    "boundary_edges": 192,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 4.0444296800501434e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "9c7a22e9a497-ref-fine.npz",
+    "frames": 217,
+    "boundary_edges": 192,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 4.4570512613972824e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "b6e6b8a67239-low-fine.npz",
+    "frames": 217,
+    "boundary_edges": 174,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 2.9350664121352565e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "b6e6b8a67239-ref-fine.npz",
+    "frames": 217,
+    "boundary_edges": 174,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 4.0076136187394695e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "ddbeb4a5cfe8-low-fine.npz",
+    "frames": 217,
+    "boundary_edges": 192,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 3.330836051418373e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "ddbeb4a5cfe8-ref-fine.npz",
+    "frames": 217,
+    "boundary_edges": 192,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 4.120926178075024e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "dead1cb127fc-low-fine.npz",
+    "frames": 217,
+    "boundary_edges": 180,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 3.291820682704838e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  },
+  {
+    "file": "dead1cb127fc-ref-fine.npz",
+    "frames": 217,
+    "boundary_edges": 180,
+    "first_crossing": -1,
+    "max_COM_diff_mm": 3.724165154039838e-08,
+    "min_y_mm": 0.0,
+    "friction_bound": true
+  }
+]

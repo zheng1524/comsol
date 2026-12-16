@@ -1,0 +1,45 @@
+{
+  "chronology_local": {
+    "last_training_receipt": "2026-12-16T14:17:01.029985",
+    "centers_written": "2026-12-16T14:17:01.893853",
+    "first_review_input": "2026-12-16T14:17:01.908867"
+  },
+  "stamp_order": true,
+  "centers_semantic_replay": true,
+  "resumed_through": [
+    1,
+    12
+  ],
+  "reopened": {
+    "baseline": {
+      "solution_blocks": 4,
+      "reopen_s": 33.25273130000005,
+      "sha256": "e28a285eaeea0e0b716bade4b81cdcec18f0f7afc6962dba7fdd414bd540e0b3"
+    },
+    "A_nominal": {
+      "solution_blocks": 4,
+      "reopen_s": 26.036651099999744,
+      "sha256": "7af9933d8d9e284de608ed3627e658eabbf7d18e2bfd16cc2c4cac938aca65cf"
+    },
+    "N_nominal": {
+      "solution_blocks": 4,
+      "reopen_s": 28.19504179999967,
+      "sha256": "b07fd53ea8c61a962cc46ab70ca6f8267f1182d393b61da5f01656815403929c"
+    }
+  },
+  "formal_reviews": 30,
+  "non_nominal_review_inputs_in_train_or_pilot": 0,
+  "design_hashes": {
+    "A": "2c7c95f1aa6eea3c701f9ed18adab6731aa9e06ed059f2663a219dac1589799a",
+    "B": "3763d9acd841d2a9f6646ca4b07020139c9d75e9ab66f858880aa3621106dc3c",
+    "D": "4c1e2dd2ec0c23f7e442fc3af2e078b9cb425175d9b567bc0998810f88ca33ff",
+    "F": "ce3abd4556db898ba51c22150ea773d572892ce2365acb1c2dd7d8a6e3fba38c",
+    "N": "c4897dc6e0c8ffbae041aa5e8dd68a652e67665e2bfb53590c2d7cfd8d89d666"
+  },
+  "single_case_test": {
+    "S": 0.11144323285674407,
+    "wall_s": 198.74984600000062,
+    "raw_sha256": "fe09bafb45dcb25326948ceccff26fdd8300f2b30100bb182580ca86091da4d5",
+    "mph_sha256": "815980b709c974d8e752fc78d34cd3b7db1747fce1489b557a2dc44d64b68133"
+  }
+}

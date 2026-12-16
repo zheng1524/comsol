@@ -1,0 +1,20 @@
+{
+  "files": {
+    "Crawl.java.in": "a8123f5654b854bd0f99eaca98247d57d53a4821bd1b7e939108cba7c0e4aec9",
+    "solve.py": "ad69b413caeecfbc2b67426773fa52f546ea6f6ecdd701e751e549b38abb3d7f",
+    "geometry.py": "04cab88bea2bed8f4fb7ebddd5531fdbdc5d6d136688895d46fd8afdfff0c392",
+    "mesh.py": "346559642640614149ed3014d0390050255e80aab8e96af8050b5509c474462b",
+    "evaluate.py": "0b39dbc3fb8757abd14add9b9385550b8478faaee3e6c933a62dcafda4888b3f",
+    "spsa.py": "4da08df2d7b76790b86f51c76f6f944d5be4ff490e29884fe3ddbc7236a6da38",
+    "scenarios.json": "26a248af21a934eb32867b8c53dce3108147f8df14edd1c2a9ffe4df5fd011d3",
+    "batch.py": "3436a05e375868b632d88a9316f856b2a899245eab36068441e39acbf4082da9",
+    "pilot.py": "5857e9e287d472b0c5c8d3f58e418a4ad18507b2da93552b0da341f676e39d34",
+    "FROZEN.md": "7cb6d9c1058435f33fd29fab62c5e4aa55d9b4c24a5c5ba282d05cfd0ff6a0cd",
+    "protocol.json": "aaa85d02469c6e81c4bfd2de636396260b76b366a9e35d385c970e5f707f49f2"
+  },
+  "rules": {
+    "scale": 0.11144323285674007,
+    "delta": 0.018876873584537268,
+    "threshold": 0.037753747169074536
+  }
+}

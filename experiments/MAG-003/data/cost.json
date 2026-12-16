@@ -1,0 +1,90 @@
+{
+  "total": {
+    "forwards": 1557,
+    "steps": 67697376,
+    "call_s": 5238.993519199823
+  },
+  "by_phase": {
+    "anchor": {
+      "forwards": 8,
+      "steps": 456408,
+      "call_s": 69.7238217000122
+    },
+    "history_check": {
+      "forwards": 12,
+      "steps": 649296,
+      "call_s": 68.40803850001248
+    },
+    "panel": {
+      "forwards": 34,
+      "steps": 1226448,
+      "call_s": 43.01084569998784
+    },
+    "pilot_checks": {
+      "forwards": 23,
+      "steps": 1430784,
+      "call_s": 88.07701379997889
+    },
+    "audit": {
+      "forwards": 20,
+      "steps": 1922400,
+      "call_s": 482.000632100011
+    },
+    "B_control": {
+      "forwards": 2,
+      "steps": 144288,
+      "call_s": 16.39360789998318
+    },
+    "confirm": {
+      "forwards": 8,
+      "steps": 1128240,
+      "call_s": 427.941445000004
+    },
+    "full": {
+      "forwards": 56,
+      "steps": 6222384,
+      "call_s": 1063.8461279999901
+    },
+    "interventions": {
+      "forwards": 19,
+      "steps": 1262520,
+      "call_s": 156.26744259998668
+    },
+    "mesh": {
+      "forwards": 38,
+      "steps": 2741472,
+      "call_s": 355.7955548999744
+    },
+    "mpm": {
+      "forwards": 4,
+      "steps": 324000,
+      "call_s": 245.1211641000118
+    },
+    "reserve": {
+      "forwards": 7,
+      "steps": 744768,
+      "call_s": 204.14109469999676
+    },
+    "reserve_mpm": {
+      "forwards": 2,
+      "steps": 162000,
+      "call_s": 113.57988240002305
+    },
+    "settling": {
+      "forwards": 4,
+      "steps": 657312,
+      "call_s": 82.9627248000179
+    },
+    "stress": {
+      "forwards": 28,
+      "steps": 2020032,
+      "call_s": 268.354607900008
+    },
+    "search": {
+      "forwards": 1292,
+      "steps": 46605024,
+      "call_s": 1553.3695150998246
+    }
+  },
+  "formal_elapsed_s": 312.49
+}

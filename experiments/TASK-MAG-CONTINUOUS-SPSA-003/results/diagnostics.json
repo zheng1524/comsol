@@ -1,0 +1,711 @@
+[
+  {
+    "id": "probe2",
+    "record": "native_log_excerpt",
+    "lines": [
+      "CHECK version COMSOL Multiphysics 6.1 (开发版本: 252)",
+      "CHECK product STRUCTURALMECHANICS true",
+      "CHECK product NONLINEARSTRUCTMATERIALS true",
+      "CHECK product OPTIMIZATION true",
+      "CHECK unknown SME",
+      "CHECK unknown OPTLAB",
+      "CHECK unknown NONLINEARSTRUCTURALMATERIALS",
+      "CHECK created HyperelasticModel",
+      "CHECK created Contact",
+      "CHECK created Sensitivity",
+      "CHECK tip_m 1.7223031392572317E-6",
+      "保存时间: 0 s.",
+      "总时间: 35 s."
+    ]
+  },
+  {
+    "id": "reopen",
+    "record": "verification.json",
+    "values": {
+      "input": "probe_Strip.mph",
+      "output": "reopened.mph",
+      "batch_s": 36.911683899999844,
+      "solution_parts_sha256": {
+        "solution1.mphbin": "5f1d17506934a18174d01015f909f65102c3a05fecc7f02049de52c2d1091420",
+        "solutionblock1.mphbin": "20c07e1533ea71a7f9b6226ccbc2082207e5d98d5190d592302cc20ec66f33fa",
+        "solutionstatic1.mphbin": "de14675b9c0f3f9d3ead8b829df434f76f3d9f57b55fbdf6a44fbd46ecefbd53"
+      },
+      "same_parts_and_bytes": true
+    }
+  },
+  {
+    "id": "reopen",
+    "record": "native_log_excerpt",
+    "lines": [
+      "保存时间: 0 s.",
+      "总时间: 23 s."
+    ]
+  },
+  {
+    "id": "verifyZero",
+    "record": "native.json",
+    "values": {
+      "task": "reopen",
+      "original": "case_Robot.mph",
+      "sha256": "e28a285eaeea0e0b716bade4b81cdcec18f0f7afc6962dba7fdd414bd540e0b3",
+      "reopen_s": 33.25273130000005,
+      "reopen_code": 0,
+      "parts": {
+        "solution1.mphbin": "fcc4893472d5b357425d1ca8d17df1977ae5c8e3b863b6bab752cd0478a900c9",
+        "solutionstatic1.mphbin": "0837da461e2a491671828f61308aa5e9eb14a8f3c2049777fea1b9a4688584e3",
+        "solutionblock1.mphbin": "44eba645497b00ccc1c272609e11348c088e5e34eaaba91217b44715c4a7dd83",
+        "solutionblock2.mphbin": "aecb9f2a175a5f41407f74f8ffe865ea80a01170f2bf86035f851f58dd03028d"
+      },
+      "same": true
+    }
+  },
+  {
+    "id": "verifyA",
+    "record": "native.json",
+    "values": {
+      "task": "reopen",
+      "original": "case_Robot.mph",
+      "sha256": "7af9933d8d9e284de608ed3627e658eabbf7d18e2bfd16cc2c4cac938aca65cf",
+      "reopen_s": 26.036651099999744,
+      "reopen_code": 0,
+      "parts": {
+        "solution1.mphbin": "a8a4af7c30cd8c8c254656c03c1c0b623cafb504aaf89140bb769dc8ba06276e",
+        "solutionstatic1.mphbin": "0837da461e2a491671828f61308aa5e9eb14a8f3c2049777fea1b9a4688584e3",
+        "solutionblock1.mphbin": "44eba645497b00ccc1c272609e11348c088e5e34eaaba91217b44715c4a7dd83",
+        "solutionblock2.mphbin": "61d6724c88b503072a61f2b571223fe942b115afc8d9ade7c37df3039d139317"
+      },
+      "same": true
+    }
+  },
+  {
+    "id": "verifyN",
+    "record": "native.json",
+    "values": {
+      "task": "reopen",
+      "original": "case_Robot.mph",
+      "sha256": "b07fd53ea8c61a962cc46ab70ca6f8267f1182d393b61da5f01656815403929c",
+      "reopen_s": 28.19504179999967,
+      "reopen_code": 0,
+      "parts": {
+        "solution1.mphbin": "b9ab3613641df1c2398694b0ea84416f3c0162bdc3541801b47b3ae74456594e",
+        "solutionstatic1.mphbin": "0837da461e2a491671828f61308aa5e9eb14a8f3c2049777fea1b9a4688584e3",
+        "solutionblock1.mphbin": "44eba645497b00ccc1c272609e11348c088e5e34eaaba91217b44715c4a7dd83",
+        "solutionblock2.mphbin": "ba92d10e5efd7aebfe837e9ed9e15f13f1aaaea539e46d5642810fc897025c90"
+      },
+      "same": true
+    }
+  },
+  {
+    "id": "adj1",
+    "record": "native.json",
+    "values": {
+      "task": "Adjoint",
+      "compile_s": 13.36504160000004,
+      "compile_code": 0,
+      "batch_s": 99.6068379999997,
+      "batch_code": 0,
+      "output": [
+        "ADJ START z=0.02 sensitivity=false",
+        "ADJ STATE z=0.02 J_um=49.56763277543129 build_solve_s=41.805336501",
+        "ADJ START z=-0.02 sensitivity=false",
+        "ADJ STATE z=-0.02 J_um=49.8682299374009 build_solve_s=13.2138363",
+        "ADJ DIFF h=0.02 centered_um=-7.514929049240138",
+        "ADJ START z=0.005 sensitivity=false",
+        "ADJ STATE z=0.005 J_um=49.68099548491136 build_solve_s=9.3478297",
+        "ADJ START z=-0.005 sensitivity=false",
+        "ADJ STATE z=-0.005 J_um=49.75614509732044 build_solve_s=9.4922024",
+        "ADJ DIFF h=0.005 centered_um=-7.514961240908491",
+        "ADJ START z=0.0 sensitivity=true",
+        "ADJ STATE z=0.0 J_um=49.71861288685986 build_solve_s=8.382192301",
+        "ADJ SOLVER method=adjoint Adj=0 Fsens=1 Sens=0"
+      ],
+      "complete": false
+    }
+  },
+  {
+    "id": "adj1",
+    "record": "native_log_excerpt",
+    "lines": [
+      "ADJ START z=0.02 sensitivity=false",
+      "ADJ STATE z=0.02 J_um=49.56763277543129 build_solve_s=41.805336501",
+      "ADJ START z=-0.02 sensitivity=false",
+      "ADJ STATE z=-0.02 J_um=49.8682299374009 build_solve_s=13.2138363",
+      "ADJ DIFF h=0.02 centered_um=-7.514929049240138",
+      "ADJ START z=0.005 sensitivity=false",
+      "ADJ STATE z=0.005 J_um=49.68099548491136 build_solve_s=9.3478297",
+      "ADJ START z=-0.005 sensitivity=false",
+      "ADJ STATE z=-0.005 J_um=49.75614509732044 build_solve_s=9.4922024",
+      "ADJ DIFF h=0.005 centered_um=-7.514961240908491",
+      "ADJ START z=0.0 sensitivity=true",
+      "使用伴随法的灵敏度分析。",
+      "ADJ STATE z=0.0 J_um=49.71861288685986 build_solve_s=8.382192301",
+      "ADJ SOLVER method=adjoint Adj=0 Fsens=1 Sens=0",
+      "保存时间: 0 s.",
+      "总时间: 83 s."
+    ]
+  },
+  {
+    "id": "adj2",
+    "record": "native.json",
+    "values": {
+      "task": "Adjoint",
+      "compile_s": 13.219171599999754,
+      "compile_code": 0,
+      "batch_s": 91.51202250000006,
+      "batch_code": 0,
+      "output": [
+        "ADJ START z=0.02 sensitivity=false",
+        "ADJ STATE z=0.02 J_um=49.56763277543129 build_solve_s=37.893202800000005",
+        "ADJ START z=-0.02 sensitivity=false",
+        "ADJ STATE z=-0.02 J_um=49.8682299374009 build_solve_s=9.186316",
+        "ADJ DIFF h=0.02 centered_um=-7.514929049240138",
+        "ADJ START z=0.005 sensitivity=false",
+        "ADJ STATE z=0.005 J_um=49.68099548491136 build_solve_s=8.5107967",
+        "ADJ START z=-0.005 sensitivity=false",
+        "ADJ STATE z=-0.005 J_um=49.75614509732044 build_solve_s=7.9504964000000005",
+        "ADJ DIFF h=0.005 centered_um=-7.514961240908491",
+        "ADJ START z=0.0 sensitivity=true",
+        "ADJ STATE z=0.0 J_um=49.71861288685986 build_solve_s=9.7933467",
+        "ADJ SOLVER method=adjoint Adj=0 Fsens=1 Sens=0",
+        "ADJ GRAD fsens_um=-7.514963387024726",
+        "ADJ CHECK h=0.02 abs_um=3.433778458816761E-5 relative=4.56927595233113E-6",
+        "ADJ CHECK h=0.005 abs_um=2.14611623494676E-6 relative=2.855791488669493E-7",
+        "ADJ END fd_relative_change=4.283677230160826E-6 pass=true"
+      ],
+      "complete": true
+    }
+  },
+  {
+    "id": "adj2",
+    "record": "native_log_excerpt",
+    "lines": [
+      "ADJ START z=0.02 sensitivity=false",
+      "ADJ STATE z=0.02 J_um=49.56763277543129 build_solve_s=37.893202800000005",
+      "ADJ START z=-0.02 sensitivity=false",
+      "ADJ STATE z=-0.02 J_um=49.8682299374009 build_solve_s=9.186316",
+      "ADJ DIFF h=0.02 centered_um=-7.514929049240138",
+      "ADJ START z=0.005 sensitivity=false",
+      "ADJ STATE z=0.005 J_um=49.68099548491136 build_solve_s=8.5107967",
+      "ADJ START z=-0.005 sensitivity=false",
+      "ADJ STATE z=-0.005 J_um=49.75614509732044 build_solve_s=7.9504964000000005",
+      "ADJ DIFF h=0.005 centered_um=-7.514961240908491",
+      "ADJ START z=0.0 sensitivity=true",
+      "使用伴随法的灵敏度分析。",
+      "ADJ STATE z=0.0 J_um=49.71861288685986 build_solve_s=9.7933467",
+      "ADJ SOLVER method=adjoint Adj=0 Fsens=1 Sens=0",
+      "ADJ GRAD fsens_um=-7.514963387024726",
+      "ADJ CHECK h=0.02 abs_um=3.433778458816761E-5 relative=4.56927595233113E-6",
+      "ADJ CHECK h=0.005 abs_um=2.14611623494676E-6 relative=2.855791488669493E-7",
+      "ADJ END fd_relative_change=4.283677230160826E-6 pass=true",
+      "保存时间: 0 s.",
+      "总时间: 74 s."
+    ]
+  },
+  {
+    "id": "bdf1",
+    "record": "native.json",
+    "values": {
+      "generator_sha256": "aed11db4907dbd05bd0954c073d4acfadef5294ad8d2dd52ba11af600b7b249f",
+      "compile_s": 15.271519899999475,
+      "compile_code": 0,
+      "output": [
+        "BDF VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+        "BDF TRIAL z=0.0 adjoint=true",
+        "BDF BEGIN bdf",
+        "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 14.1357218",
+        "BDF FAIL z=0.0 adjoint=true java.lang.IllegalStateException: solver tags []"
+      ],
+      "batch_s": 34.64477890000035,
+      "batch_code": 0
+    }
+  },
+  {
+    "id": "bdf1",
+    "record": "diagnostic.json",
+    "values": {
+      "baseline": {
+        "id": "bdf",
+        "z": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xi": [
+          0.35,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mode": "robot",
+        "A": 0.5,
+        "period": 0.12,
+        "fpc": 60,
+        "sub": 2,
+        "cycles": -1,
+        "kn": 20000000.0,
+        "vr": 0.0005,
+        "visc": 0.8,
+        "load": 1200000.0,
+        "sense": 1.0,
+        "fine": 0,
+        "rhoinf": 0.5
+      },
+      "diagnostic_only": true,
+      "forward": "manual BDF2",
+      "adjoint_backward": "COMSOL automatic",
+      "end_s": 0.36,
+      "dt_s": 0.001,
+      "coordinate": "t0",
+      "radii": [
+        0.02,
+        0.005
+      ],
+      "relative_check": 0.05,
+      "objective": "horizontal displacement of total COM in um at 0.36 s",
+      "java_sha256": "e4de497a8e1667d8f0f4a856734d3a1709d2e9f1d4428bde183a30f7c320eda0",
+      "template_sha256": "a8123f5654b854bd0f99eaca98247d57d53a4821bd1b7e939108cba7c0e4aec9"
+    }
+  },
+  {
+    "id": "bdf1",
+    "record": "native_log_excerpt",
+    "lines": [
+      "BDF VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+      "BDF TRIAL z=0.0 adjoint=true",
+      "BDF BEGIN bdf",
+      "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 14.1357218",
+      "BDF FAIL z=0.0 adjoint=true java.lang.IllegalStateException: solver tags []",
+      "总时间: 18 s."
+    ]
+  },
+  {
+    "id": "bdf2",
+    "record": "native.json",
+    "values": {
+      "generator_sha256": "f1a96164cb08f26b730402a85a2ace7a128ab8ab090cdf9d0fe2902c6428bffc",
+      "compile_s": 13.472170999999435,
+      "compile_code": 0,
+      "output": [
+        "BDF VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+        "BDF TRIAL z=0.0 adjoint=true",
+        "BDF BEGIN bdf",
+        "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 13.576046600000002",
+        "BDF FEATURE st1 StudyStep",
+        "BDF FEATURE v1 Variables",
+        "BDF FEATURE t1 Time",
+        "BDF FAIL z=0.0 adjoint=true Exception:"
+      ],
+      "batch_s": 33.554123699999764,
+      "batch_code": 0
+    }
+  },
+  {
+    "id": "bdf2",
+    "record": "diagnostic.json",
+    "values": {
+      "baseline": {
+        "id": "bdf",
+        "z": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xi": [
+          0.35,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mode": "robot",
+        "A": 0.5,
+        "period": 0.12,
+        "fpc": 60,
+        "sub": 2,
+        "cycles": -1,
+        "kn": 20000000.0,
+        "vr": 0.0005,
+        "visc": 0.8,
+        "load": 1200000.0,
+        "sense": 1.0,
+        "fine": 0,
+        "rhoinf": 0.5
+      },
+      "diagnostic_only": true,
+      "forward": "manual BDF2",
+      "adjoint_backward": "COMSOL automatic",
+      "end_s": 0.36,
+      "dt_s": 0.001,
+      "coordinate": "t0",
+      "radii": [
+        0.02,
+        0.005
+      ],
+      "relative_check": 0.05,
+      "objective": "horizontal displacement of total COM in um at 0.36 s",
+      "java_sha256": "0ab20480dab36e329f6700368e71894799462a66307bfb58cf51a50dbfb444a6",
+      "template_sha256": "a8123f5654b854bd0f99eaca98247d57d53a4821bd1b7e939108cba7c0e4aec9"
+    }
+  },
+  {
+    "id": "bdf2",
+    "record": "native_log_excerpt",
+    "lines": [
+      "BDF VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+      "BDF TRIAL z=0.0 adjoint=true",
+      "BDF BEGIN bdf",
+      "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 13.576046600000002",
+      "BDF FEATURE st1 StudyStep",
+      "BDF FEATURE v1 Variables",
+      "BDF FEATURE t1 Time",
+      "BDF FAIL z=0.0 adjoint=true Exception:",
+      "总时间: 18 s."
+    ]
+  },
+  {
+    "id": "bdf3",
+    "record": "native.json",
+    "values": {
+      "generator_sha256": "cae03b93fcebbe4614df47eab00ac2c9a6946299a7ec35a9b22c8d769d1cf1a0",
+      "compile_s": 15.750598999999966,
+      "compile_code": 0,
+      "output": [
+        "BDF VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+        "BDF TRIAL z=0.0 adjoint=true",
+        "BDF BEGIN bdf",
+        "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 14.9244526",
+        "BDF FEATURE st1 StudyStep",
+        "BDF FEATURE v1 Variables",
+        "BDF FEATURE t1 Time",
+        "BDF TIME_FEATURE dDef Direct",
+        "BDF TIME_FEATURE aDef Advanced",
+        "BDF TIME_FEATURE sn1 Sensitivity",
+        "BDF TIME_FEATURE fc1 FullyCoupled",
+        "BDF SENS_METHOD adjoint",
+        "BDF START z=0.0 adjoint=true dt=0.001 end=0.36 build_s=19.6434643",
+        "BDF FAIL z=0.0 adjoint=true Exception:"
+      ],
+      "batch_s": 63.01688439999998,
+      "batch_code": 0
+    }
+  },
+  {
+    "id": "bdf3",
+    "record": "diagnostic.json",
+    "values": {
+      "baseline": {
+        "id": "bdf",
+        "z": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xi": [
+          0.35,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mode": "robot",
+        "A": 0.5,
+        "period": 0.12,
+        "fpc": 60,
+        "sub": 2,
+        "cycles": -1,
+        "kn": 20000000.0,
+        "vr": 0.0005,
+        "visc": 0.8,
+        "load": 1200000.0,
+        "sense": 1.0,
+        "fine": 0,
+        "rhoinf": 0.5
+      },
+      "diagnostic_only": true,
+      "forward": "manual BDF2",
+      "adjoint_backward": "COMSOL automatic",
+      "end_s": 0.36,
+      "dt_s": 0.001,
+      "coordinate": "t0",
+      "radii": [
+        0.02,
+        0.005
+      ],
+      "relative_check": 0.05,
+      "objective": "horizontal displacement of total COM in um at 0.36 s",
+      "java_sha256": "3a416a07afad03af6c7636f022b31624944151eb39076a67398502caf5af9eba",
+      "template_sha256": "a8123f5654b854bd0f99eaca98247d57d53a4821bd1b7e939108cba7c0e4aec9"
+    }
+  },
+  {
+    "id": "bdf3",
+    "record": "native_log_excerpt",
+    "lines": [
+      "BDF VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+      "BDF TRIAL z=0.0 adjoint=true",
+      "BDF BEGIN bdf",
+      "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 14.9244526",
+      "BDF FEATURE st1 StudyStep",
+      "BDF FEATURE v1 Variables",
+      "BDF FEATURE t1 Time",
+      "BDF TIME_FEATURE dDef Direct",
+      "BDF TIME_FEATURE aDef Advanced",
+      "BDF TIME_FEATURE sn1 Sensitivity",
+      "BDF TIME_FEATURE fc1 FullyCoupled",
+      "BDF SENS_METHOD adjoint",
+      "BDF START z=0.0 adjoint=true dt=0.001 end=0.36 build_s=19.6434643",
+      "BDF FAIL z=0.0 adjoint=true Exception:",
+      "伴随解失败。",
+      "总时间: 46 s."
+    ]
+  },
+  {
+    "id": "split1",
+    "record": "native.json",
+    "values": {
+      "generator_sha256": "b4b341325163f2d7b303892faed7c5b3dfc5e474f6bab5838bbf1b0c74b25bac",
+      "compile_s": 13.621761499999593,
+      "compile_code": 0,
+      "output": [
+        "BDF VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+        "BDF TRIAL z=0.0 adjoint=true",
+        "BDF BEGIN bdf",
+        "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 14.250705000000002",
+        "BDF FEATURE st1 StudyStep",
+        "BDF FEATURE v1 Variables",
+        "BDF FEATURE t1 Time",
+        "BDF TIME_FEATURE dDef Direct",
+        "BDF TIME_FEATURE aDef Advanced",
+        "BDF TIME_FEATURE sn1 Sensitivity",
+        "BDF TIME_FEATURE fc1 FullyCoupled",
+        "BDF SENS_METHOD adjoint",
+        "BDF START z=0.0 adjoint=true dt=0.001 end=0.36 build_s=18.503053400000002",
+        "BDF SOLVED z=0.0 solve_s=130.59263180000002",
+        "BDF STATE z=0.0 t=0.36000000000000026 J0_um=0.0 J_um=22.48879057818677 mass_mg=384.6000000000023",
+        "BDF SOLVER method=adjoint Adj=0 Fsens=1 Sens=0",
+        "BDF GRAD fsens_um=22.81524763852945",
+        "BDF DONE z=0.0 total_s=149.4352259",
+        "BDF TRIAL z=0.02 adjoint=false",
+        "BDF BEGIN bdf",
+        "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 0.2349195",
+        "BDF FEATURE st1 StudyStep",
+        "BDF FEATURE v1 Variables",
+        "BDF FEATURE t1 Time",
+        "BDF TIME_FEATURE dDef Direct",
+        "BDF TIME_FEATURE aDef Advanced",
+        "BDF TIME_FEATURE fc1 FullyCoupled",
+        "BDF START z=0.02 adjoint=false dt=0.001 end=0.36 build_s=1.4547757000000001",
+        "BDF SOLVED z=0.02 solve_s=43.1674197",
+        "BDF STATE z=0.02 t=0.36000000000000026 J0_um=0.0 J_um=22.948831851612308 mass_mg=384.6000000000023",
+        "BDF DONE z=0.02 total_s=44.702817200000005",
+        "BDF TRIAL z=-0.02 adjoint=false",
+        "BDF BEGIN bdf",
+        "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 0.19872520000000002",
+        "BDF FEATURE st1 StudyStep",
+        "BDF FEATURE v1 Variables",
+        "BDF FEATURE t1 Time",
+        "BDF TIME_FEATURE dDef Direct",
+        "BDF TIME_FEATURE aDef Advanced",
+        "BDF TIME_FEATURE fc1 FullyCoupled",
+        "BDF START z=-0.02 adjoint=false dt=0.001 end=0.36 build_s=1.1850662",
+        "BDF SOLVED z=-0.02 solve_s=41.4538315",
+        "BDF STATE z=-0.02 t=0.36000000000000026 J0_um=0.0 J_um=21.961986045722576 mass_mg=384.6000000000023",
+        "BDF DONE z=-0.02 total_s=42.717689400000005",
+        "BDF DIFF h=0.02 plus_um=22.948831851612308 minus_um=21.961986045722576 fd_um=24.671145147243312 abs_um=1.8558975087138627 relative=0.0752254302602259",
+        "BDF TRIAL z=0.005 adjoint=false",
+        "BDF BEGIN bdf",
+        "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 0.1851279",
+        "BDF FEATURE st1 StudyStep",
+        "BDF FEATURE v1 Variables",
+        "BDF FEATURE t1 Time",
+        "BDF TIME_FEATURE dDef Direct",
+        "BDF TIME_FEATURE aDef Advanced",
+        "BDF TIME_FEATURE fc1 FullyCoupled",
+        "BDF START z=0.005 adjoint=false dt=0.001 end=0.36 build_s=0.8964832",
+        "BDF SOLVED z=0.005 solve_s=50.589677800000004",
+        "BDF STATE z=0.005 t=0.36 J0_um=0.0 J_um=22.747382984873777 mass_mg=384.6000000000023",
+        "BDF DONE z=0.005 total_s=51.5641175",
+        "BDF TRIAL z=-0.005 adjoint=false",
+        "BDF BEGIN bdf",
+        "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 0.17618830000000002",
+        "BDF FEATURE st1 StudyStep",
+        "BDF FEATURE v1 Variables",
+        "BDF FEATURE t1 Time",
+        "BDF TIME_FEATURE dDef Direct",
+        "BDF TIME_FEATURE aDef Advanced",
+        "BDF TIME_FEATURE fc1 FullyCoupled",
+        "BDF START z=-0.005 adjoint=false dt=0.001 end=0.36 build_s=1.123911",
+        "BDF SOLVED z=-0.005 solve_s=48.810305500000005",
+        "BDF STATE z=-0.005 t=0.36000000000000026 J0_um=0.0 J_um=22.359565607727355 mass_mg=384.6000000000023",
+        "BDF DONE z=-0.005 total_s=50.011819",
+        "BDF DIFF h=0.005 plus_um=22.747382984873777 minus_um=22.359565607727355 fd_um=38.78173771464226 abs_um=15.966490076112812 relative=0.41170125468835234",
+        "BDF END fd_relative_change=0.3638463204311605 pass=false"
+      ],
+      "batch_s": 354.8494464000005,
+      "batch_code": 0
+    }
+  },
+  {
+    "id": "split1",
+    "record": "diagnostic.json",
+    "values": {
+      "baseline": {
+        "id": "bdf",
+        "z": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xi": [
+          0.35,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mode": "robot",
+        "A": 0.5,
+        "period": 0.12,
+        "fpc": 60,
+        "sub": 2,
+        "cycles": -1,
+        "kn": 20000000.0,
+        "vr": 0.0005,
+        "visc": 0.8,
+        "load": 1200000.0,
+        "sense": 1.0,
+        "fine": 0,
+        "rhoinf": 0.5
+      },
+      "diagnostic_only": true,
+      "first_order": true,
+      "forward": "manual BDF2",
+      "adjoint_backward": "COMSOL automatic",
+      "end_s": 0.36,
+      "dt_s": 0.001,
+      "coordinate": "t0",
+      "radii": [
+        0.02,
+        0.005
+      ],
+      "relative_check": 0.05,
+      "objective": "horizontal displacement of total COM in um at 0.36 s",
+      "java_sha256": "3b6b0673d5bf7c24c72c7b137602565982092a04801650165957ec0183d9fd46",
+      "template_sha256": "a8123f5654b854bd0f99eaca98247d57d53a4821bd1b7e939108cba7c0e4aec9"
+    }
+  },
+  {
+    "id": "split1",
+    "record": "native_log_excerpt",
+    "lines": [
+      "BDF VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+      "BDF TRIAL z=0.0 adjoint=true",
+      "BDF BEGIN bdf",
+      "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 14.250705000000002",
+      "BDF FEATURE st1 StudyStep",
+      "BDF FEATURE v1 Variables",
+      "BDF FEATURE t1 Time",
+      "BDF TIME_FEATURE dDef Direct",
+      "BDF TIME_FEATURE aDef Advanced",
+      "BDF TIME_FEATURE sn1 Sensitivity",
+      "BDF TIME_FEATURE fc1 FullyCoupled",
+      "BDF SENS_METHOD adjoint",
+      "BDF START z=0.0 adjoint=true dt=0.001 end=0.36 build_s=18.503053400000002",
+      "BDF SOLVED z=0.0 solve_s=130.59263180000002",
+      "BDF STATE z=0.0 t=0.36000000000000026 J0_um=0.0 J_um=22.48879057818677 mass_mg=384.6000000000023",
+      "BDF SOLVER method=adjoint Adj=0 Fsens=1 Sens=0",
+      "BDF GRAD fsens_um=22.81524763852945",
+      "BDF DONE z=0.0 total_s=149.4352259",
+      "BDF TRIAL z=0.02 adjoint=false",
+      "BDF BEGIN bdf",
+      "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 0.2349195",
+      "BDF FEATURE st1 StudyStep",
+      "BDF FEATURE v1 Variables",
+      "BDF FEATURE t1 Time",
+      "BDF TIME_FEATURE dDef Direct",
+      "BDF TIME_FEATURE aDef Advanced",
+      "BDF TIME_FEATURE fc1 FullyCoupled",
+      "BDF START z=0.02 adjoint=false dt=0.001 end=0.36 build_s=1.4547757000000001",
+      "BDF SOLVED z=0.02 solve_s=43.1674197",
+      "BDF STATE z=0.02 t=0.36000000000000026 J0_um=0.0 J_um=22.948831851612308 mass_mg=384.6000000000023",
+      "BDF DONE z=0.02 total_s=44.702817200000005",
+      "BDF TRIAL z=-0.02 adjoint=false",
+      "BDF BEGIN bdf",
+      "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 0.19872520000000002",
+      "BDF FEATURE st1 StudyStep",
+      "BDF FEATURE v1 Variables",
+      "BDF FEATURE t1 Time",
+      "BDF TIME_FEATURE dDef Direct",
+      "BDF TIME_FEATURE aDef Advanced",
+      "BDF TIME_FEATURE fc1 FullyCoupled",
+      "BDF START z=-0.02 adjoint=false dt=0.001 end=0.36 build_s=1.1850662",
+      "BDF SOLVED z=-0.02 solve_s=41.4538315",
+      "BDF STATE z=-0.02 t=0.36000000000000026 J0_um=0.0 J_um=21.961986045722576 mass_mg=384.6000000000023",
+      "BDF DONE z=-0.02 total_s=42.717689400000005",
+      "BDF DIFF h=0.02 plus_um=22.948831851612308 minus_um=21.961986045722576 fd_um=24.671145147243312 abs_um=1.8558975087138627 relative=0.0752254302602259",
+      "BDF TRIAL z=0.005 adjoint=false",
+      "BDF BEGIN bdf",
+      "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 0.1851279",
+      "BDF FEATURE st1 StudyStep",
+      "BDF FEATURE v1 Variables",
+      "BDF FEATURE t1 Time",
+      "BDF TIME_FEATURE dDef Direct",
+      "BDF TIME_FEATURE aDef Advanced",
+      "BDF TIME_FEATURE fc1 FullyCoupled",
+      "BDF START z=0.005 adjoint=false dt=0.001 end=0.36 build_s=0.8964832",
+      "BDF SOLVED z=0.005 solve_s=50.589677800000004",
+      "BDF STATE z=0.005 t=0.36 J0_um=0.0 J_um=22.747382984873777 mass_mg=384.6000000000023",
+      "BDF DONE z=0.005 total_s=51.5641175",
+      "BDF TRIAL z=-0.005 adjoint=false",
+      "BDF BEGIN bdf",
+      "BDF MAP {1=1, 2=2, 3=3, 4=4, 5=1} bottom [7, 9, 12, 28, 32] nv 516 nq 462 mesh_s 0.17618830000000002",
+      "BDF FEATURE st1 StudyStep",
+      "BDF FEATURE v1 Variables",
+      "BDF FEATURE t1 Time",
+      "BDF TIME_FEATURE dDef Direct",
+      "BDF TIME_FEATURE aDef Advanced",
+      "BDF TIME_FEATURE fc1 FullyCoupled",
+      "BDF START z=-0.005 adjoint=false dt=0.001 end=0.36 build_s=1.123911",
+      "BDF SOLVED z=-0.005 solve_s=48.810305500000005",
+      "BDF STATE z=-0.005 t=0.36000000000000026 J0_um=0.0 J_um=22.359565607727355 mass_mg=384.6000000000023",
+      "BDF DONE z=-0.005 total_s=50.011819",
+      "BDF DIFF h=0.005 plus_um=22.747382984873777 minus_um=22.359565607727355 fd_um=38.78173771464226 abs_um=15.966490076112812 relative=0.41170125468835234",
+      "BDF END fd_relative_change=0.3638463204311605 pass=false",
+      "总时间: 339 s."
+    ]
+  },
+  {
+    "id": "checks",
+    "record": "generic_syntax_compiler_error",
+    "values": {
+      "geometry_s": 0.020488300000124582,
+      "source_sha256": "de0e95bc80b8fd9d4f04ff29279e1ad3839eadadf62019ecf63612ba24f22958",
+      "cores": 2,
+      "model_sha256": "45901888c551ec648866f4121999324032880017d570779fadf4e7e4f75cacf9",
+      "compile_s": 12.90093270000034,
+      "compile_exit": 0,
+      "wall_s": 12.922861500000181
+    }
+  }
+]

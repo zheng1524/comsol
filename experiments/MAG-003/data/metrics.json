@@ -1,0 +1,41 @@
+{
+  "total": 1152,
+  "geom": 728,
+  "cache": 82,
+  "valid": 635,
+  "unique_valid": 504,
+  "positive": 326,
+  "new_positive": 123,
+  "new_robust": 63,
+  "geometry": {
+    "ok": 728,
+    "neck": 295,
+    "diagonal": 129
+  },
+  "forward": 1292,
+  "status": {
+    "ok": 1156,
+    "unsettled": 49,
+    "integrity": 87
+  },
+  "steps": 46605024,
+  "variants": {
+    "anchor": 3,
+    "birth": 50,
+    "delete": 8,
+    "move_resize": 15,
+    "layout": 41,
+    "polynomial": 63,
+    "weight": 12
+  },
+  "median": {
+    "C": 0.3011450479070308,
+    "D": 0.2919694894917271,
+    "P": 0.3455953425305034,
+    "F": 0.26159997420311143,
+    "K": 0.2981329513794737,
+    "E": 0.34746469975444505
+  },
+  "different": 992,
+  "e_children": 45
+}
