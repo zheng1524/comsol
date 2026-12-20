@@ -1,0 +1,10 @@
+local/
+results/raw/
+results/traces/
+__pycache__/
+*.pyc
+*.mph*
+*.class
+*.log
+*.tmp
+*.lock

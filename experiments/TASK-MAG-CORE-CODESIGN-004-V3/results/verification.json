@@ -1,0 +1,51 @@
+{
+  "accepted": 99,
+  "accepted_data": {
+    "contrasts.csv": "63dfc65aa55fb3490ea1f8acdbf35b7e0bf0726bc3704a7e17363866b4ab5b7f",
+    "cycles.csv": "209866c597464b4a73f4f14b7422b36e873fdfd4d1e4322d511a27b75cae9040",
+    "independent.csv": "ba7916bd3e20a141898362753f9c0dd0337b4efc57a9c75796e389a11d6a2c8f",
+    "ledger.jsonl": "b0e1e7fdc56a1203b2dc91f2f474f727b395059a61e54b4525e5df2326676c47",
+    "models.csv": "a1c3d232b17709f433382732b9c4a8d6b9ccc3b12d2729937244a6e4d19c1e02",
+    "projection.csv": "1e335a46646a89957b29d7291c6a5fb93047e85759ac8d18c0dddb330d5fe1c9",
+    "replay_updates.csv": "7d0e003ff6f5143687226ee8ae4c762466a9a751022021dd65c905b10c1c12c1",
+    "resolution.csv": "a34c1f0debb74ee94c340546df2a9225c932733dfd1d42a95fe8d97f9a897c6a",
+    "scores.csv": "875721c3315948beeadecd6f83141a5688de3e8be759ccc3f40b2788f7c11e03",
+    "step_corrections.npz": "fd7d7411159d3b782dda9e7c8984af51f7856a8d6aaba732e9d069feeccd8613",
+    "whitelist.csv": "11806cc9ca86dfc5ebc07d08fae7ecee5b90211d23d9b975c5678fd337710442"
+  },
+  "extra_solves": 0,
+  "fine": 11,
+  "friction": 6,
+  "half": 11,
+  "half_logged_steps": 1921,
+  "half_output_frames": 481,
+  "half_through_output": 1920,
+  "max_abs": {
+    "Fx_res": 9.258898492879666e-06,
+    "Fy_res": 6.580617085672963e-05,
+    "Q8_Fx_res": 0.00024016822152107776,
+    "Q8_Fy_res": 0.0020161934282250616,
+    "S_error": 6.1306515419801144e-12,
+    "centroid_error_mm": 0.0030293545526238826,
+    "cm_err_mm": 6.3250387734668455e-09,
+    "dev_J_max": 0.011529523879289627,
+    "load_strain": 0.00037900024424231127,
+    "moment_error": 6.2763453711465655e-15,
+    "penetration_mm": 0.015490605633806992,
+    "stretch_max": 1.010572224057523,
+    "vol_error": 0.00012300312230140165
+  },
+  "min_J": 0.9884704765721775,
+  "nominal": 14,
+  "pair_checks": 54,
+  "physical_controls": 4,
+  "review_sha256": "f9ec673d05acfb7a83aa6c3dd53dc27d59031ed259015d151410830009a50209",
+  "score_equivalent": [
+    "P-K2 = R-K2",
+    "P-K3 = R-K3"
+  ],
+  "source_sha256": "3e5d747c4e560f9f541fc698667791cfff0650632328cb3f19695bcfa581dcb2",
+  "starts": 100,
+  "training_pairs": 24,
+  "verified": true
+}

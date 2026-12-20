@@ -1,0 +1,13 @@
+{
+ "version":"MAG004V3.1",
+ "source":"ba2c1edf98b23829dbdc54360c81c84e572e8dbb",
+ "workers": 5, "cores_per_worker":1,
+ "time_limit_s":36000, "solve_limit":100, "recovery_limit":1,
+ "period":0.12, "mu":0.35, "regularization_m_s":0.0005, "contact_Pa_m":20000000,
+ "magnetization_A_m":61900, "B_mT":[2.25,4.5], "g_m_s2":9.81,
+ "tolerance":{"rtol":0.000001,"atol":1e-9,"strain_load":0.02,"stretch":1.8,"J":0.2,"penetration_mm":0.05,"impulse":0.05,"positive_work_J":1e-12},
+ "S0":0.1, "columns":[0,3,5,9,14,1,2,4,8,7,11,13,6],
+ "A":[[[1],[1],[1]],[[1,0],[0,1],[1,1]],[[1,1,0],[0,1,1],[1,1,1]]],
+ "full":["G1","A1","G2","G3","A2","G4","G5","A3"],
+ "short":["G1","A1","G2","G3","G4","A2"]
+}

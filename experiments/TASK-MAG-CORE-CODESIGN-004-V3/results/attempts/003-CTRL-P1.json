@@ -1,0 +1,141 @@
+{
+  "attempt_id": "003-CTRL-P1",
+  "class_sha": "3475f12436da81fc471e683c42b8156630c5641d590a2d4a4fd0e381535ae990",
+  "compile": {
+    "code": 0,
+    "cpu": 27.421875,
+    "elapsed": 9.83740619999935,
+    "log": "local\\003-CTRL-P1\\compile.log",
+    "log_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pid": 2924,
+    "timeout": false
+  },
+  "cover": 0.65,
+  "cpu": 74.65625,
+  "dof": 335,
+  "dof_output": [
+    "求解的自由度数：335。"
+  ],
+  "end": "2026-12-19T13:50:29.204+08:00",
+  "engine": {
+    "Core.java": "cf35d5450bfc723aa94c2f215e5b2474cccab0e30113f49ac6d0dd8444ff9743",
+    "config.json": "7d6ab5d23ea5061fba37c71051548b0c52ed2b5e3b09ca2b6f79415a8353a904",
+    "forward.py": "d8fb1652e0b55973aaa1a753f9e122a4ad52d87a4eea7539903002e20f6a6e08",
+    "geometry.py": "d553beb46c969b834a15a88024feccb0eb74ffbf806eb221850f268fe84e533b",
+    "mesh.py": "016af4a776fe24b08a8de923f19b5cc629b8ed119de147f60e60098d2727d504",
+    "native.py": "76d9a4eb11d6e05c0588e011a93fe410dc06af37d18573f3c796693aebd6432c"
+  },
+  "evidence": [
+    "V4 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+    "V4 MAP {1=4} bottom [2] nv 45 nq 28 mesh_s 11.1929932",
+    "V4 START 14.285732900000001"
+  ],
+  "forward": true,
+  "frames": 0,
+  "generated": "8a7e20ee84a5cf27b8ffdc687947f29fdc63ff99043ab1ef1665f521306b78c8",
+  "geom_sha": "3a26eec61f300b769b33f9ad06510ea4991c67b8ec446d45b659bae0cc61d0bd",
+  "input_sha": "4bc59039f07f22c08e39e63ab63d5134e45bcbc965c94afdc6969cab176bdccf",
+  "internal_steps": 0,
+  "mesh": {
+    "center_mm": 1.2809491335957507e-14,
+    "cm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        11.999999999999988,
+        4.349999999999992
+      ]
+    ],
+    "mg": 240.0000000000001,
+    "moment": [
+      [
+        0.005942400000000009,
+        0.0
+      ]
+    ],
+    "net_error": 1.4596152025922247e-15,
+    "vector_rel": 1.4596152025922245e-15,
+    "volume": [
+      0.0,
+      0.0,
+      0.0,
+      96.00000000000014
+    ],
+    "volume_rel": 1.1102230246251565e-15
+  },
+  "message": "---------------------------------------\r\n开始于 2026年12月19日 下午1:50:26。\r\n瞬态求解器（广义 α）\r\n求解的自由度数：335。\r\n           当前进度:   4 % - 组装稀疏模式\r\nMemory: 541/542 696/704\r\n求解时间：1 s。\r\n物理内存: 542 MB\r\n虚拟内存: 696 MB\r\n结束时间：2026年12月19日 下午1:50:27。\r\n----- 研究/解 (sol) 中的“瞬态求解器 1” -------------------------------------------------->\r\n\r\n/***************/\r\n/*****错误********/\r\n/***************/\r\n以下特征遇到问题：\r\n - 特征: 瞬态求解器 1 (sol/t1)\r\n未定义变量。\r\n - 变量: pr4\r\n - 几何: g\r\n - 域: 1\r\n无法计算表达式的雅可比矩阵。\r\n - 表达式: dvol_spatial*(c.p11*unit_m_cf)\r\n无法计算表达式的雅可比矩阵。\r\n - 表达式: (c.rhoA*c.utt*unit_s_cf^2*test(c.u)+c.p11*test(c.ux)*unit_m_cf+c.p12*test(c.uy)*unit_m_cf)*(dvol_spatial)\r\n正在保存模型: D:\\workplace\\comsol-public\\experiments\\TASK-MAG-CORE-CODESIGN-004-V3\\local\\003-CTRL-P1\\case_Robot.mph\r\n保存时间: 0 s.\r\n总时间: 16 s.\r\n",
+  "minJac": 1.1428571428571368,
+  "models": {
+    "case_Robot.mph": {
+      "sha": "a36416f5fcc5415ad25df8137db296c840b4f601481ad0b6e250874850321d06",
+      "size": 744427
+    }
+  },
+  "native_seconds": 38.259938900000634,
+  "nx": 14,
+  "ny": 2,
+  "receipt_sha": "96181e4c2ee7c68a777ed8ed55807fd8de3a3d20b110b753838bc2e1fa40b486",
+  "reserve": 420,
+  "run": {
+    "code": 0,
+    "cpu": 47.234375,
+    "elapsed": 28.39941270000054,
+    "log": "local\\003-CTRL-P1\\batch.log",
+    "log_sha": "842ff1c826bed5a46c6b5ca6426d1c6edc0cc503285076ba111308eae1a9ed9a",
+    "pid": 27996,
+    "timeout": false
+  },
+  "seconds": 38.259938900000634,
+  "slot_id": "CTRL-P1",
+  "spec": {
+    "B": 0.0001,
+    "design": {
+      "L": [
+        16.0
+      ],
+      "V": [
+        96.0
+      ],
+      "a": 1.0,
+      "gaps": [
+        4.0,
+        4.0
+      ],
+      "k": 1,
+      "n": [
+        0
+      ],
+      "x": [
+        12.0
+      ],
+      "y": [
+        4.35
+      ],
+      "z": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "dt": 1e-05,
+    "end": 0.001,
+    "fine": false,
+    "mu": 0.35,
+    "output": 1e-05,
+    "strip": true
+  },
+  "start": "2026-12-19T13:49:50.808+08:00",
+  "state": "model_error"
+}

@@ -1,0 +1,29 @@
+{
+  "attempt_id": "006-READ-MPH",
+  "blocks": {
+    "solution1.mphbin": "96aaf75f1ac226d563a5d0bedccf830660841a092117ab100b51340ff2f916b4",
+    "solutionblock1.mphbin": "d80a7921f4b2f8fc638a82f0da83676c2cee741f5b360e1973f3734bc77fa83c",
+    "solutionblock2.mphbin": "c26bf198e4d0f83eb81cbc3c669eef650075e561432b6ec68cfb4c5dadb67e12",
+    "solutionstatic1.mphbin": "efdc5f671806bb805c2d2f824db14b859439becc64ad9410be95bbefcd847cc9"
+  },
+  "cpu": 40.8125,
+  "end": "2026-12-19T13:53:06.411+08:00",
+  "forward": false,
+  "mph_sha": "e79a453e0362df45f1d86599c26c0d5ddb57d2f713ed07a8266e0d1f7147e628",
+  "original": "local\\005-CTRL-P1\\case_Robot.mph",
+  "receipt_sha": "bd298a458e0e4c23b195362803565ec17d7cf1ef9f7b8d4b92156df0d102c0a8",
+  "reserve": 160,
+  "run": {
+    "code": 0,
+    "cpu": 40.8125,
+    "elapsed": 25.834228600000642,
+    "log": "local\\006-READ-MPH\\reopen.log",
+    "log_sha": "344e17bc6cd955d15676ba8d496f5a7943ed8de9b7b9dfae42b9300e7da220b0",
+    "pid": 27980,
+    "timeout": false
+  },
+  "seconds": 25.84152030000041,
+  "slot_id": "READ-MPH",
+  "start": "2026-12-19T13:52:40.550+08:00",
+  "state": "checked"
+}

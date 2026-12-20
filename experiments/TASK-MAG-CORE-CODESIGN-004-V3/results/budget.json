@@ -1,0 +1,67 @@
+{
+  "charged": 1098.2846415000004,
+  "options": [
+    {
+      "forecast_s": 15595.337867564062,
+      "groups": [
+        "half",
+        "fine",
+        "friction"
+      ],
+      "plan": "full",
+      "remaining_wall_min_estimate": [
+        80.5,
+        122.9
+      ]
+    },
+    {
+      "forecast_s": 14858.511782376561,
+      "groups": [
+        "half",
+        "fine"
+      ],
+      "plan": "full"
+    },
+    {
+      "forecast_s": 11211.222660698435,
+      "groups": [
+        "half"
+      ],
+      "plan": "full"
+    },
+    {
+      "forecast_s": 8712.154188437498,
+      "groups": [],
+      "plan": "full"
+    },
+    {
+      "forecast_s": 7238.502018062499,
+      "groups": [],
+      "plan": "short"
+    }
+  ],
+  "plan": {
+    "forecast_s": 15595.337867564062,
+    "groups": [
+      "half",
+      "fine",
+      "friction"
+    ],
+    "plan": "full",
+    "remaining_wall_min_estimate": [
+      80.5,
+      122.9
+    ]
+  },
+  "times": [
+    97.90445399999953,
+    100.53520839999965,
+    105.89099119999992,
+    108.51313540000046,
+    119.72892049999973,
+    110.7970277000004,
+    129.1920869000005,
+    120.56070339999951
+  ],
+  "unit": 122.80434753124997
+}

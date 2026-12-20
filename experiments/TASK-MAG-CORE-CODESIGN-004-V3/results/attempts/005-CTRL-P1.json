@@ -1,0 +1,194 @@
+{
+  "attempt_id": "005-CTRL-P1",
+  "class_sha": "f0886be2f90bd5ac1fffef3139338fe7293e37864566e96eb3efa89d123079ab",
+  "cm_error_mm": 3.567117379792109e-14,
+  "compile": {
+    "code": 0,
+    "cpu": 28.015625,
+    "elapsed": 9.966802299999472,
+    "log": "local\\005-CTRL-P1\\compile.log",
+    "log_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pid": 9116,
+    "timeout": false
+  },
+  "cover": 0.65,
+  "cpu": 80.296875,
+  "dof": 335,
+  "dof_output": [
+    "求解的自由度数：335。"
+  ],
+  "end": "2026-12-19T13:52:40.520+08:00",
+  "engine": {
+    "Core.java": "271057bab07964cb64bf17739afd748773c0278401849717a0abd4bd6e7203b7",
+    "config.json": "7d6ab5d23ea5061fba37c71051548b0c52ed2b5e3b09ca2b6f79415a8353a904",
+    "forward.py": "43208b8caf734202d4a92b224fee225661e70f0292c30eaee6f26498caa75081",
+    "geometry.py": "d553beb46c969b834a15a88024feccb0eb74ffbf806eb221850f268fe84e533b",
+    "mesh.py": "016af4a776fe24b08a8de923f19b5cc629b8ed119de147f60e60098d2727d504",
+    "native.py": "5fc5d36ac0e4907b7e619b798c195fcc289210102486d1adbd86b4372f8f0049"
+  },
+  "error": 4.678722964612803e-10,
+  "evidence": [
+    "V4 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+    "V4 MAP {1=4} bottom [2] nv 45 nq 28 mesh_s 11.164829800000001",
+    "V4 START 14.2668841",
+    "V4 SOLVED 3.7381393000000003",
+    "V4 DONE 1.3425908"
+  ],
+  "forward": true,
+  "frames": 101,
+  "generated": "5d1c4fb21e258cec9c83dfe7ca48bcac99bab8081760d454f5cd44511a36b7d1",
+  "geom_sha": "3a26eec61f300b769b33f9ad06510ea4991c67b8ec446d45b659bae0cc61d0bd",
+  "input_sha": "4bc59039f07f22c08e39e63ab63d5134e45bcbc965c94afdc6969cab176bdccf",
+  "internal_steps": 100,
+  "max_step": 1e-05,
+  "mesh": {
+    "center_mm": 1.2809491335957507e-14,
+    "cm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        11.999999999999988,
+        4.349999999999992
+      ]
+    ],
+    "mg": 240.0000000000001,
+    "moment": [
+      [
+        0.005942400000000009,
+        0.0
+      ]
+    ],
+    "net_error": 1.4596152025922247e-15,
+    "vector_rel": 1.4596152025922245e-15,
+    "volume": [
+      0.0,
+      0.0,
+      0.0,
+      96.00000000000014
+    ],
+    "volume_rel": 1.1102230246251565e-15
+  },
+  "minJac": 1.1428571428571368,
+  "min_step": 1e-05,
+  "models": {
+    "case_Robot.mph": {
+      "sha": "e79a453e0362df45f1d86599c26c0d5ddb57d2f713ed07a8266e0d1f7147e628",
+      "size": 1320929
+    }
+  },
+  "native_seconds": 41.78129869999975,
+  "nx": 14,
+  "ny": 2,
+  "readback": {
+    "center_mm": 1.854570987253821e-14,
+    "centroids": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        12.000000000000016,
+        4.350000000000004
+      ]
+    ],
+    "mag": [
+      [
+        0.005942400000000014,
+        0.0
+      ]
+    ],
+    "material": [
+      0.005251006711409396,
+      0.2607999999999999,
+      7.680000000000015e-08
+    ],
+    "mg": 239.99999999999963,
+    "net_error": 2.3353843241475594e-15,
+    "vector_rel": 2.3353843241475594e-15,
+    "volume": [
+      0.0,
+      0.0,
+      0.0,
+      95.99999999999993
+    ],
+    "volume_rel": 9.992007221626409e-16
+  },
+  "receipt_sha": "1c5ac66f277dbba49c051885fe77659b28d09533e701e35706f423b8fe5fc25f",
+  "recovery": true,
+  "reserve": 420,
+  "run": {
+    "code": 0,
+    "cpu": 52.28125,
+    "elapsed": 31.795539400000052,
+    "log": "local\\005-CTRL-P1\\batch.log",
+    "log_sha": "92c3acf5a3eeb357295460ff84c90f47d9cbcea081e8fe4866e4b246284d7343",
+    "pid": 24224,
+    "timeout": false
+  },
+  "seconds": 41.78129869999975,
+  "slope": 5.942399997219716e-07,
+  "slot_id": "CTRL-P1",
+  "small_steps": 0,
+  "spec": {
+    "B": 0.0001,
+    "design": {
+      "L": [
+        16.0
+      ],
+      "V": [
+        96.0
+      ],
+      "a": 1.0,
+      "gaps": [
+        4.0,
+        4.0
+      ],
+      "k": 1,
+      "n": [
+        0
+      ],
+      "x": [
+        12.0
+      ],
+      "y": [
+        4.35
+      ],
+      "z": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "dt": 1e-05,
+    "end": 0.001,
+    "fine": false,
+    "mu": 0.35,
+    "output": 1e-05,
+    "strip": true
+  },
+  "start": "2026-12-19T13:51:58.514+08:00",
+  "state": "ok",
+  "torque": 5.942400000000004e-07,
+  "trace": "005-CTRL-P1.npz",
+  "trace_sha": "8d09023db8c5707adcd4eb2074583c69aaa9495bf419a662df61bff3b4e5cfbf"
+}
