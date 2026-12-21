@@ -1,0 +1,105 @@
+{
+ "completed": 19,
+ "reserved_limit": 20,
+ "steps_each": 40000,
+ "groups": {
+  "baseline": [
+   "H12p_0",
+   "U0_0"
+  ],
+  "directions": [
+   "fd_gel_2m",
+   "fd_gel_2p",
+   "fd_mmc_2m",
+   "fd_mmc_2p",
+   "fd_pose_2m",
+   "fd_pose_2p",
+   "fd_side_2m",
+   "fd_side_2p"
+  ],
+  "repeat": [
+   "U0_repeat"
+  ],
+  "proposal": [
+   "H12p_1",
+   "U0_1",
+   "U0_2",
+   "U0_3"
+  ],
+  "refinement": [
+   "U0_0_dense",
+   "U0_3_dense"
+  ],
+  "regularization": [
+   "U0_0_v007",
+   "U0_3_v007"
+  ]
+ },
+ "full_steps": 760000,
+ "forward_seconds_sum": 730.3529202000045,
+ "adjoints": [
+  "H12p_0",
+  "U0_0",
+  "U0_1",
+  "U0_2"
+ ],
+ "reverse_seconds_incl_replay": 419.40284520000023,
+ "replay_steps": 160000,
+ "force_reassemblies": 160000,
+ "phase_wall_s": {
+  "directions": 107.67169579999972,
+  "chosen": 313.6518670000005,
+  "refinement": 73.1083679000003,
+  "regularization": 59.45832410000003
+ },
+ "short_checks": {
+  "moment_uNm": [
+   [
+    2.279565343553144e-10,
+    -6.922713061335871e-10,
+    1202.6363231565022
+   ],
+   [
+    2.2790480222190622e-10,
+    -6.922713061335871e-10,
+    -1401.7820827425553
+   ]
+  ],
+  "rotated_bond_mm": 4.070144838902081e-15,
+  "net_bond": [
+   8.314375342638318e-12,
+   6.4290251645488276e-12,
+   -3.759238491354877e-12
+  ],
+  "unloaded_drift_mm": 5.861977570020827e-14,
+  "test_contact": [
+   0.034013878188659974,
+   0.5893116801104833
+  ],
+  "fall_max": [
+   1.0,
+   1.0015010652985865,
+   0.02981007458887762,
+   0.050598714986101606,
+   592.8741125008069,
+   2.0119730926068273
+  ],
+  "seconds": 3.4567627999986144,
+  "freefall_steps": 2500,
+  "rest_steps": 250
+ },
+ "short_gradient": {
+  "steps": 2250,
+  "repeats": 3,
+  "h": 1e-05,
+  "adjoint": -0.7534533490913984,
+  "centered": -0.7534533480679783,
+  "seconds": 12.41499119999935,
+  "checkpoint_error": 0.0,
+  "replay_steps": 2250,
+  "initial_state_norm": 0.06731521497884908,
+  "force_reassemblies": 2250
+ },
+ "compute": "CPU float64, GPU not used",
+ "allocated_gpu_bytes": 0
+}

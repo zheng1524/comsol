@@ -1,0 +1,17 @@
+{
+  "nominal": [16, 5, 6],
+  "dense": [22, 7, 8],
+  "quadrature": [6, 8, 6],
+  "smooth_mm": 0.65,
+  "dt_ms": 0.024,
+  "T_ms": 120.0,
+  "frames_per_cycle": 40,
+  "cycles": 8,
+  "regularization_mm_ms": 0.005,
+  "wall_radius_mm": 0.36,
+  "wall_k": 52.0,
+  "bond_k": 125.0,
+  "bond_tau_ms": 0.045,
+  "hourglass": 0.75,
+  "max_steps": 20
+}

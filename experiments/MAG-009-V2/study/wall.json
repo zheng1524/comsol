@@ -1,0 +1,102 @@
+{
+ "pitch_mm": 0.2,
+ "frames_per_cycle": 20,
+ "heights_mm": {
+  "H12p_0": {
+   "points": 18250,
+   "min_all": -0.0673936863384037,
+   "min_scored": -0.03134437203630247,
+   "highest_frame_min_scored": 0.34306475891732724,
+   "min_case": 2.9677378206992278
+  },
+  "U0_0": {
+   "points": 18250,
+   "min_all": -0.2061734108700759,
+   "min_scored": -0.07330662519009046,
+   "highest_frame_min_scored": 0.002903912743907666,
+   "min_case": 2.707105789266509
+  },
+  "H12p_1": {
+   "points": 18291,
+   "min_all": -0.07340945754013783,
+   "min_scored": -0.03749047637127756,
+   "highest_frame_min_scored": 0.28597493309936883,
+   "min_case": 3.005572256035266
+  },
+  "U0_1": {
+   "points": 18291,
+   "min_all": -0.2141624654906138,
+   "min_scored": -0.11036129915014747,
+   "highest_frame_min_scored": 0.028818606393089308,
+   "min_case": 2.7712192931602257
+  },
+  "U0_2": {
+   "points": 18291,
+   "min_all": -0.24595360803690736,
+   "min_scored": -0.1754708555265092,
+   "highest_frame_min_scored": 0.060809989508152085,
+   "min_case": 2.91815808781635
+  },
+  "U0_3": {
+   "points": 18291,
+   "min_all": -0.26970028107269206,
+   "min_scored": -0.22165651339045978,
+   "highest_frame_min_scored": -0.009554881688742078,
+   "min_case": 2.9502837325068545
+  },
+  "U0_0_dense": {
+   "points": 18250,
+   "min_all": -0.20255023368846303,
+   "min_scored": -0.08373844970582689,
+   "highest_frame_min_scored": 0.09428550594840646,
+   "min_case": 2.5463960373380754
+  },
+  "U0_3_dense": {
+   "points": 18291,
+   "min_all": -0.26060687827212925,
+   "min_scored": -0.23725764804076677,
+   "highest_frame_min_scored": 0.09616543968161506,
+   "min_case": 2.8338780110698525
+  },
+  "U0_0_v007": {
+   "points": 18250,
+   "min_all": -0.2062157502412636,
+   "min_scored": -0.07467912794040532,
+   "highest_frame_min_scored": 0.0010091257629658568,
+   "min_case": 2.709919549290445
+  },
+  "U0_3_v007": {
+   "points": 18291,
+   "min_all": -0.27040228336491956,
+   "min_scored": -0.22445045646615913,
+   "highest_frame_min_scored": -0.015682158851254235,
+   "min_case": 2.9538656209022167
+  }
+ },
+ "switches": {
+  "gel": {
+   "any_weight_crossings": 0,
+   "seed_bulk_crossings": 0,
+   "seed_bulk_scored": 0,
+   "near_threshold": 1222
+  },
+  "side": {
+   "any_weight_crossings": 0,
+   "seed_bulk_crossings": 0,
+   "seed_bulk_scored": 0,
+   "near_threshold": 1098
+  },
+  "mmc": {
+   "any_weight_crossings": 0,
+   "seed_bulk_crossings": 0,
+   "seed_bulk_scored": 0,
+   "near_threshold": 1126
+  },
+  "pose": {
+   "any_weight_crossings": 0,
+   "seed_bulk_crossings": 0,
+   "seed_bulk_scored": 0,
+   "near_threshold": 1149
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "cli_1p1": {
+  "rms_after_pose_mm": 0.0445041604196085,
+  "rms_outside_old_modes_mm": 0.03715038520310758,
+  "outside_rms_ratio": 0.8347620728676671,
+  "area_coverage": {
+   "box": 1.0,
+   "envelope": 0.9950627709388348,
+   "minus": 1.0,
+   "plus": 1.0
+  },
+  "within_part": {
+   "envelope": {
+    "rms_after_pose_mm": 0.03148330255564608,
+    "rms_outside_old_modes_mm": 0.027082554225408666,
+    "outside_rms_ratio": 0.8602196093481875
+   },
+   "plus": {
+    "rms_after_pose_mm": 0.07752334667834233,
+    "rms_outside_old_modes_mm": 0.06196734926393961,
+    "outside_rms_ratio": 0.7993379016653238
+   },
+   "minus": {
+    "rms_after_pose_mm": 0.08144760300137376,
+    "rms_outside_old_modes_mm": 0.061260193941190824,
+    "outside_rms_ratio": 0.7521423796862083
+   }
+  }
+ },
+ "denser_0p78": {
+  "rms_after_pose_mm": 0.0446536515039729,
+  "rms_outside_old_modes_mm": 0.03728054917969538,
+  "outside_rms_ratio": 0.83488243232199,
+  "area_coverage": {
+   "box": 1.0,
+   "envelope": 0.9865197741626781,
+   "minus": 1.0,
+   "plus": 1.0
+  },
+  "within_part": {
+   "envelope": {
+    "rms_after_pose_mm": 0.031568496825542726,
+    "rms_outside_old_modes_mm": 0.027131326187632084,
+    "outside_rms_ratio": 0.8594430814228559
+   },
+   "plus": {
+    "rms_after_pose_mm": 0.07753172093548853,
+    "rms_outside_old_modes_mm": 0.062009789570945384,
+    "outside_rms_ratio": 0.7997989574169466
+   },
+   "minus": {
+    "rms_after_pose_mm": 0.08145712423905048,
+    "rms_outside_old_modes_mm": 0.06127054218615592,
+    "outside_rms_ratio": 0.7521815035643361
+   }
+  }
+ },
+ "zero": {
+  "rms_after_pose_mm": 7.3610534917313556e-09,
+  "rms_outside_old_modes_mm": 7.210030296821672e-09,
+  "outside_rms_ratio": null,
+  "area_coverage": {
+   "box": 1.0,
+   "envelope": 0.9950627709388348,
+   "minus": 1.0,
+   "plus": 1.0
+  },
+  "within_part": {
+   "envelope": {
+    "rms_after_pose_mm": 7.4166541123939e-09,
+    "rms_outside_old_modes_mm": 6.909117142404827e-09,
+    "outside_rms_ratio": null
+   },
+   "plus": {
+    "rms_after_pose_mm": 7.173377772919753e-09,
+    "rms_outside_old_modes_mm": 6.709776478429489e-09,
+    "outside_rms_ratio": null
+   },
+   "minus": {
+    "rms_after_pose_mm": 7.296674059909682e-09,
+    "rms_outside_old_modes_mm": 6.703261155256341e-09,
+    "outside_rms_ratio": null
+   }
+  }
+ },
+ "area": {
+  "box": 0.17983899884151935,
+  "envelope": 0.6089455914193957,
+  "minus": 0.10488083741337871,
+  "plus": 0.10633457232570612
+ },
+ "bound_mm": {
+  "all": 0.1802900897574084,
+  "envelope": 0.16516531899578887,
+  "plus": 0.14964055487989525,
+  "minus": 0.1802900897574084
+ }
+}

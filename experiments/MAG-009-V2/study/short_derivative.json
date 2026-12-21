@@ -1,0 +1,12 @@
+{
+ "steps": 2250,
+ "repeats": 3,
+ "h": 1e-05,
+ "adjoint": -0.7534533490913984,
+ "centered": -0.7534533480679783,
+ "seconds": 12.41499119999935,
+ "checkpoint_error": 0.0,
+ "replay_steps": 2250,
+ "initial_state_norm": 0.06731521497884908,
+ "force_reassemblies": 2250
+}

@@ -1,0 +1,26 @@
+{
+ "gel": {
+  "crossings": 192,
+  "bulk": 44,
+  "bulk_scored": 24,
+  "entry_max_mm": 0.00037817819895480387
+ },
+ "side": {
+  "crossings": 8,
+  "bulk": 0,
+  "bulk_scored": 0,
+  "entry_max_mm": 2.345629846356445e-06
+ },
+ "mmc": {
+  "crossings": 80,
+  "bulk": 8,
+  "bulk_scored": 8,
+  "entry_max_mm": 0.0001965222908394404
+ },
+ "pose": {
+  "crossings": 79,
+  "bulk": 10,
+  "bulk_scored": 8,
+  "entry_max_mm": 6.413061267146469e-05
+ }
+}

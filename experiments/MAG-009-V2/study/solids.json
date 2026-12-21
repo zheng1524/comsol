@@ -1,0 +1,197 @@
+{
+ "checks": {
+  "U0_0": {
+   "label_pitch_mm": 0.18,
+   "counts_gel_plus_minus_case_port": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "components_exterior_with_port": 1,
+   "split_Z_rays_with_multiple_segments": {
+    "shell": 0,
+    "plus": 0,
+    "minus": 0
+   },
+   "spans_0p145_mm": [
+    46.19128600634772,
+    12.655472950739085,
+    15.850183835866892
+   ],
+   "phi_abs_max": 0.0,
+   "gel_0p145_mm3": 4679.999999990874,
+   "magnet_mm3": [
+    648.6684958774968,
+    755.3315041225036
+   ],
+   "clearance": [
+    1.288736317930798,
+    1.2627428645208902,
+    1.1110813656356466
+   ]
+  },
+  "U0_1": {
+   "label_pitch_mm": 0.18,
+   "counts_gel_plus_minus_case_port": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "components_exterior_with_port": 1,
+   "split_Z_rays_with_multiple_segments": {
+    "shell": 28,
+    "plus": 0,
+    "minus": 0
+   },
+   "spans_0p145_mm": [
+    46.22837073031323,
+    12.689744591588356,
+    15.91996131650055
+   ],
+   "phi_abs_max": 3.0333791034564683e-12,
+   "gel_0p145_mm3": 4679.997948971983,
+   "magnet_mm3": [
+    682.3395165242368,
+    721.6604834950557
+   ],
+   "clearance": [
+    1.2443883292494218,
+    1.2986974731639307,
+    1.1107519212748063
+   ]
+  },
+  "U0_2": {
+   "label_pitch_mm": 0.18,
+   "counts_gel_plus_minus_case_port": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "components_exterior_with_port": 1,
+   "split_Z_rays_with_multiple_segments": {
+    "shell": 79,
+    "plus": 0,
+    "minus": 0
+   },
+   "spans_0p145_mm": [
+    46.274703932610315,
+    12.878552221157312,
+    15.98865558953818
+   ],
+   "phi_abs_max": 4.287653565526739e-12,
+   "gel_0p145_mm3": 4679.99657961965,
+   "magnet_mm3": [
+    718.0289745904515,
+    685.9710254002888
+   ],
+   "clearance": [
+    1.1500064228673204,
+    1.3426621512163552,
+    1.1100284435773935
+   ]
+  },
+  "U0_3": {
+   "label_pitch_mm": 0.18,
+   "counts_gel_plus_minus_case_port": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "components_exterior_with_port": 1,
+   "split_Z_rays_with_multiple_segments": {
+    "shell": 80,
+    "plus": 0,
+    "minus": 0
+   },
+   "spans_0p145_mm": [
+    46.29357661054872,
+    13.113091372220204,
+    15.971007255979629
+   ],
+   "phi_abs_max": 7.2695183206406e-12,
+   "gel_0p145_mm3": 4679.996347544273,
+   "magnet_mm3": [
+    734.2304113451321,
+    669.7695886131941
+   ],
+   "clearance": [
+    1.1034345232671945,
+    1.3678491145440994,
+    1.1103005420982173
+   ]
+  },
+  "H12p_0": {
+   "label_pitch_mm": 0.18,
+   "counts_gel_plus_minus_case_port": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "components_exterior_with_port": 1,
+   "split_Z_rays_with_multiple_segments": {
+    "shell": 0,
+    "plus": 0,
+    "minus": 0
+   },
+   "spans_0p145_mm": [
+    46.15681635249484,
+    13.35955616515204,
+    15.94762735125363
+   ],
+   "phi_abs_max": 0.0,
+   "gel_0p145_mm3": 4680.000000003309,
+   "magnet_mm3": [
+    718.5702258001381,
+    685.4297741998618
+   ],
+   "clearance": [
+    1.0250392667686106,
+    1.4992136566938097,
+    1.246235169744574
+   ]
+  },
+  "H12p_1": {
+   "label_pitch_mm": 0.18,
+   "counts_gel_plus_minus_case_port": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "components_exterior_with_port": 1,
+   "split_Z_rays_with_multiple_segments": {
+    "shell": 15,
+    "plus": 0,
+    "minus": 0
+   },
+   "spans_0p145_mm": [
+    46.177829806851435,
+    13.45402011620368,
+    15.966442627829867
+   ],
+   "phi_abs_max": 8.318484789882064e-12,
+   "gel_0p145_mm3": 4679.999224934769,
+   "magnet_mm3": [
+    756.6189234476096,
+    647.3810765527254
+   ],
+   "clearance": [
+    1.0228843031908783,
+    1.5728021369061425,
+    1.237886707737542
+   ]
+  }
+ },
+ "seconds": 36.30552500000158
+}
