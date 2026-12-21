@@ -1,0 +1,14 @@
+{
+ "tag": "U0_0",
+ "step": 0.001,
+ "end": 0.27,
+ "state": "failed",
+ "start": "2026-12-22T01:45:59+08:00",
+ "pid": 25328,
+ "source_sha256": "519db796a5e5724abef53288201e0240f22b823b5a0383cbbd68ff1c24d2276c",
+ "child": 27884,
+ "compile_seconds": 10.198723000001337,
+ "batch_seconds": 10.671737600001507,
+ "reason": "no complete result, see D:\\workplace\\time-decomposition-010\\experiments\\MAG-010\\local\\study\\check01",
+ "finish": "2026-12-22T01:46:20+08:00"
+}

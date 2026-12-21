@@ -1,0 +1,12 @@
+{
+  "anchor": "U0_0",
+  "frozen_local_time": "2026-12-22T01:55:05+08:00",
+  "return_bins": [12, 37],
+  "F_weight": 1.6666666666666667,
+  "R_weight": 1.0,
+  "radius_mm": 0.17,
+  "attempts_per_arm": 4,
+  "arm_A": "whole",
+  "arm_B": "duration_normalized",
+  "max_dense_pairs": 1
+}

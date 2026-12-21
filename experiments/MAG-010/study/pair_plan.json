@@ -1,0 +1,44 @@
+{
+ "forecast_sha256": "867f6538fc093d29dace2c20624d175946ab82d60ec331eecdc97d893cf245c8",
+ "time": "2026-12-22T01:49:28+08:00",
+ "radius": 0.06,
+ "boundaries": [
+  [
+   11,
+   36
+  ],
+  [
+   11,
+   37
+  ],
+  [
+   11,
+   38
+  ],
+  [
+   12,
+   36
+  ],
+  [
+   12,
+   37
+  ],
+  [
+   12,
+   38
+  ],
+  [
+   13,
+   36
+  ],
+  [
+   13,
+   37
+  ],
+  [
+   13,
+   38
+  ]
+ ],
+ "gate": "Both signed segment and total forecasts correct within 20%. Odd total and duration-adjusted contrast exceed 3x noise, even and dt changes, sign stable for all nine cuts. Waveform residual after scale and infinitesimal shift must exceed 10% of the response and 3x even in L2."
+}

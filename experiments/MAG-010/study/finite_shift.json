@@ -1,0 +1,22 @@
+{
+ "cores_pos": {
+  "amplitude": 0.9282923015124479,
+  "shift_bins": -0.009829539583295577,
+  "residual_over_change": 0.7104462721208805
+ },
+ "cores_neg": {
+  "amplitude": 1.0738279044744712,
+  "shift_bins": 0.058575096433979935,
+  "residual_over_change": 0.6866375012482216
+ },
+ "contact_pos": {
+  "amplitude": 1.0571238165231842,
+  "shift_bins": -0.1505786451855995,
+  "residual_over_change": 0.9248858726955231
+ },
+ "contact_neg": {
+  "amplitude": 0.9228445309134725,
+  "shift_bins": 0.00779723098046866,
+  "residual_over_change": 0.8919211378784159
+ }
+}

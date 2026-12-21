@@ -1,0 +1,4 @@
+*.json text eol=lf
+*.npz binary
+*.gif binary
+*.png binary

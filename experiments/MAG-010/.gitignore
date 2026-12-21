@@ -1,0 +1,8 @@
+local/
+scratch/
+__pycache__/
+*.part
+*.mph*
+*.class
+*.log
+replay/

@@ -1,0 +1,34 @@
+{
+ "label_pitch_mm": 0.18,
+ "counts_gel_plus_minus_case_port": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "components_exterior_with_port": 1,
+ "split_Z_rays_with_multiple_segments": {
+  "shell": 7,
+  "plus": 0,
+  "minus": 0
+ },
+ "spans_0p145_mm": [
+  46.21119504769535,
+  12.69472073176281,
+  15.90430957995872
+ ],
+ "phi_abs_max": 4.761122052165945e-13,
+ "gel_0p145_mm3": 4680.001116801059,
+ "magnet_mm3": [
+  648.6684958774968,
+  755.3315041225036
+ ],
+ "clearance": [
+  1.2657217044941234,
+  1.2670993459713946,
+  1.1105032359654885
+ ],
+ "seconds": 7.197768599999108,
+ "reused": false
+}
