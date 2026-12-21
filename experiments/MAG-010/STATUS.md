@@ -1,5 +1,7 @@
 # MAG-010 运行与恢复记录
 
+实验结果提交为 [917c3b636fa93a0b1361f203991141342070f0f6](https://github.com/zheng1524/comsol/commit/917c3b636fa93a0b1361f203991141342070f0f6)。提交前将 Git 暂存区内的 MAG-009-V2 与 MAG-010 单独导出，在无检查点的目录执行 `verify.py`，离线验收、脚本语法与文档本地链接均通过。复核日志在 `local/export_verify.log`。后续记录提交只更新本页。
+
 **已完成。** 2026-12-22（UTC+8），全部求解和几何审计进程已退出。三件完整 COMSOL 正算、两对扰动、减半时间步检查、四组各四次等价更新、22 件独立实体复核以及图表核验均完成。没有待启动或仍在运行的计算。B 在两个起点均落后，按任务书不新增加密配对。
 
 - 输入提交为 [d0b4d15](https://github.com/zheng1524/comsol/commit/d0b4d15b9bbfe8e95e3abaf5a3cb87bbc8e6c3b1)。分支为 `experiment/time-decomposition-010`。本地实验目录为 `D:\workplace\time-decomposition-010\experiments\MAG-010`。
