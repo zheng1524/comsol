@@ -1,0 +1,22 @@
+{
+ "phase": "front",
+ "stage": "运行中",
+ "reason": "",
+ "job": {
+  "pid": 31424,
+  "input": "34854feb5594acea419af5a901604b30448e18bf",
+  "started": "2026-12-23T23:50:11+08:00",
+  "state": "front",
+  "updated": "2026-12-23T23:50:11+08:00"
+ },
+ "settled": "2026-12-23T23:50:11+08:00",
+ "F": 24.560225,
+ "R": 3.35,
+ "current": "K3_033_diag",
+ "J": 4.329567258247749,
+ "accepted_after_restart": 0,
+ "completed": [
+  "K3_033_r2"
+ ],
+ "pending": "第二轮缩半、第三轮、预算允许的对照、终态核验与发布。"
+}

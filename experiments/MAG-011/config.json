@@ -1,0 +1,16 @@
+{
+ "origin":"34854feb5594acea419af5a901604b30448e18bf",
+ "seed":11011, "per_k":64, "batch_limit":2, "pick":4,
+ "domain_mm":[100,18,24], "geometry_pitch_mm":0.5,
+ "gel_mm3":10400, "composite_mm3":2800, "powder_mass_fraction":0.5,
+ "E_Pa":[42700,102100], "rho_kg_m3":[1070,1876], "nu":0.49, "eta_Pa_s":0.8, "M_A_m":105000,
+ "bay_mm":[18,6.5,13], "bay_mg":1302, "window_mm":[6,8], "membrane_mm":0.25,
+ "battery":{"diameter_mm":10,"height_mm":2.5,"delta_chi":0.01,"remanent_Am2_xy":[0,0]},
+ "mu":{"H":0.55}, "T_ms":120.0, "B_rms_squared_mT2":562.5, "dt_ms":0.024,
+ "frames_per_cycle":40,"cycles":8,"wall_radius_mm":0.36,"wall_k":52.0,
+ "regularization_mm_ms":0.005,"bond_k":125.0,"bond_tau_ms":0.045,"hourglass":0.75,
+ "nominal":[32,6,8],"dense":[40,8,10],"quadrature":[6,8,6],"smooth_mm":0.65,
+ "floor_offset_mm":1.2, "patch_min_fraction":0.005, "peak_mm":[0.40,0.35,0.20],
+ "limit_mm":[0.65,0.55,0.20], "max_F":30,"max_R":10, "max_retry":3,
+ "noise_floor_mm":1e-8,"threads":3
+}

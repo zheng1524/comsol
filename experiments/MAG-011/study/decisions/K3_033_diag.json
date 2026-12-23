@@ -1,0 +1,18 @@
+{
+ "tag": "K3_033_diag",
+ "base": "K3_033",
+ "round": 1,
+ "mode": "diagnostic",
+ "J0": -7.317582056868289,
+ "predicted": 972.6077002962661,
+ "J": 4.329567258247749,
+ "accepted": false,
+ "reason": "invalid_baseline",
+ "gain": 11.647149315116039,
+ "noise": 1e-08,
+ "ratio": null,
+ "valid": true,
+ "scale": 0.65,
+ "local": false,
+ "finish": "2026-12-23T23:41:09+08:00"
+}

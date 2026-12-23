@@ -1,0 +1,7 @@
+local/
+replay/
+__pycache__/
+*.pyc
+*.part
+*.log
+*.err

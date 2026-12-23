@@ -1,0 +1,16 @@
+{
+ "tag": "K3_033_diag",
+ "hash": "0bdffa611e62d56af385b78635c6184043cb5ce3e1c3c5555098009bcd19b09e",
+ "diagnostic": false,
+ "norms": [
+  4.610107250273867,
+  1.088947655224614,
+  0.10123273974724656,
+  0.7551969617324537
+ ],
+ "finished": "2026-12-23T23:45:23+08:00",
+ "checkpoint_error": 0.0,
+ "replay_steps": 40000,
+ "initial_state_norm": 4.717745682070386,
+ "force_reassemblies": 40000
+}

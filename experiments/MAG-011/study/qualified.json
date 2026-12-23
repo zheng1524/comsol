@@ -1,0 +1,22 @@
+{
+ "selected": {},
+ "order": {
+  "1": [
+   "K1_038",
+   "K1_037",
+   "K1_023"
+  ],
+  "2": [
+   "K2_017"
+  ],
+  "3": [
+   "K3_033",
+   "K3_060",
+   "K3_018",
+   "K3_021"
+  ]
+ },
+ "certificates": {},
+ "locked": "2026-12-23T23:34:56+08:00",
+ "policy": "Use remaining 4T passers only when both primary and fallback groups are empty. Fixed ranks. No resampling."
+}

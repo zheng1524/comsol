@@ -1,0 +1,18 @@
+{
+ "tag": "K2_017_diag",
+ "base": "K2_017",
+ "round": 1,
+ "mode": "diagnostic",
+ "J0": -23.57541562941382,
+ "predicted": 4323.322192325402,
+ "J": -10.316364465747576,
+ "accepted": false,
+ "reason": "invalid_baseline",
+ "gain": 13.259051163666243,
+ "noise": 1e-08,
+ "ratio": null,
+ "valid": false,
+ "scale": 0.65,
+ "local": false,
+ "finish": "2026-12-23T23:41:19+08:00"
+}

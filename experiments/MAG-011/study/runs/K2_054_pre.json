@@ -1,0 +1,63 @@
+{
+ "J": null,
+ "screen_J": 3.731790827083472,
+ "cycles": [
+  3.731790827083472
+ ],
+ "forward": [
+  4.625320600116922
+ ],
+ "retreat": [
+  0.8935297730334497
+ ],
+ "peak_slip": 0.5730146746218813,
+ "slip_mm_per_cycle": 12.33300990610475,
+ "deform": 4.559608559248806,
+ "cop_span": 64.24975233356068,
+ "weight_ratio": 0.7217304654927896,
+ "flight": 0.4,
+ "det_min": 0.20448457891684102,
+ "det_max": 1.4567685450203183,
+ "penetration": 0.0,
+ "hard_peak": 0.0,
+ "hard_all": 0.0,
+ "bond": 0.35631460567665973,
+ "port": 3.3675317351598903,
+ "up": 0.6371940340526221,
+ "ortho": 4.285460875053104e-14,
+ "cm_residual": 0.0,
+ "checks": {
+  "det": false,
+  "occupied": true,
+  "upright": true,
+  "port": true,
+  "finite": true,
+  "bond": true,
+  "support": false
+ },
+ "valid": false,
+ "level": "nominal",
+ "active": 1065,
+ "nodes": 1580,
+ "min_mass": 5.485525739829852e-06,
+ "omitted_mm3": 0.001160629900317017,
+ "mg": 17745.788284344097,
+ "volumes": [
+  10402.646026615303,
+  1092.991192562557,
+  1739.075457685698,
+  1451.2083212492219
+ ],
+ "gel_error": 2.646026615302617,
+ "core_error": 32.06665024825497,
+ "integral_moment_Am2": [
+  0.22316648500300454,
+  -0.008027617248260493
+ ],
+ "tag": "K2_054_pre",
+ "design": "K2_054",
+ "hash": "0ebc88d7df04363383fadcf8925177aaaa092d527cd86350fee7696c031b29de",
+ "T": 4,
+ "prefix": null,
+ "finish": "2026-12-23T23:29:20+08:00"
+}

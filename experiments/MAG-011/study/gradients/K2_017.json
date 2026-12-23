@@ -1,0 +1,15 @@
+{
+ "tag": "K2_017",
+ "hash": "31bae4c8a1377699b8bd3f1441ffa7de1031c4051ce508d8d8d27ff178099f76",
+ "diagnostic": true,
+ "norms": [
+  550.0879354708625,
+  239.00529292862436,
+  207.95565604430743
+ ],
+ "finished": "2026-12-23T23:39:58+08:00",
+ "checkpoint_error": 0.0,
+ "replay_steps": 40000,
+ "initial_state_norm": 26.59679125936444,
+ "force_reassemblies": 40000
+}
