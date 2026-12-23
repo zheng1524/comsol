@@ -1,0 +1,38 @@
+[
+ {
+  "tag": "K2_017_body",
+  "base": "K2_017",
+  "round": 1,
+  "mode": "body",
+  "J0": -23.57541562941382,
+  "predicted": 2738.867474907332,
+  "J": -10.268374877479921,
+  "accepted": false,
+  "reason": "invalid_baseline",
+  "gain": 13.307040751933897,
+  "noise": 1e-08,
+  "ratio": null,
+  "valid": false,
+  "scale": 1.0,
+  "local": false,
+  "finish": "2026-12-23T23:58:47+08:00"
+ },
+ {
+  "tag": "K2_017_cores",
+  "base": "K2_017",
+  "round": 1,
+  "mode": "cores",
+  "J0": -23.57541562941382,
+  "predicted": 1584.4547174180705,
+  "J": -15.919950075890632,
+  "accepted": false,
+  "reason": "invalid_baseline",
+  "gain": 7.655465553523186,
+  "noise": 1e-08,
+  "ratio": null,
+  "valid": false,
+  "scale": 1.0,
+  "local": false,
+  "finish": "2026-12-23T23:58:46+08:00"
+ }
+]

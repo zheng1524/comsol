@@ -1,6 +1,6 @@
 {
- "F": 24.560225,
- "R": 3.35,
+ "F": 29.560225,
+ "R": 4.35,
  "items": [
   {
    "id": 0,
@@ -1089,11 +1089,112 @@
    "state": "done",
    "seconds": 66.25657299999875,
    "finish": "2026-12-23T23:46:41+08:00"
+  },
+  {
+   "id": 68,
+   "label": "K3_033_r2b",
+   "kind": "F",
+   "wall_k": 416.0,
+   "implicit": true,
+   "cells": 1536,
+   "steps": 40000,
+   "reserve": 1.0,
+   "charged": 1.0,
+   "pid": 31424,
+   "start": "2026-12-23T23:50:57+08:00",
+   "state": "done",
+   "prefix_steps": 0,
+   "seconds": 63.63692270000138,
+   "finish": "2026-12-23T23:52:00+08:00"
+  },
+  {
+   "id": 69,
+   "label": "K3_033_r2b",
+   "kind": "R",
+   "wall_k": 416.0,
+   "implicit": true,
+   "cells": 1536,
+   "steps": 40000,
+   "reserve": 1.0,
+   "charged": 1.0,
+   "pid": 31424,
+   "start": "2026-12-23T23:52:03+08:00",
+   "state": "done",
+   "seconds": 204.23039740000058,
+   "finish": "2026-12-23T23:55:27+08:00"
+  },
+  {
+   "id": 70,
+   "label": "K3_033_r3",
+   "kind": "F",
+   "wall_k": 416.0,
+   "implicit": true,
+   "cells": 1536,
+   "steps": 40000,
+   "reserve": 1.0,
+   "charged": 1.0,
+   "pid": 31424,
+   "start": "2026-12-23T23:55:32+08:00",
+   "state": "done",
+   "prefix_steps": 0,
+   "seconds": 45.93961660000059,
+   "finish": "2026-12-23T23:56:18+08:00"
+  },
+  {
+   "id": 71,
+   "label": "K3_033_r3b",
+   "kind": "F",
+   "wall_k": 416.0,
+   "implicit": true,
+   "cells": 1536,
+   "steps": 40000,
+   "reserve": 1.0,
+   "charged": 1.0,
+   "pid": 31424,
+   "start": "2026-12-23T23:56:24+08:00",
+   "state": "done",
+   "prefix_steps": 0,
+   "seconds": 59.464376599999014,
+   "finish": "2026-12-23T23:57:23+08:00"
+  },
+  {
+   "id": 72,
+   "label": "K2_017_cores",
+   "kind": "F",
+   "wall_k": 416.0,
+   "implicit": true,
+   "cells": 1536,
+   "steps": 40000,
+   "reserve": 1.0,
+   "charged": 1.0,
+   "pid": 31424,
+   "start": "2026-12-23T23:57:28+08:00",
+   "state": "done",
+   "prefix_steps": 0,
+   "seconds": 76.43060230000083,
+   "finish": "2026-12-23T23:58:45+08:00"
+  },
+  {
+   "id": 73,
+   "label": "K2_017_body",
+   "kind": "F",
+   "wall_k": 416.0,
+   "implicit": true,
+   "cells": 1536,
+   "steps": 40000,
+   "reserve": 1.0,
+   "charged": 1.0,
+   "pid": 31424,
+   "start": "2026-12-23T23:57:28+08:00",
+   "state": "done",
+   "prefix_steps": 0,
+   "seconds": 77.53909389999899,
+   "finish": "2026-12-23T23:58:46+08:00"
   }
  ],
  "limits": [
   30,
   10
  ],
- "timestamp": "2026-12-23T23:46:41+08:00"
+ "timestamp": "2026-12-23T23:58:46+08:00"
 }

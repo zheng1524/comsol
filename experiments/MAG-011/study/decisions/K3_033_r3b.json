@@ -1,0 +1,18 @@
+{
+ "tag": "K3_033_r3b",
+ "base": "K3_033_r2b",
+ "round": 3,
+ "mode": "joint",
+ "J0": 5.163214550654624,
+ "predicted": 129.97731591367423,
+ "J": 2.6645309431440527,
+ "accepted": false,
+ "reason": "invalid_dynamics",
+ "gain": -2.4986836075105714,
+ "noise": 1e-08,
+ "ratio": null,
+ "valid": false,
+ "scale": 0.5,
+ "local": true,
+ "finish": "2026-12-23T23:57:25+08:00"
+}

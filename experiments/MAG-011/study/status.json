@@ -1,22 +1,27 @@
 {
- "phase": "front",
- "stage": "运行中",
- "reason": "",
+ "phase": "final",
+ "stage": "已完成",
+ "reason": "finished",
  "job": {
   "pid": 31424,
   "input": "34854feb5594acea419af5a901604b30448e18bf",
   "started": "2026-12-23T23:50:11+08:00",
-  "state": "front",
-  "updated": "2026-12-23T23:50:11+08:00"
+  "state": "verify",
+  "updated": "2026-12-23T23:59:49+08:00",
+  "sha": "6ed8133d88b6447d318bc0c036c85d85a48d5a0f",
+  "rounds": "finished"
  },
- "settled": "2026-12-23T23:50:11+08:00",
- "F": 24.560225,
- "R": 3.35,
- "current": "K3_033_diag",
- "J": 4.329567258247749,
- "accepted_after_restart": 0,
+ "settled": "2026-12-23T23:59:49+08:00",
+ "F": 29.560225,
+ "R": 4.35,
+ "current": "K3_033_r2b",
+ "J": 5.163214550654624,
+ "accepted_after_restart": 1,
  "completed": [
-  "K3_033_r2"
+  "K3_033_r2",
+  "K3_033_r2b",
+  "K3_033_r3",
+  "K3_033_r3b"
  ],
- "pending": "第二轮缩半、第三轮、预算允许的对照、终态核验与发布。"
+ "pending": "无待算主线。"
 }

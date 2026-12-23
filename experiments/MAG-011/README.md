@@ -1,14 +1,14 @@
 # MAG-011　随机初形与物理梯度驱动的多材料演化
 
-**运行中**　当前合格构型 [K3_033_diag](study/designs/K3_033_diag.json) 的 J 为 **+4.3296 mm/周期**。相对独立合格基准，净增量为 +0.0000 mm/周期。 [进度与复算](STATUS.md) · [逐项验收](study/updates.csv) · [方法](METHOD.md)
+**已完成**　当前合格构型 [K3_033_r2b](study/designs/K3_033_r2b.json) 的 J 为 **+5.1632 mm/周期**。相对独立合格基准，净增量为 +0.8336 mm/周期。 [进度与复算](STATUS.md) · [逐项验收](study/updates.csv) · [方法](METHOD.md)
 
-192 件中 117 件通过几何检查。12 件中 8 件通过 4T，但续到 8T 后没有一件合格。两件首步试件中只有三芯件独立通过，取得 +4.3296 mm/周期。它的原件翻倒，不能把前后差额算作可信改善。首次开放二维接触面的整步也因翻倒与黏结错位被拒。第二轮缩半、第三轮、预算允许的对照、终态核验与发布。
+192 件中 117 件通过几何检查。12 件中 8 件通过 4T，但续到 8T 后没有一件合格。两件首步试件中只有三芯件独立通过，取得 +4.3296 mm/周期。它的原件翻倒，不能把前后差额算作可信改善。首次开放二维接触面的整步也因翻倒与黏结错位被拒。无待算主线。
 
 ![各组初筛代表、诊断首步和真实轮廓](study/figures/comparison.png)
 
-![三芯实际试件在同一地面上的同步运动](study/figures/front_fixed.gif)
+![三芯实际试件在同一地面上的同步运动](study/figures/final_fixed.gif)
 
-[随质心视图](study/figures/front_follow.gif) · [初形与双芯、三芯试件同相位复算](study/figures/fixed.gif) · [对应随动视图](study/figures/follow.gif)。金点是含舱质心，红点是压力中心。侧剖随三维运动投影，侧翻时可显著变窄。ΔX 从各自 4T 起算，坐标和运动等比。
+[随质心视图](study/figures/final_follow.gif) · [初形与双芯、三芯试件同相位复算](study/figures/fixed.gif) · [对应随动视图](study/figures/follow.gif)。金点是含舱质心，红点是压力中心。侧剖随三维运动投影，侧翻时可显著变窄。ΔX 从各自 4T 起算，坐标和运动等比。
 
 ## 1　同样的胶和磁材，能长出多少不同形状
 
@@ -51,11 +51,16 @@
 
 | 试件 | 起点 | 预测 | 复算 J | 有效差值 | 实际/预测 | 判定 | 图 |
 |---|---|---:|---:|---:|---:|---|---|
+| [K2_017_body](study/decisions/K2_017_body.json) | K2_017 | +2738.8675 | -10.2684 | — | — | 形变、穿透、翻倒、黏结，不接受 | [材料](study/figures/K2_017_body_changes.png) |
+| [K2_017_cores](study/decisions/K2_017_cores.json) | K2_017 | +1584.4547 | -15.9200 | — | — | 形变、穿透、翻倒、黏结，不接受 | [材料](study/figures/K2_017_cores_changes.png) |
 | [K2_017_diag](study/decisions/K2_017_diag.json) | K2_017 | +4323.3222 | -10.3164 | — | — | 形变、穿透、翻倒、黏结，不接受 | [材料](study/figures/K2_017_diag_changes.png) |
 | [K3_033_diag](study/decisions/K3_033_diag.json) | K3_033 | +972.6077 | +4.3296 | — | — | 合格，另立基准 | [材料](study/figures/K3_033_diag_changes.png) |
 | [K3_033_r2](study/decisions/K3_033_r2.json) | K3_033_diag | +32.0532 | -3.9454 | — | — | 翻倒、黏结，不接受 | [材料](study/figures/K3_033_r2_changes.png) [接触](study/figures/K3_033_r2_patch.png) |
+| [K3_033_r2b](study/decisions/K3_033_r2b.json) | K3_033_diag | +16.8738 | +5.1632 | +0.8336 | +0.049 | 接受 | [材料](study/figures/K3_033_r2b_changes.png) [接触](study/figures/K3_033_r2b_patch.png) |
+| [K3_033_r3](study/decisions/K3_033_r3.json) | K3_033_r2b | +257.2768 | +2.0886 | — | — | 穿透、翻倒、黏结，不接受 | [材料](study/figures/K3_033_r3_changes.png) [接触](study/figures/K3_033_r3_patch.png) |
+| [K3_033_r3b](study/decisions/K3_033_r3b.json) | K3_033_r2b | +129.9773 | +2.6645 | — | — | 翻倒、黏结，不接受 | [材料](study/figures/K3_033_r3b_changes.png) [接触](study/figures/K3_033_r3b_patch.png) |
 
-![三芯轨迹每次实际设计及等比叠图](study/figures/history_front.png)
+![三芯轨迹每次实际设计及等比叠图](study/figures/history_final.png)
 
 [边界 RMS、P95、峰值、上下侧份额、体积、逐芯质心移动和形状残差](study/displacement.csv) · [全部设计](study/designs/) · [伴随重放](study/gradients/)
 
@@ -70,10 +75,10 @@
 
 ## 4　运动、成本和局限
 
-K3_033_diag 的四个计分周期依次为 +4.8457、+3.6654、+3.7062、+5.1010 mm。每周期平均前进 4.40833 mm、回退 0.07876 mm，差为 +4.32957 mm。合格基准对应前进 4.40833、回退 0.07876。下图白色是支承低于自重 1% 的时段，未据此推断行波或相位领先。[逐周期核账](study/cycles.csv) · [轻量轨迹](study/tracks/) · [首步两组时空图](study/figures/trial_space.png)
+K3_033_r2b 的四个计分周期依次为 +4.8115、+5.4100、+5.0929、+5.3385 mm。每周期平均前进 5.16771 mm、回退 0.00450 mm，差为 +5.16321 mm。合格基准对应前进 4.40833、回退 0.07876。下图白色是支承低于自重 1% 的时段，未据此推断行波或相位领先。[逐周期核账](study/cycles.csv) · [轻量轨迹](study/tracks/) · [首步两组时空图](study/figures/trial_space.png)
 
-![每次试件的曲率变化与法向承载](study/figures/history_front_space.png)
+![每次试件的曲率变化与法向承载](study/figures/history_final_space.png)
 
-双芯分块复算和加密目前均未验证。 计入短检、失败和纠偏，共 **24.560225 F / 30 F，3.3500 R / 10 R**。[统一账本](study/budget.json) · [方向抽查](study/direction.json) · [离线核验](verify.py) · [任务书](TASK_MAG_011_RANDOM_IMPLICIT_GROWTH.md)
+[双芯独立复算](study/split.json) 沿用联合试件的控制分块，分别重新做体积补偿。只改身体与只改磁芯的 J 分别为 -10.2684、-15.9200。原件失效，不能据此分摊可信增益。未做加密对照，网格收敛性未知。 计入短检、失败和纠偏，共 **29.560225 F / 30 F，4.3500 R / 10 R**。[统一账本](study/budget.json) · [方向抽查](study/direction.json) · [离线核验](verify.py) · [任务书](TASK_MAG_011_RANDOM_IMPLICIT_GROWTH.md)
 
 仅使用自研三维仿真器和均匀旋转场。没有扫描参数或调角度。电池仅建模弱感应转矩，未标定钢壳磁响应、材料或真实场梯度。每组样本不足以排名，仿真位移不能直接作为实测性能。
