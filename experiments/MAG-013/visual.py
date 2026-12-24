@@ -138,6 +138,20 @@ def film(items,file,caption):
                     d.line((sx,y+259,sx,y+259-16*(n[l]/n.max())**.5),fill=blue,width=3)
             a1,a2=tr(q['cm'][j,:2]);d.ellipse((a1-5,a2-5,a1+5,a2+5),fill=ink,outline='white',width=2)
             if stop:textat(d,(x+14,y+275),f'{reason}    停于 {last/40:.3f} T',16,coral,True)
+        if len(items)%2:
+            x=629;y=75+(len(items)//2)*318
+            d.rectangle((x,y,x+593,y+300),fill='white')
+            textat(d,(x+19,y+17),'同帧读数    /    自 4T 起',20,teal,True)
+            textat(d,(x+19,y+61),'构型',16,muted)
+            for off,label in [(279,'ΔX mm'),(378,'ΔZ mm'),(478,'最大倾角 °'),(573,'N / Mg')]:
+                textat(d,(x+off,y+61),label,15,muted,False,'rt')
+            for idx,((tag,name),(q,_,last,_)) in enumerate(zip(items,data)):
+                j=min(i,last);dy=y+97+idx*36
+                dx,_,dz=q['cm'][j]-q['cm'][160]
+                roll0=abs(q['roll'][j]).max()
+                textat(d,(x+19,dy),short(tag),16,ink,True)
+                for off,v in zip([279,378,478,573],['%+.3f'%dx,'%+.3f'%dz,'%.2f'%roll0,'%.3f'%q['ratio'][j] if j<320 else '—']):
+                    textat(d,(x+off,dy),v,16,blue,False,'rt')
         textat(d,(24,height-44),'固定地面    刻度 10 mm    黑点为质心    蓝线为节点支撑    位移从 4T 起算    触发失效即定格',18,muted)
         frames.append(im.quantize(colors=112,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE))
     frames[0].save(FIG/file,save_all=True,append_images=frames[1:],duration=[90]*(len(frames)-1)+[900],loop=0,optimize=True,disposal=2)
@@ -166,4 +180,3 @@ def legacy():
     img.save(FIG/'archive019.png')
     film([(t,t[4:]+'_3'+g) for t in tags for g in 'HL'],'archive019.gif','3163_019    旧 H / L 双地同步回放   ·   三维轨迹侧剖')
 if __name__=='__main__' and 'old' in sys.argv:legacy()
-

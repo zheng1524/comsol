@@ -57,4 +57,3 @@ def audit():
     lines+=['旧 037 以 H_transient 和 L_transient 出局，旧门槛同时考查 1T 重复和步幅变化。重复误差按去质心后的质量加权位移最大 RMS 复算，位移量化至 1 μm。二维信息不足以判断侧翻，换位后代也没有隔离其他几何差异。']
     write(OUT/'archive.md','\n'.join(lines)+'\n')
 if __name__=='__main__':audit()
-

@@ -150,4 +150,3 @@ class Space:
             return read(dest)
         put(PLAN/(tag+'_failure.json'),dict(attempts=attempts))
         raise RuntimeError('geometry '+tag)
-

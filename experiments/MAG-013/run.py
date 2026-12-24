@@ -105,4 +105,3 @@ def pool2(fun,items):
     with ThreadPoolExecutor(2) as pool:return list(pool.map(fun,items))
 if __name__=='__main__' and sys.argv[1:] == ['judge']:
     with exclusive():pool2(observe,BASE)
-

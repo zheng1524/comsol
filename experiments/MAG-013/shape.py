@@ -154,4 +154,3 @@ def apply(b,q,repair=None):
         u=brentq(lambda z:sum(volume(one_interval(a+z*w)) for a,w in zip(t[1:],b.near))-2800,-.5,.5,xtol=1e-9)
         repair=[s,u]
     return [one_interval(t[0]+repair[0]*b.guard),*[one_interval(a+repair[1]*w) for a,w in zip(t[1:],b.near)]],repair
-

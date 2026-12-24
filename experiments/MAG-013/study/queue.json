@@ -1,0 +1,10 @@
+{
+ "registered": "2026-12-24T22:34:31+08:00",
+ "targets": [
+  "3163_037",
+  "3163_019_A"
+ ],
+ "hypothesis_hash": "16a784c798e4430f9645602de402a82ea3afcf308e8764aad52d2ea0575d8047",
+ "physics": "a2559b19e01b72cfcadde3ab81c7ca585043f25db2ddaccf714b48b3e1580d13",
+ "exercise": "D only for target and one continuation. Verify each full-space direction centrally. No adaptive reruns."
+}

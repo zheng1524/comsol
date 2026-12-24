@@ -75,7 +75,7 @@ def source_commentary():
     a=result(SOURCE+'_A');x=read(OUT/'tests'/(SOURCE+'_A.json'))
     d=x['actual'];p=x['predicted']
     c0=phase_stats(SOURCE);c1=phase_stats(SOURCE+'_A')
-    lines=['### 019 的第一次预测怎样落到实物边界上','',
+    lines=['### 019 的第一次预测与实际边界变化','',
         'A 从同一双芯原件出发。实体修复后预测 ΔD 为 %+.6f，独立正算为 %+.6f mm/周期。按底面、芯 1、芯 2、纵剖和宽度分解，推进贡献为 +0.33047、+0.11714、+0.14989、+0.01080、+0.00199，修复贡献 −0.00019。前三块集中了绝大部分局部收益。'%(p[0],d[0]),'',
         '第三段从 %+.4f 变为 %+.4f mm，第一段从 %+.4f 变为 %+.4f mm。四个输出沿该方向的预测和实测如下。'%(c0['quarters'][2],c1['quarters'][2],c0['quarters'][0],c1['quarters'][0]),'',
         '|A 相对原件|推进|侧倾|横漂|弱载|','|---|---:|---:|---:|---:|','|预测|'+vals(p)+'|','|实测|'+vals(d)+'|','']
@@ -101,6 +101,7 @@ def source_trade():
     reduced=phase['quarters'][2]>origin['quarters'][2]
     lines+=['C 在原始推进方向上额外加入一组等量补偿的底面起伏，再按 B 规则修正。两段中心在参考 X 约 69 与 81 mm。起点在 180–270° 时内外区滑速分别为 %+.2f、%+.2f mm/s。预测内减外承载份额差%s、这一段少退、净推进提高。'%(origin['q3_vx'],origin['q3_outer_vx'],'增大' if sign==1 else '减小'),'',
         '原件、B、C 的内减外承载份额差分别为 %+.2f、%+.2f、%+.2f 个百分点。C 对基准的载荷方向%s预测，第三段位移%s改善。C 相对基准和 B 的净推进变化分别为 %+.4f、%+.4f mm/周期。没有换区或反号 U，不能把整组效果归因于单一参数，也没有证据支持改变局部摩擦系数。'%(100*origin['q3_balance'],100*prior['q3_balance'],100*phase['q3_balance'],'符合' if ok else '不符合','有' if reduced else '未见',c['outputs'][0]-r['outputs'][0],c['outputs'][0]-b['outputs'][0]),'']
+    lines+=['与 B 相比，C 在第三段的差为 %+.5f mm，第一段的差为 %+.5f mm。载荷差按预计方向变化，净性能仍落后于 B。三件试更的弱承载均越过干预线，低于体重 10%% 的帧数均由 3 增至 12，仍没有低于 1%% 的帧。下一步若以机械稳健性为重点，应重新计算弱载梯度并缩小单步，继续检查全时程。'%(phase['quarters'][2]-prior['quarters'][2],phase['quarters'][0]-prior['quarters'][0]),'']
     return lines
 def rule_commentary():
     h=read(NEXT/'rule.json');v=h['comparison']
@@ -115,21 +116,28 @@ def rule_commentary():
 def report():
     tags,targets=groups()
     details(tags+targets)
+    from lessons import summarize_lessons
+    summarize_lessons(tags,targets)
     h=read(NEXT/'rule.json');a,b=recommendation()
     cost=ledger()
     out=['# MAG-013　推进和三项风险能否分别预测','',
          '在 μ = 0.52 的 ABS 仿真中，019 谱系推荐 **%s**，推进 %.5f mm/周期。037 谱系推荐 **%s**，推进 %.5f mm/周期。D 为唯一性能目标，入选件通过独立硬验收且相对其直接父件增益超过 0.003 mm/周期。'%(brief(a),result(a)['outputs'][0],brief(b),result(b)['outputs'][0]),'',
-         '[首张旧档证据表](study/archive.md) · [分块与实测](DETAIL.md) · [方法与限制](METHOD.md) · [复算入口](RUN.md) · [机器规则](next_start/rule.json) · [核验](study/verified.json)','',
+         '[现象与迁移假设](HYPOTHESES.md) · [首张旧档证据表](study/archive.md) · [分块与实测](DETAIL.md) · [预测 CSV](study/predictions.csv) · [方法与限制](METHOD.md) · [复算入口](RUN.md) · [机器规则](next_start/rule.json) · [核验](study/verified.json)','',
          '## 019 同起点对照','']
     out+=result_table(tags)+source_commentary()+source_trade()+motion(tags)
-    for s in ['design','motion','curves']:out+=['![019 '+s+'](figures/'+s+'019.'+('gif' if s=='motion' else 'png')+')','']
+    follow=SOURCE+'_A_next'
+    if follow in tags:
+        trial=read(OUT/'tests'/(follow+'.json'));p=read(PLAN/(follow+'.json'));r=result(follow)
+        out+=['### 实际材料场重启后的第二步','',
+              '在硬验收和数值检查仍独立生效的条件下，按 D 选取首步最快的 A 继续一次。恢复其实际场并重新反传 D。初拟改形峰值 0.20056 mm 超出 0.20 mm 限制，按预定几何规则缩至 RMS %.5f mm，未用正算结果调步。预测 ΔD %+.5f，实测 %+.5f mm/周期。判定为%s。'%(p['rms'],trial['predicted'][0],trial['actual'][0],verdict(follow)),'',
+              '第二步四段位移相对 A 的变化为 '+seq(np.subtract(trial['phase']['quarters'],trial['base_phase']['quarters']),4)+' mm。弱载帧 %d / 160，最低反力为体重的 %.2f%%，电池和 PCB 峰值侧倾为 %.2f°、%.2f°。'%(r['below10'],r['min_ratio']*100,*r['roll_peak']),'']
+    else:out+=['第二步没有形成通过方向核验的独立试更。','']
+    for s in ['design','change','motion','curves','phase']:out+=['![019 '+s+'](figures/'+s+'019.'+('gif' if s=='motion' else 'png')+')','']
     out+=rule_commentary()+result_table([targets[0]]+targets[:0:-1])+motion(targets)
-    for s in ['design','motion','curves']:out+=['![037 '+s+'](figures/'+s+'037.'+('gif' if s=='motion' else 'png')+')','']
+    for s in ['design','change','motion','curves','phase']:out+=['![037 '+s+'](figures/'+s+'037.'+('gif' if s=='motion' else 'png')+')','']
     out+=check_table()
     out+=['## 下一轮','','用 [选择记录](next_start/selection.json) 指向的实际材料场启动，固定刚件和磁角，重算 D、侧倾、横漂、弱载四项，不复用旧梯度。所有入选件已独立进程读回。'+('019 的第一步获胜件已从保存场重求梯度并实测再次改善。' if read(NEXT/'selection.json')['continuation'] else '读回通过只说明能重启，尚无再次改善的证据。'),'',
           '累计 %.3gF、%.3gR，最多两项同时运行。详见 [预算](study/budget.json)。后续 D 单项更新的风险逐项正算，不外推 019 的风险导数。硬实体满足体积约束，界面平滑后的动力学相体积存在系统偏差。此处为单个摩擦参数、有限窗口和既定网格下的模拟，仍需物性标定、网格敏感性和更长时窗验证。'%(cost['F'],cost['R']),'',
           '## MAG-012 双地参考','','![原件与两个试更](figures/archive019.png)','','![两种旧地面](figures/archive019.gif)']
     write(ROOT/'README.md','\n'.join(out)+'\n')
 if __name__=='__main__':report()
-
-

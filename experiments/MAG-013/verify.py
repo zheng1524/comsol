@@ -55,4 +55,3 @@ def audit_results(final):
                 verified=verified['verified'],machine_check='registered before simulation, verified field hashes, time windows, budget, provenance and independent readback')
 
 if __name__=='__main__':print(audit_results('front' not in sys.argv)['budget'])
-
