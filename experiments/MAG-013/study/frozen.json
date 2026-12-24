@@ -1,0 +1,62 @@
+{
+ "origin": "e1edf2f58e9c4a416fcf7d4d510c844bc9a47abe",
+ "configuration": "8f36a7361c500df9c061eeb97f30f574f9607dde55898ccc3914c1791dc3c943",
+ "archive": "3df079ef9162e69650be6e561adcf39e5b3848384a84630e5087565d6e156f25",
+ "units": [
+  "D",
+  "tilt",
+  "lateral",
+  "weak"
+ ],
+ "baseline": [
+  "3163_019",
+  "3163_037"
+ ],
+ "guard": [
+  null,
+  0.00030461741978670857,
+  0.055,
+  0.0001
+ ],
+ "guard_policy": "if baseline or A prediction reaches guard, project verified risks to guard or nonincrease if already above; monitoring only if unverified",
+ "hard": {
+  "det_min": 0.5,
+  "det_max": 1.6,
+  "penetration_mm": 0.25,
+  "bond_mm": 1.0,
+  "mean_support": [
+   0.8,
+   1.2
+  ],
+  "inverted_Qyy": 0,
+  "flight_ms": 2.5,
+  "peak_roll_deg": 12.0,
+  "max_abs_side_mm": 2.0,
+  "persistent": "at least two adjacent T with |dZ|>0.35 mm each, same direction AND load-weighted integral of |vz|>0.50 mm each",
+  "deceleration": "hold if mean last two < 0.75 * mean first two, decline >0.08 mm; or two successive drops and last < 0.70 * maximum, decline >0.08 mm",
+  "side_guard": "scored window",
+  "full_mean_and_last_two_mean_positive": true,
+  "nonpositive_port_fail": true,
+  "geometry": "MAG-012 inspect",
+  "self": "MAG-012 sampled",
+  "orth_error": 1e-08
+ },
+ "noise_D": 0.003,
+ "FD_h": 0.001,
+ "FD_delta_floor": [
+  1e-08,
+  1e-12,
+  1e-10,
+  1e-11
+ ],
+ "FD_rel_error": 0.05,
+ "target_surface_RMS_mm": 0.022,
+ "peak_mm": 0.2,
+ "at_most_parallel": 2,
+ "charged_caps": [
+  14,
+  12
+ ],
+ "protocol": "only unambiguously improved admissible steps may parent a child; 1T,2T,transient and isolated backsteps diagnostic only; guard values are intervention triggers, hard tests independent",
+ "registered": "2026-12-24T22:17:30+08:00"
+}

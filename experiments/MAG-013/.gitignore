@@ -1,0 +1,7 @@
+local/
+*.part
+*.pyc
+__pycache__/
+*.log
+*.err
+*.nb[ci]

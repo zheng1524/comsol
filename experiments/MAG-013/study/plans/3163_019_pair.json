@@ -1,0 +1,45 @@
+{
+ "registered": "2026-12-24T22:29:25+08:00",
+ "base": "3163_019",
+ "trial": "3163_019_A",
+ "direction": "repaired material delta",
+ "h": 0.001,
+ "pair": [
+  {
+   "id": "3163_019_fdP",
+   "hashes": [
+    "8d4033ca36b690da63a8224e83caf7777dfd192e6fb6ce85322a752cbc59092b",
+    "34d3a19345730e714160d9970138b0cee52be7a9fbf946dd5b59e35c3b62fba5",
+    "11820570cb795cd522fe4dbb87b17f628235c8c252752eed8c58f7a8c5ad83dc"
+   ],
+   "same_grid": true
+  },
+  {
+   "id": "3163_019_fdM",
+   "hashes": [
+    "acea5c052d829656084ae648f113a6eed8d5704682fc0877ed33d655c611f59d",
+    "ce3993b4a4bd56fa0b8f2ac86e6e7afdfa7b2ab8521b89ef9c6c72d50e678c44",
+    "c3cfa95cbada7fb0ef149d8fc56f75a6e5de7d1df776ab64497b062b5252beac"
+   ],
+   "same_grid": true
+  }
+ ],
+ "columns": [
+  "D",
+  "tilt",
+  "lateral",
+  "weak"
+ ],
+ "slope": [
+  0.6100935189432115,
+  4.486973266421663e-06,
+  0.033476671552513874,
+  2.2242662948517424e-05
+ ],
+ "predicted_difference": [
+  0.0012201870378864231,
+  8.973946532843326e-09,
+  6.695334310502775e-05,
+  4.448532589703485e-08
+ ]
+}

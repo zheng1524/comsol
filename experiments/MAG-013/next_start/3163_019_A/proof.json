@@ -1,0 +1,33 @@
+{
+ "id": "3163_019_A",
+ "hashes": [
+  "1f79224d6028c115b0b4d2229e3870fddc5a25565bba666f858c018deec0820a",
+  "7d41f82323f97eda34299b9cd8f07d6f3d4d74358ebd876953dbe28fbeea1e1f",
+  "8a3e6232cfcb7e6e577b98af89a296ebbe9f97f94a0acdd2f81a460f66e02d6e"
+ ],
+ "settings_hash": "faaeac45c2a7388202db7fc8938cd1b7542cc96814d1f442f40f17b8147fcdf5",
+ "grid": {
+  "level": "nominal",
+  "active": 961,
+  "nodes": 1370,
+  "min_mass": 4.947595407756073e-06,
+  "omitted_mm3": 0.0003850786226876839,
+  "mg": 17758.43274512451,
+  "volumes": [
+   10337.196001125089,
+   2054.12668399661,
+   822.0103223576823,
+   200.51835497861677,
+   943.9942744201035
+  ],
+  "gel_error": -62.803998874911485,
+  "core_error": 76.13700635429268,
+  "integral_moment_Am2": [
+   0.07813135900646082,
+   0.11039378717825167
+  ]
+ },
+ "pid": 36312,
+ "time": "2026-12-24T22:32:00+08:00",
+ "init": "material.npz without decoder"
+}

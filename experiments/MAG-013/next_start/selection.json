@@ -1,0 +1,14 @@
+{
+ "recommended": [
+  "3163_019_A",
+  "3163_037"
+ ],
+ "recompute": [
+  "D",
+  "tilt",
+  "lateral",
+  "weak"
+ ],
+ "evidence": "restarted only if hashes pass. Continued performance requires a new independent positive accepted trial.",
+ "continuation": []
+}
