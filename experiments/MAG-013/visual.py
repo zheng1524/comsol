@@ -94,10 +94,11 @@ def outline(tag,name):
     if len(st)!=321:events[len(st)-1]='积分中断'
     stop=min(events,default=len(st)-1)
     return q,polys,stop,events.get(stop,'')
-def film(items,file,caption):
-    if (FIG/file).exists():return
+def film(items,file,caption,refresh=False):
+    if (FIG/file).exists() and not refresh:return
     height=135+318*((len(items)+1)//2)
     data=[outline(t,n) for t,n in items]
+    side_reject={t for t,n in items if not t.startswith('old_') and 'side' in result(t)['issues']}
     frames=[];palette=[soft,coral,ochre,'#9575ae']
     # Fixed side-view axes shared by every panel. End at the first detected violation.
     xlo=min(min(u[160:end+1,:,0].min() for _,u in shapes) for _,shapes,end,_ in data)-3
@@ -137,6 +138,8 @@ def film(items,file,caption):
                     sx=tr(q['x'][j,l,:2])[0]
                     d.line((sx,y+259,sx,y+259-16*(n[l]/n.max())**.5),fill=blue,width=3)
             a1,a2=tr(q['cm'][j,:2]);d.ellipse((a1-5,a2-5,a1+5,a2+5),fill=ink,outline='white',width=2)
+            if tag in side_reject:
+                textat(d,(x+15,y+45),'全窗验收未通过    /    持续侧滑',16,coral,True)
             if stop:textat(d,(x+14,y+275),f'{reason}    停于 {last/40:.3f} T',16,coral,True)
         if len(items)%2:
             x=629;y=75+(len(items)//2)*318
@@ -153,8 +156,12 @@ def film(items,file,caption):
                 for off,v in zip([279,378,478,573],['%+.3f'%dx,'%+.3f'%dz,'%.2f'%roll0,'%.3f'%q['ratio'][j] if j<320 else '—']):
                     textat(d,(x+off,dy),v,16,blue,False,'rt')
         textat(d,(24,height-44),'固定地面    刻度 10 mm    黑点为质心    蓝线为节点支撑    位移从 4T 起算    触发失效即定格',18,muted)
+        if side_reject:
+            d.rectangle((0,height-55,1240,height-1),fill=paper)
+            textat(d,(24,height-44),'固定地面    每格 10 mm    黑点为质心    蓝线为节点支撑    位移从 4T 起算    侧滑拒绝件保留完整轨迹',18,muted)
         frames.append(im.quantize(colors=112,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE))
-    frames[0].save(FIG/file,save_all=True,append_images=frames[1:],duration=[90]*(len(frames)-1)+[900],loop=0,optimize=True,disposal=2)
+    frames[0].save(LOC/file,save_all=True,append_images=frames[1:],duration=[90]*(len(frames)-1)+[900],loop=0,optimize=True,disposal=2)
+    (LOC/file).replace(FIG/file)
     log(file,len(frames))
 def legacy():
     tags=['old_3163_019'+s for s in ('','_joint','_gradient')]

@@ -7,7 +7,7 @@ def brief(t):
 def verdict(t):
     if t in BASE:return '基准合格' if result(t)['ok'] else '失效'
     x=read(OUT/'tests'/(t+'.json'))
-    return '入选' if x['eligible'] else '未入选 '+','.join(x['reason'])
+    return '入选' if x['eligible'] else '未入选，'+'、'.join({'side':'持续侧滑越限','D<=noise':'增益不足'}.get(k,k) for k in x['reason'])
 def groups():
     tags=[SOURCE]+[x['id'] for x in tests(SOURCE)]
     if best(SOURCE)!=SOURCE:tags+=[r['id'] for r in tests(best(SOURCE))]
@@ -129,8 +129,8 @@ def report():
     if follow in tags:
         trial=read(OUT/'tests'/(follow+'.json'));p=read(PLAN/(follow+'.json'));r=result(follow)
         out+=['### 实际材料场重启后的第二步','',
-              '在硬验收和数值检查仍独立生效的条件下，按 D 选取首步最快的 A 继续一次。恢复其实际场并重新反传 D。初拟改形峰值 0.20056 mm 超出 0.20 mm 限制，按预定几何规则缩至 RMS %.5f mm，未用正算结果调步。预测 ΔD %+.5f，实测 %+.5f mm/周期。判定为%s。'%(p['rms'],trial['predicted'][0],trial['actual'][0],verdict(follow)),'',
-              '第二步四段位移相对 A 的变化为 '+seq(np.subtract(trial['phase']['quarters'],trial['base_phase']['quarters']),4)+' mm。弱载帧 %d / 160，最低反力为体重的 %.2f%%，电池和 PCB 峰值侧倾为 %.2f°、%.2f°。'%(r['below10'],r['min_ratio']*100,*r['roll_peak']),'']
+              '在硬验收和数值检查仍独立生效的条件下，按 D 选取首步最快的 A 继续一次。恢复其实际场并重新反传 D。初拟改形峰值 0.20056 mm 超出 0.20 mm 限制，按预定几何规则缩至 RMS %.5f mm，未用正算结果调步。预测 ΔD %+.5f，实测 %+.5f mm/周期。最终判定为%s。'%(p['rms'],trial['predicted'][0],trial['actual'][0],verdict(follow)),'',
+              '第二步四段位移相对 A 的变化为 '+seq(np.subtract(trial['phase']['quarters'],trial['base_phase']['quarters']),4)+' mm。弱载帧 %d / 160，最低反力为体重的 %.3g%%，电池和 PCB 峰值侧倾为 %.2f°、%.2f°。'%(r['below10'],r['min_ratio']*100,*r['roll_peak']),'']
     else:out+=['第二步没有形成通过方向核验的独立试更。','']
     for s in ['design','change','motion','curves','phase']:out+=['![019 '+s+'](figures/'+s+'019.'+('gif' if s=='motion' else 'png')+')','']
     out+=rule_commentary()+result_table([targets[0]]+targets[:0:-1])+motion(targets)
