@@ -1,5 +1,7 @@
 # MAG-012　计算口径与复核
 
+[查看底面改形、接触反力、进退分账与谱系明细](DETAIL.md)
+
 ## 来源与环境
 
 独立分支 experiment/mag-012-morphology 来自 [MAG-011 固定提交](https://github.com/zheng1524/comsol/commit/51f87fc35cd618a84ed398754e2906643d7275f5)。输入 MAG012_Codex.zip 的 SHA-256 为 6f06dcb70e666daa8c3673845eed14b604a4aca0d88d501efa5bce568b5f3612。[交接说明](brief/START_HERE.md)保留原始相对路径，仅供追溯。原包的 670 项文件校验、旧 C 的 8 条轨迹、两条 010 时序及解析信号均通过。未复制历史结果或使用旧缓存。旧 C 不进入本轮初形。

@@ -1,8 +1,8 @@
 {
- "proposals": 100,
- "motions": 50,
- "incomplete": 9,
- "closed_cycles": 164,
+ "proposals": 120,
+ "motions": 72,
+ "incomplete": 10,
+ "closed_cycles": 248,
  "max_quantized_cm_difference_mm": 0.00040976580201501633,
  "media": {
   "3109_015.gif": 28,
@@ -12,10 +12,13 @@
   "atlas.png": 1,
   "changes.png": 1,
   "cycles.png": 1,
+  "lineage.gif": 85,
   "nominal.gif": 86,
   "overview.png": 1,
-  "support.png": 1
+  "support.png": 1,
+  "surface.png": 1,
+  "tilt.png": 1
  },
  "passed": true,
- "stage": "front"
+ "stage": "final"
 }
