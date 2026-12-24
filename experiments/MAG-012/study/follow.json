@@ -1,0 +1,30 @@
+[
+ {
+  "base": "3163_019",
+  "child": "3163_033",
+  "pair": [
+   "3163_032",
+   "3163_033"
+  ],
+  "matched": true,
+  "slope_qualified": false,
+  "archive_accept": false,
+  "gain": null,
+  "verdict": "rejected",
+  "reason": "H_det|H_transient|L_det|L_penetration|L_bonds|L_flight|L_transient"
+ },
+ {
+  "base": "3109_015",
+  "child": "3109_032",
+  "pair": [
+   "3109_032",
+   "3109_033"
+  ],
+  "matched": true,
+  "slope_qualified": false,
+  "archive_accept": false,
+  "gain": null,
+  "verdict": "rejected",
+  "reason": "H_det|H_penetration|H_flight|H_transient|H_back|L_det|L_penetration|L_flight|L_transient|L_back"
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "key": "8ef864f36d90036e1b075d7f13fb0179876808dc441b3c3d0207f439335352cd",
+ "ground": "H",
+ "norms": [
+  0.10110106119039498,
+  0.061273614477644456,
+  0.062367792912764994
+ ],
+ "checkpoint_error": 0.0,
+ "replay_steps": 40000,
+ "initial_state_norm": 0.002172737604826993,
+ "force_reassemblies": 40000
+}

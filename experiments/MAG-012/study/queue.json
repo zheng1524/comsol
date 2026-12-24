@@ -1,0 +1,18 @@
+{
+ "model": "3116998044266ba7e0f75522087c47b04923175a51459e6fb5b1b8cdccc3e2f1",
+ "plan_hash": "aa241ac7b795e08b658591f21ea0f70ab3fbd104a4eb83c8dfdbe5ac3dd4d1a3",
+ "seeds": [
+  3109,
+  3137,
+  3163
+ ],
+ "stop_after": 120,
+ "fixed_tilts": 4,
+ "extra_dual": 2,
+ "maximum_additional_F": 8,
+ "physical_budget": [
+  30,
+  6
+ ],
+ "formal_budget": 768
+}

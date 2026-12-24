@@ -1,0 +1,21 @@
+{
+ "proposals": 100,
+ "motions": 50,
+ "incomplete": 9,
+ "closed_cycles": 164,
+ "max_quantized_cm_difference_mm": 0.00040976580201501633,
+ "media": {
+  "3109_015.gif": 28,
+  "3163_019.gif": 86,
+  "3163_019_gradient.gif": 84,
+  "3163_019_joint.gif": 84,
+  "atlas.png": 1,
+  "changes.png": 1,
+  "cycles.png": 1,
+  "nominal.gif": 86,
+  "overview.png": 1,
+  "support.png": 1
+ },
+ "passed": true,
+ "stage": "front"
+}

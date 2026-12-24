@@ -1,0 +1,248 @@
+{
+ "created": "2026-12-24T17:53:53+08:00",
+ "model": "ffd1b4abfb4a4b0b11fc35078cbfb1541bc626dc218ff1e7cbefce1745d62907",
+ "initial": [
+  "3109_000",
+  "3137_000",
+  "3163_000",
+  "3109_001",
+  "3137_001",
+  "3163_001",
+  "3109_002",
+  "3137_002",
+  "3163_002",
+  "3109_003",
+  "3137_003",
+  "3163_003",
+  "3109_004",
+  "3137_004",
+  "3163_004",
+  "3109_005",
+  "3137_005",
+  "3163_005",
+  "3109_006",
+  "3137_006",
+  "3163_006",
+  "3109_007",
+  "3137_007",
+  "3163_007",
+  "3109_008",
+  "3137_008",
+  "3163_008",
+  "3109_009",
+  "3137_009",
+  "3163_009",
+  "3109_010",
+  "3137_010",
+  "3163_010",
+  "3109_011",
+  "3137_011",
+  "3163_011",
+  "3109_012",
+  "3137_012",
+  "3163_012",
+  "3109_013",
+  "3137_013",
+  "3163_013",
+  "3109_014",
+  "3137_014",
+  "3163_014",
+  "3109_015",
+  "3137_015",
+  "3163_015",
+  "3109_016",
+  "3137_016",
+  "3163_016",
+  "3109_017",
+  "3137_017",
+  "3163_017",
+  "3109_018",
+  "3137_018",
+  "3163_018",
+  "3109_019",
+  "3137_019",
+  "3163_019",
+  "3109_020",
+  "3137_020",
+  "3163_020",
+  "3109_021",
+  "3137_021",
+  "3163_021",
+  "3109_022",
+  "3137_022",
+  "3163_022",
+  "3109_023",
+  "3137_023",
+  "3163_023",
+  "3109_024",
+  "3137_024",
+  "3163_024",
+  "3109_025",
+  "3137_025",
+  "3163_025",
+  "3109_026",
+  "3137_026",
+  "3163_026",
+  "3109_027",
+  "3137_027",
+  "3163_027",
+  "3109_028",
+  "3137_028",
+  "3163_028",
+  "3109_029",
+  "3137_029",
+  "3163_029",
+  "3109_030",
+  "3137_030",
+  "3163_030",
+  "3109_031",
+  "3137_031",
+  "3163_031"
+ ],
+ "geometry": 17,
+ "numeric": [],
+ "H_calibration": [
+  "3163_019"
+ ],
+ "dimensions": 2,
+ "splits": [
+  [
+   0.7780048091012759,
+   0.10863718990057414
+  ]
+ ],
+ "calibration_note": "只用首批高摩擦数值有效的单地支撑量，中位数只能作退化分界，不推断格间覆盖。",
+ "pool": [
+  {
+   "id": "3163_005",
+   "J": -9.619497445830905,
+   "support": [
+    0.8252858218339089,
+    0.046113735595184224
+   ],
+   "clean": false,
+   "state": "H_penetration|H_bonds|H_flight|H_transient|H_back|L_penetration|L_bonds|L_flight|L_transient|L_back"
+  },
+  {
+   "id": "3109_007",
+   "J": -20.54276721185738,
+   "support": [
+    0.8681317919431948,
+    0.03487669099556434
+   ],
+   "clean": false,
+   "state": "H_penetration|H_bonds|H_flight|H_transient|H_back|L_det|L_penetration|L_bonds|L_upright|L_flight|L_transient|L_back"
+  },
+  {
+   "id": "3137_008",
+   "J": -2.0328460854808315,
+   "support": [
+    0.8730211861772822,
+    0.04787234368084624
+   ],
+   "clean": false,
+   "state": "H_penetration|H_flight|H_transient|H_back|L_penetration|L_bonds|L_flight|L_transient|L_back"
+  },
+  {
+   "id": "3163_009",
+   "J": -2.9617905474101125,
+   "support": [
+    0.8623037495822514,
+    0.043577799135720456
+   ],
+   "clean": false,
+   "state": "H_det|H_penetration|H_bonds|H_upright|H_flight|H_transient|H_back|L_det|L_penetration|L_bonds|L_upright|L_flight|L_transient|L_back"
+  },
+  {
+   "id": "3163_011",
+   "J": 3.980432187765677,
+   "support": [
+    0.7643729430880346,
+    0.05121037729618485
+   ],
+   "clean": true,
+   "state": "H_penetration|H_flight|H_transient|L_penetration|L_flight|L_transient"
+  },
+  {
+   "id": "3137_013",
+   "J": -7.345054503186509,
+   "support": [
+    0.8393451566030862,
+    0.04151058915347061
+   ],
+   "clean": false,
+   "state": "H_penetration|H_bonds|H_flight|H_transient|H_back|L_det|L_penetration|L_bonds|L_flight|L_transient|L_back"
+  },
+  {
+   "id": "3163_014",
+   "J": -4.701087283616117,
+   "support": [
+    0.7733608054077793,
+    0.0704715029525153
+   ],
+   "clean": true,
+   "state": "H_penetration|H_transient|H_back|L_penetration|L_transient|L_back"
+  },
+  {
+   "id": "3109_015",
+   "J": -9.410906467825981,
+   "support": [
+    0.87008409702287,
+    0.03907659417796817
+   ],
+   "clean": true,
+   "state": "H_penetration|H_flight|H_transient|H_back|L_penetration|L_flight|L_transient|L_back"
+  },
+  {
+   "id": "3163_019",
+   "J": 2.4040302605703587,
+   "support": [
+    0.7780048091012759,
+    0.10863718990057414
+   ],
+   "clean": false,
+   "state": "L_det|L_transient"
+  },
+  {
+   "id": "3163_028",
+   "J": 10.810580559589592,
+   "support": [
+    0.8643736821364706,
+    0.05119911668401736
+   ],
+   "clean": false,
+   "state": "H_penetration|H_bonds|H_flight|H_transient|L_penetration|L_bonds|L_flight|L_transient"
+  },
+  {
+   "id": "3137_029",
+   "J": -9.185837671101073,
+   "support": [
+    0.8416544608436606,
+    0.04618669664995371
+   ],
+   "clean": false,
+   "state": "H_penetration|H_bonds|H_flight|H_transient|H_back|L_det|L_penetration|L_bonds|L_flight|L_transient|L_back"
+  },
+  {
+   "id": "3137_030",
+   "J": -4.300028478013397,
+   "support": [
+    0.7951109598041064,
+    0.04174130779618718
+   ],
+   "clean": false,
+   "state": "H_det|H_penetration|H_bonds|H_flight|H_transient|H_back|L_det|L_penetration|L_bonds|L_flight|L_transient|L_back"
+  }
+ ],
+ "chosen": [
+  "3163_019",
+  "3109_015"
+ ],
+ "reasons": [
+  "唯一高摩擦单地通过件，记录低摩擦的失效，双地均有效者为零。",
+  "另一个根，在两地均完整、行列式、姿态、承载和黏结过关的其余件中，高摩擦支撑二指标欧氏距离最大。保留穿透和后退。"
+ ],
+ "batches": 1,
+ "initial_seconds_sum": 112.23748750000959,
+ "stop": "双地均有效的初代数为零。按空档回退做一批等额扰动、结构操作和新生，用于失效分析，不继续繁衍。"
+}
