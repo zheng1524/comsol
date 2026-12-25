@@ -1,8 +1,11 @@
 {
  "cases": {
   "B1_projected": "risk_step",
+  "B2_projected": "risk_step",
   "D_M2": "combination",
-  "D_M3": "body_control"
+  "D_M3": "body_control",
+  "D_M0": "body_control",
+  "D_perp": "body_control"
  },
  "policy": "Accepted projected B steps and eligible D tests. Raw B is comparison only. No state is warm-started."
 }

@@ -11,6 +11,17 @@
    "source": "c31ffa365fa370d278d71de3670004f47da22ea63c23ea31154f4d3097945b60",
    "role": "risk_step"
   },
+  "B2_projected": {
+   "mass": 17758.34222436618,
+   "nodes": 1370,
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "verified": true,
+   "source": "f8043e57cb3341f855adf3a00c188011150473872be5ce670651f304cbd1599e",
+   "role": "risk_step"
+  },
   "D_M2": {
    "mass": 17758.427226871052,
    "nodes": 1370,
@@ -31,6 +42,28 @@
    ],
    "verified": true,
    "source": "ebb235f7ffe547d04990c0f454cebb07da077ae8fd0cd291184208e545448179",
+   "role": "body_control"
+  },
+  "D_M0": {
+   "mass": 17758.46644664066,
+   "nodes": 1370,
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "verified": true,
+   "source": "c94c154f5611f534a9cd695c8fd2e2f473b4973e84b5e7756b6f6a13e402184d",
+   "role": "body_control"
+  },
+  "D_perp": {
+   "mass": 17758.55962009794,
+   "nodes": 1370,
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "verified": true,
+   "source": "9707161f5e1b2bb7fa9d858eafd7d8a11018f14f590d4e7bd3eb6fc654a601e9",
    "role": "body_control"
   }
  },
