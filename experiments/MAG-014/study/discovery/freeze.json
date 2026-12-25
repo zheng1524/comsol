@@ -1,0 +1,8 @@
+{
+ "model": "7954c49b9f481ae36fe04cc8632409670fcbb7385a76d0553388ff1862758f00",
+ "criterion": "3ca0c079b7d5e8ff8556e9871ebbf076aba70584e0e2bf2e49bbaddfe902adce",
+ "decision": "4ed7a355b5ce470080d0d0d1479c857d967646f3f25a94cb1f3134f7f4da4003",
+ "predictor": "b600af3324cf972a25ea41b50aafd0dbc8ec48a193e7755d176fbc75cac67a1a",
+ "holdout": "A and 037 already known historically. Programmatic holdout, not a prospective independent test.",
+ "at": "2026-12-26T00:10:20+08:00"
+}

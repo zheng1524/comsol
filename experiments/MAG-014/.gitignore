@@ -1,0 +1,16 @@
+local/
+*.part
+*.pyc
+__pycache__/
+*.log
+*.err
+*.nb[ci]
+
+# Central differences are regenerated from their source and shared probe.
+study/tracks/B?_fd?.npz
+study/design/B?_fd?.npz
+study/tracks/3163_019_A.npz
+# Already available as independently checked restart fields.
+study/design/B1_projected.npz
+study/design/D_M2.npz
+study/design/D_M3.npz

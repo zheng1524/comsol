@@ -1,0 +1,15 @@
+{
+ "package": "MAG014_Codex V2",
+ "rechecked": "2026-12-26T00:37:52+08:00",
+ "manifest_sha256": "35e96fc216d9a6a28352c29b4fb17e8981391115564dc4fbcb6a15b54be6610c",
+ "checks": [
+  "input manifests passed before discovery",
+  "3163_019,3163_019_A,3163_037 material + raw signals",
+  "3163_019_B material only",
+  "9 fixed and 3 physical reference rows checked after sealing",
+  "published-subset check passed without local states"
+ ],
+ "code": "tools/check_inputs.py in handoff",
+ "directions_sealed": "2026-12-26T00:10:22+08:00",
+ "fallback_used": false
+}

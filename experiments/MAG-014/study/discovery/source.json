@@ -1,0 +1,116 @@
+{
+ "pass_gate": true,
+ "energy": [
+  0.507084366334886,
+  0.7812533033873262,
+  0.8698161501289768,
+  0.9439479828329268,
+  0.9705125592459308,
+  0.9850199867484875,
+  0.9921389875924761
+ ],
+ "rank": 7,
+ "early_fit": 0.9637972025058664,
+ "cosine": 0.9636898824949607,
+ "E": 0.9286981896231511,
+ "repeat": 0.9996505465293122,
+ "strongest_E": 0.4907198651835646,
+ "ablation": [
+  {
+   "mode": 1,
+   "peak_frame": 16,
+   "energy": 0.507084366334886,
+   "norm": 201.04581957495765,
+   "coefficient": -0.05421270738213393,
+   "single_c": 0.09429761616980845,
+   "repeat": 0.9999908828354475,
+   "without_E": 0.8594424971464553
+  },
+  {
+   "mode": 2,
+   "peak_frame": 28,
+   "energy": 0.27416893705244044,
+   "norm": 177.96144689495517,
+   "coefficient": 0.11549842946190111,
+   "single_c": 0.5548879279629452,
+   "repeat": 0.999975073897064,
+   "without_E": 0.5762099249112844
+  },
+  {
+   "mode": 3,
+   "peak_frame": 16,
+   "energy": 0.08856284674165059,
+   "norm": 111.74281184572021,
+   "coefficient": 0.13443600764297547,
+   "single_c": 0.7005140007048857,
+   "repeat": 0.9998985482056774,
+   "without_E": 0.45083799299165406
+  },
+  {
+   "mode": 4,
+   "peak_frame": 2,
+   "energy": 0.07413183270394993,
+   "norm": 90.91234867387975,
+   "coefficient": -0.02609851172157544,
+   "single_c": -0.12104047444539436,
+   "repeat": 0.9997583536561587,
+   "without_E": 0.9108416911394822
+  },
+  {
+   "mode": 5,
+   "peak_frame": 39,
+   "energy": 0.026564576413004016,
+   "norm": 44.34019233800885,
+   "coefficient": -0.00037258962818538337,
+   "single_c": 0.18842413015190682,
+   "repeat": 0.999670494798806,
+   "without_E": 0.9288932618088529
+  },
+  {
+   "mode": 6,
+   "peak_frame": 12,
+   "energy": 0.014507427502556503,
+   "norm": 26.291622647460496,
+   "coefficient": 0.050175169684767026,
+   "single_c": 0.09622317596395653,
+   "repeat": 0.9993348565551893,
+   "without_E": 0.8632562521231534
+  },
+  {
+   "mode": 7,
+   "peak_frame": 38,
+   "energy": 0.00711900084398872,
+   "norm": 16.66849824678422,
+   "coefficient": -0.045112460583176875,
+   "single_c": -0.42697531722532955,
+   "repeat": 0.9943620981906536,
+   "without_E": 0.8788146359512304
+  }
+ ],
+ "normalization": "source early L2 per pullback column",
+ "signature": {
+  "hashes": [
+   "9f3a2830bdd8e7184371503b9496968e8dfff5b39beb61c123b6f5d7d9a434f3",
+   "4618e347d134d530d87b8598650f2c8c63f2177c97639ce7ae93c5e1e9cb62b2",
+   "fa0649ea19bd011d3c6e8ec3adaf6bf14f92a762a85bcee1b7d5b5d4ee91fef0"
+  ],
+  "keys": [
+   "section",
+   "width",
+   "local"
+  ],
+  "weights": "8d4b33ffc12b5f6e15fc48a2b0ac30b50e85e43c47e55d35c471f50fedfcbbe4",
+  "normal": "fb3d8225b64cb47d54a4fc59ca186c959a2e99b1b7f0ec24a1121b0001637dce",
+  "mask": "9311118e013aed5b6c51e59f88a4a1a0982f8eb6c0de296c8a29d906b5c5b56a"
+ },
+ "direction": "fa1e3d49b3e0f9ed3ac685c4832970700613c7560418585e4dcbfbbbb9700767",
+ "code": {
+  "observations.py": "627f4180a74ac5e65529e59d271f0765d87e738477b0e14fdc111229c19b7ed2",
+  "coordinates.py": "9cff3a8a72640d728c469ee0e7dddc6b892611032b95c8681c3dcbab9121c870",
+  "discover.py": "d05e01b04661beb7cef3e8cf505c5e7f66cc2b57a55ae64b5be93f361e4da685"
+ },
+ "model": "7954c49b9f481ae36fe04cc8632409670fcbb7385a76d0553388ff1862758f00",
+ "route": "C-Auto",
+ "fallback": false,
+ "at": "2026-12-26T00:09:57+08:00"
+}

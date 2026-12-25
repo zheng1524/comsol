@@ -1,0 +1,177 @@
+{
+  "experiment": "MAG-014",
+  "repo": "zheng1524/comsol",
+  "branch": "experiment/mag-014-motion-coordinates",
+  "base": "c95e70d1b566f0f7c8f65a7567ec7f336b5f474a",
+  "path": "experiments/MAG-014",
+  "refs": {
+    "MAG-012": "e1edf2f58e9c4a416fcf7d4d510c844bc9a47abe",
+    "MAG-010": "51f87fc35cd618a84ed398754e2906643d7275f5"
+  },
+  "cases": {
+    "source": "3163_019",
+    "continuation": "3163_019_A",
+    "paired_optional": "3163_019_B",
+    "same_root_transfer": "3163_037"
+  },
+  "max_cost": {
+    "F": 19,
+    "R": 10,
+    "COMSOL": 4
+  },
+  "allocation": {
+    "C": {
+      "F": 0,
+      "R": 0,
+      "COMSOL": 0
+    },
+    "A": {
+      "F": 0,
+      "R": 0,
+      "COMSOL": 4
+    },
+    "B": {
+      "F": 9,
+      "R": 8,
+      "COMSOL": 0
+    },
+    "D": {
+      "F": 4,
+      "R": 0,
+      "COMSOL": 0
+    },
+    "E1": {
+      "F": 2,
+      "R": 0,
+      "COMSOL": 0
+    },
+    "E2": {
+      "F": 4,
+      "R": 1,
+      "COMSOL": 0
+    },
+    "resolution": {
+      "F": 0,
+      "R": 1,
+      "COMSOL": 0
+    }
+  },
+  "parallel_heavy_max": 2,
+  "foreground_cases": [
+    2,
+    3
+  ],
+  "physics_file": "refs/MAG-013/config.json",
+  "hard_checks_file": "refs/MAG-013/study/frozen.json",
+  "proposal": {
+    "default": "C-Auto",
+    "fit_on": "3163_019",
+    "frozen_primary_directions": 1,
+    "fixed_baseline_sigma_mm": 3.0,
+    "positive_orientation_only": true,
+    "initial_methods": 1,
+    "max_source_revisions": 1,
+    "prescribed_features": [],
+    "fixed_phase_bins": null,
+    "feature_count": null,
+    "extraction_algorithm": null,
+    "combination_algorithm": null,
+    "save_before_target_labels": [
+      "source_decision",
+      "extractor",
+      "combiner",
+      "normalization",
+      "direction_019_A",
+      "direction_037"
+    ],
+    "evidence_labels": [
+      "data_driven",
+      "agent_proposed",
+      "prespecified_combination",
+      "baseline_only"
+    ],
+    "source_check": "Predeclare one reproducibility or grouped holdout check and one cheap ablation. No simulation."
+  },
+  "screen": {
+    "min_E_A": 0.5,
+    "min_E_037": 0.3,
+    "min_improvement_037_over_better_M0_M1": 0.1,
+    "require_positive_cosine": true
+  },
+  "trial": {
+    "rms_mm": 0.011,
+    "peak_mm": 0.1,
+    "rms_matching_relative_tolerance": 0.05,
+    "min_gain_mm_per_cycle_exclusive": 0.003,
+    "B_steps": 2,
+    "B_shared_half_retry": 1,
+    "B_fd_h": 0.001,
+    "B_fd_relative": 0.05
+  },
+  "transfer": {
+    "preferred_gain_retention": 0.7,
+    "min_conditional_retention": 0.4,
+    "max_extra_roots": 2
+  },
+  "resolution_mm": {
+    "section": 3,
+    "width": 3,
+    "local": 3,
+    "core_unchanged": 3
+  },
+  "publish": {
+    "push_code_and_light_results": true,
+    "verify_remote_sha": true,
+    "merge": false,
+    "force_push": false
+  },
+  "revision": 2,
+  "raw_observations": {
+    "state_frame_slice": [
+      160,
+      321
+    ],
+    "interval_frame_slice": [
+      160,
+      320
+    ],
+    "samples_per_cycle": 40,
+    "native_patch_grid_xz": [
+      17,
+      4
+    ],
+    "precomputed_features": false,
+    "observations_only": true
+  },
+  "fallback": {
+    "name": "C-8",
+    "enabled_by_default": false,
+    "max_invocations": 1,
+    "requires_logged_failure": true,
+    "when_source_unusable_before_labels": "may_become_primary_before_targets",
+    "when_auto_fails_after_labels": "offline_exploratory_only",
+    "may_overwrite_auto_result": false,
+    "frames": [
+      160,
+      320
+    ],
+    "quarters": 4,
+    "grid_xz": [
+      17,
+      4
+    ],
+    "v0_mm_per_ms": 0.005,
+    "order": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "column_scaling": "source_L2",
+    "ridge_lambda_after_scaling": 0.01
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "cases": {
+  "B1_projected": {
+   "mass": 17758.377078471327,
+   "nodes": 1370,
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "verified": true,
+   "source": "c31ffa365fa370d278d71de3670004f47da22ea63c23ea31154f4d3097945b60",
+   "role": "risk_step"
+  },
+  "D_M2": {
+   "mass": 17758.427226871052,
+   "nodes": 1370,
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "verified": true,
+   "source": "bfcce26fa5a135a725efd216731ea250a08826d98763304470497bcb9ea3741a",
+   "role": "combination"
+  },
+  "D_M3": {
+   "mass": 17758.47934383025,
+   "nodes": 1370,
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "verified": true,
+   "source": "ebb235f7ffe547d04990c0f454cebb07da077ae8fd0cd291184208e545448179",
+   "role": "body_control"
+  }
+ },
+ "method": "New process. Rebuild grid, mass, rigid poses, initial node positions and hard geometry from the exported arrays. Zero time steps."
+}

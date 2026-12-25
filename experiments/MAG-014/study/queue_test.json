@@ -1,0 +1,16 @@
+{
+ "at": "2026-12-26T00:24:40+08:00",
+ "tests": [
+  "already running",
+  "already charged",
+  "failure charged",
+  "budget exhausted",
+  "budget exhausted",
+  "interrupted retains cost",
+  "third worker denied",
+  "recovery",
+  "budget exhausted"
+ ],
+ "ok": true,
+ "real_charges": 0
+}

@@ -1,0 +1,22 @@
+{
+ "signature": {
+  "hashes": [
+   "1f79224d6028c115b0b4d2229e3870fddc5a25565bba666f858c018deec0820a",
+   "7d41f82323f97eda34299b9cd8f07d6f3d4d74358ebd876953dbe28fbeea1e1f",
+   "8a3e6232cfcb7e6e577b98af89a296ebbe9f97f94a0acdd2f81a460f66e02d6e"
+  ],
+  "keys": [
+   "section",
+   "width",
+   "local"
+  ],
+  "weights": "4d0a6786d7591af4b93ff9ba260fb80270ef0b44a96b533db9214385eae5269d",
+  "normal": "6b6db936ba4baf7967c39ccf7158e98a3e6643b67668858ac56ae32e861153bf",
+  "mask": "3084bef8f50f236ef6e5376e13473ae74d6908dcafd9cb1d8ef645f003a875a6"
+ },
+ "direction": "47d91ae3809757f4dbd5510fff1779c61d98f16349560d054115bda4fd0d4f74",
+ "norm": 1.0,
+ "w": "5d7b9f254c835c063a5adb99aa5c251526a2cc8312d16c7643aca909b8c0339d",
+ "model": "7954c49b9f481ae36fe04cc8632409670fcbb7385a76d0553388ff1862758f00",
+ "at": "2026-12-26T00:10:21+08:00"
+}
