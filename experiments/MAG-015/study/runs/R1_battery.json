@@ -1,0 +1,44 @@
+{
+ "label": "R1_battery",
+ "name": "R1_battery",
+ "kind": "full",
+ "key": "13310005539cd5f5de381e9908b8c995b8b5b93f4ba9096e6d24b725f57b7cb2",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T02:16:14+08:00",
+ "end": 0.96,
+ "code": "9c4eb6f50f9173ce158f83acb03e6dd25910dda56adb6d5e8e914db117e377a9",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "solved",
+ "probe": null,
+ "settings": "6fe81b4005b2885eb273bbf847da238f4da7e3f614149485b6d9d6f8e2d69d32",
+ "compile": [
+  0,
+  11.59
+ ],
+ "batch": [
+  0,
+  1626.94
+ ],
+ "log_hash": "88e5a3bbce28bec06e2a9078ba3f83aabf85f75ff01546aad1e736ae408bd023",
+ "trace": {
+  "last": [
+   960,
+   960.0,
+   1.0,
+   0
+  ],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M15 LICENSE true",
+   "M15 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M15 START 0.001 0.96",
+   "M15 SOLVED 1605.7063159000002",
+   "M15 DONE 1614.3293401"
+  ]
+ },
+ "table_max_error": 0.0,
+ "frames": 321,
+ "finish": "2026-12-27T02:43:34+08:00"
+}

@@ -1,0 +1,44 @@
+{
+ "at": "2026-12-27T04:57:38+08:00",
+ "parent": "R1_free",
+ "round": 2,
+ "accepted": "R2_corrected",
+ "rows": [
+  {
+   "id": "R2_corrected",
+   "label": "R2_corrected",
+   "role": "corrected",
+   "admissible": true,
+   "issues": [],
+   "actual": [
+    0.027990311956898495,
+    -9.558707194861865e-08,
+    -0.0005407221591080637,
+    0.0
+   ],
+   "gain_by_cycle": [
+    0.021692550044392078,
+    0.0248441576482179,
+    0.020511523776448826,
+    0.044913016358535174
+   ],
+   "noise": 0.004721958110593505,
+   "block_floor": 0.004721958110593505,
+   "forecast_residual": [
+    -0.005251443772200631,
+    -9.558707194861865e-08,
+    -2.252120984421054e-06,
+    0.0
+   ],
+   "aligned": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "guards": [],
+   "held_out": true
+  }
+ ],
+ "projection_tested": false
+}

@@ -1,0 +1,55 @@
+{
+ "at": "2026-12-27T04:31:17+08:00",
+ "reference": [
+  0,
+  0
+ ],
+ "flags": [
+  {
+   "id": "R2_cores",
+   "axis": 0,
+   "switch_change": [
+    0,
+    0
+   ],
+   "near_floor": false,
+   "failed": [],
+   "importance": 3.1242938039220602
+  },
+  {
+   "id": "R2_shell",
+   "axis": 1,
+   "switch_change": [
+    0,
+    0
+   ],
+   "near_floor": false,
+   "failed": [],
+   "importance": 0.4071505345990915
+  },
+  {
+   "id": "R2_pcb",
+   "axis": 2,
+   "switch_change": [
+    0,
+    0
+   ],
+   "near_floor": true,
+   "failed": [],
+   "importance": 0.0178217888229751
+  },
+  {
+   "id": "R2_battery",
+   "axis": 3,
+   "switch_change": [
+    0,
+    0
+   ],
+   "near_floor": true,
+   "failed": [],
+   "importance": 0.15987973637711067
+  }
+ ],
+ "reverse": null,
+ "skip": "time or first-round checks have priority"
+}

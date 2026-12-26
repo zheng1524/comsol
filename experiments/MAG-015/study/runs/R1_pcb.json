@@ -1,0 +1,44 @@
+{
+ "label": "R1_pcb",
+ "name": "R1_pcb",
+ "kind": "full",
+ "key": "a8350e1be085c592373ab79fde0b2f8f7aaca673100d05952da669d76b830f10",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T02:16:14+08:00",
+ "end": 0.96,
+ "code": "65dc1572c070cda8937ded57091de3b4e5597f4d15838f18c224766bec8d42b1",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "solved",
+ "probe": null,
+ "settings": "6fe81b4005b2885eb273bbf847da238f4da7e3f614149485b6d9d6f8e2d69d32",
+ "compile": [
+  0,
+  13.36
+ ],
+ "batch": [
+  0,
+  1628.51
+ ],
+ "log_hash": "e13741dec077574e6af2bd71647d20c4371e0d6c7f0d4c4f26494a1024794a81",
+ "trace": {
+  "last": [
+   960,
+   960.0,
+   1.0,
+   0
+  ],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M15 LICENSE true",
+   "M15 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M15 START 0.001 0.96",
+   "M15 SOLVED 1607.6091157",
+   "M15 DONE 1616.0190884"
+  ]
+ },
+ "table_max_error": 0.0,
+ "frames": 321,
+ "finish": "2026-12-27T02:43:38+08:00"
+}

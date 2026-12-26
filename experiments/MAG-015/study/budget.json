@@ -37,19 +37,122 @@
    "label": "R1_shell",
    "name": "R1_shell",
    "kind": "full",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-27T01:48:01+08:00",
    "epoch": 1798307281.349685,
-   "code": "ecaadc692c769d910d7d0e9bb53ed74afcc192aabdfb034763f5a9a67862d381"
+   "code": "ecaadc692c769d910d7d0e9bb53ed74afcc192aabdfb034763f5a9a67862d381",
+   "end": "2026-12-27T02:16:09+08:00",
+   "seconds": 1688.1957280635834
   },
   {
    "label": "R1_cores",
    "name": "R1_cores",
    "kind": "full",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-27T01:48:01+08:00",
    "epoch": 1798307281.3859205,
-   "code": "445170a78f95b57adb8d3d941ef1d2052436d69ca95a64f5cd772de9364bb719"
+   "code": "445170a78f95b57adb8d3d941ef1d2052436d69ca95a64f5cd772de9364bb719",
+   "end": "2026-12-27T02:16:07+08:00",
+   "seconds": 1685.821572303772
+  },
+  {
+   "label": "R1_battery",
+   "name": "R1_battery",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T02:16:14+08:00",
+   "epoch": 1798308974.615526,
+   "code": "9c4eb6f50f9173ce158f83acb03e6dd25910dda56adb6d5e8e914db117e377a9",
+   "end": "2026-12-27T02:43:34+08:00",
+   "seconds": 1640.1372566223145
+  },
+  {
+   "label": "R1_pcb",
+   "name": "R1_pcb",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T02:16:14+08:00",
+   "epoch": 1798308974.6219409,
+   "code": "65dc1572c070cda8937ded57091de3b4e5597f4d15838f18c224766bec8d42b1",
+   "end": "2026-12-27T02:43:38+08:00",
+   "seconds": 1643.5848078727722
+  },
+  {
+   "label": "R1_reverse",
+   "name": "R1_reverse",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T02:43:46+08:00",
+   "epoch": 1798310626.360123,
+   "code": "25752ac226c57aa052701477852f9cfd157b47b5958544750db8080912c476e9",
+   "end": "2026-12-27T03:09:12+08:00",
+   "seconds": 1525.7317235469818
+  },
+  {
+   "label": "R1_free",
+   "name": "R1_free",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T03:09:24+08:00",
+   "epoch": 1798312164.330065,
+   "code": "9aed9f01aa4b0e463edb3d8b5716da71eef8dfd011d569fe22e317ffce874cc9",
+   "end": "2026-12-27T03:35:08+08:00",
+   "seconds": 1544.260859966278
+  },
+  {
+   "label": "R2_shell",
+   "name": "R2_shell",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T03:35:27+08:00",
+   "epoch": 1798313727.1200368,
+   "code": "22f3429f779f688b1286ef1358f30613cd0b7e6bcf17a89e7348d15b23f13795",
+   "end": "2026-12-27T04:03:07+08:00",
+   "seconds": 1660.0520703792572
+  },
+  {
+   "label": "R2_cores",
+   "name": "R2_cores",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T03:35:27+08:00",
+   "epoch": 1798313727.1265879,
+   "code": "2435b084fc86c1c7d01c0523caa5846684dea888df08b523f062fa1ba0e05cd6",
+   "end": "2026-12-27T04:03:17+08:00",
+   "seconds": 1670.5908572673798
+  },
+  {
+   "label": "R2_battery",
+   "name": "R2_battery",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T04:03:22+08:00",
+   "epoch": 1798315402.4449506,
+   "code": "c9e9f19494d513852d46779b48e5c4750be7bbf2dc2e91e88d63fdab1dc41bf7",
+   "end": "2026-12-27T04:31:04+08:00",
+   "seconds": 1662.1827130317688
+  },
+  {
+   "label": "R2_pcb",
+   "name": "R2_pcb",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T04:03:22+08:00",
+   "epoch": 1798315402.4515405,
+   "code": "790700a6fb6c59e0f73e3472ac02348c30dff572b3f5d44ff2bbd5babe4dc4fb",
+   "end": "2026-12-27T04:31:12+08:00",
+   "seconds": 1670.2540521621704
+  },
+  {
+   "label": "R2_corrected",
+   "name": "R2_corrected",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T04:31:27+08:00",
+   "epoch": 1798317087.3224223,
+   "code": "28dc8513bbb1dc9a5582e01cc1fbd937256227b6f518854febea06c2eab89883",
+   "end": "2026-12-27T04:57:34+08:00",
+   "seconds": 1567.0701642036438
   }
  ],
  "epoch": 1798305435.935902,

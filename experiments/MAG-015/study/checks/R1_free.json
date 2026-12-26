@@ -1,0 +1,118 @@
+{
+ "label": "R1_free",
+ "name": "R1_free",
+ "source": "COMSOL",
+ "model": "MAG015-Q1-1",
+ "key": "e325230442e6ea49b026b353461ecfca39f6089c4d52c60e13088d9db7ae372c",
+ "code": "9aed9f01aa4b0e463edb3d8b5716da71eef8dfd011d569fe22e317ffce874cc9",
+ "settings": "6fe81b4005b2885eb273bbf847da238f4da7e3f614149485b6d9d6f8e2d69d32",
+ "frames": 321,
+ "through_ms": 960.0,
+ "mass_error_mg": 4.001776687800884e-11,
+ "cm_error_mm": 4.4444446345437427e-07,
+ "moment_error": 2.914335439641036e-16,
+ "J_min": 0.5173002916664045,
+ "J_max": 1.4007323188396967,
+ "min_material": 0.9671016422821506,
+ "max_material": 1.0199188454837356,
+ "min_at_ms": 402,
+ "cell_min": 978,
+ "peak_support": 4.675851160392756,
+ "first_peak_ms": 48,
+ "dilation": [
+  0.0002387066310789443,
+  5.794757002730577e-05
+ ],
+ "rms_shape": [
+  0.009300376906816763,
+  0.01685788824843634
+ ],
+ "peak_shape": [
+  0.030454403425419337,
+  0.0490087077883559
+ ],
+ "roll_deg": 0.23196209290901668,
+ "minimum_shell_y": 0.2085548688186818,
+ "self_hits": [],
+ "valid": true,
+ "values": [
+  1.5048181449405185,
+  3.5597950102810753e-06,
+  0.0008403286677674686,
+  0.0
+ ],
+ "mean_support": 0.9826169890673946,
+ "cycles": [
+  1.6858352448766993,
+  1.390698942480654,
+  1.4783904576052436,
+  1.464347934799477
+ ],
+ "drift": [
+  -0.00871609005616085,
+  0.015452148255701778,
+  0.01582126896631357,
+  0.024026278692144923
+ ],
+ "net_side": 0.04658360585799942,
+ "peak_side": 0.07346178301492737,
+ "backtrack": [
+  0.422033946298896,
+  0.4150375807518003,
+  0.41163889305667567,
+  0.41211732766899445
+ ],
+ "slip": [
+  0.23933500839875793,
+  0.239316819939383,
+  0.2368392369346427,
+  0.23959395183301577
+ ],
+ "persistent": false,
+ "unloaded": 0,
+ "weak_frames": 0,
+ "per_cycle_roll": [
+  0.12123350995763557,
+  0.14301235930817835,
+  0.16905456460266277,
+  0.21386141357239455
+ ],
+ "per_cycle_weak": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "inactive_switches": 0,
+ "phases": [
+  1.3772788652454366,
+  -0.08775000436264335,
+  0.24263377810979847,
+  -0.027344494052073287
+ ],
+ "tests": {
+  "completed": true,
+  "at_rest": true,
+  "mass": true,
+  "magnetization": true,
+  "centroid": true,
+  "contact": true,
+  "geometry": true,
+  "noninverted": true,
+  "material": true,
+  "device_volume": true,
+  "device_shape": true,
+  "mean_support": true,
+  "upright": true,
+  "tilt": true,
+  "side": true,
+  "flight": true,
+  "self_contact": true,
+  "penetration": true,
+  "steady": true,
+  "net": true
+ },
+ "failed": [],
+ "ok": true,
+ "checked": "2026-12-27T03:35:12+08:00"
+}
