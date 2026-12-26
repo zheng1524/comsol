@@ -1,0 +1,14 @@
+{
+ "name": "S00",
+ "control": "control_test",
+ "density_max_mg_per_mm3": 0.015363243925707959,
+ "magnetization_max_Am": 1320.9678140039439,
+ "contact_max": 0.033326766410925135,
+ "initial_centroid_derivative_mm": [
+  -0.026780881810776914,
+  0.0022606613314156854,
+  0.002844393256974235
+ ],
+ "zero_displacement_and_velocity_derivative": true,
+ "requested": "Sensitivity / adjoint / ctrl15 / short terminal mass-weighted x, generalized alpha"
+}

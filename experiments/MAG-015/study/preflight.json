@@ -1,0 +1,62 @@
+{
+ "queue": {
+  "lock": true,
+  "duplicate": true,
+  "parallel_limit": true,
+  "failed_charged": true,
+  "short_cap": true,
+  "forecast_stop": true,
+  "deadline": true,
+  "skip_completed": true
+ },
+ "offline": {
+  "source": "geometry and algebra self-check only, no simulation calls",
+  "condition": 1.8866480755383888,
+  "instantaneous_move_tests": [
+   {
+    "geometry": true,
+    "rms": 0.013994973870879631,
+    "peak": 0.07139633523024659,
+    "gap": 1.2569016702920013,
+    "residual": 0.10950963423697856,
+    "asymmetry": [
+     0.012113185098717071,
+     0.0008754896568753999,
+     0.0002604020517885805
+    ]
+   },
+   {
+    "geometry": true,
+    "rms": 0.013988234687400024,
+    "peak": 0.08339578782441706,
+    "gap": 1.2544718724003647,
+    "residual": 0.06923759576612162,
+    "asymmetry": [
+     0.011951556238986229,
+     0.0008665102757792419,
+     0.00023346390850010663
+    ]
+   },
+   {
+    "geometry": true,
+    "rms": 0.013998658572806738,
+    "peak": 0.08479090184045428,
+    "gap": 1.244227372570271,
+    "residual": 0.06322192054984861,
+    "asymmetry": [
+     0.012045839740495886,
+     0.0007901855364618993,
+     0.0002065257652116328
+    ]
+   }
+  ],
+  "qp_projection": true,
+  "tracks": [
+   {
+    "label": "impact",
+    "frames": 31,
+    "error": 4.444444563489469e-07
+   }
+  ]
+ }
+}

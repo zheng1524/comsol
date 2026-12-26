@@ -1,0 +1,68 @@
+{
+  "source": "MAG015-Q1-1",
+  "base": "2b73e5b7231bf7b3b395f6b1d829be05c3f626e4",
+  "full": 12,
+  "short": 3,
+  "parallel": 2,
+  "self": 8,
+  "deadline_s": 18000,
+  "self_s": 900,
+  "dt_s": 0.001,
+  "output_ms": 3,
+  "full_ms": 960,
+  "impact_ms": 90,
+  "guard": [
+    null,
+    0.00030461741978670857,
+    0.055,
+    0.0001
+  ],
+  "D_floor_mm": 0.003,
+  "noise": [
+    0.003,
+    0.000001,
+    0.0001,
+    0.000001
+  ],
+  "hard": {
+    "sampled_J": [
+      0.5,
+      1.6
+    ],
+    "all_J_positive": true,
+    "dense": 0.01,
+    "max_penetration_mm": 0.25,
+    "volume_drift": 0.1,
+    "shape_rms_mm": 0.15,
+    "shape_peak_mm": 0.5,
+    "roll_deg": 12,
+    "side_mm": 2,
+    "mean_support": [
+      0.8,
+      1.2
+    ],
+    "flight": "reject >=2 consecutive sampled unloaded frames spaced 3 ms; single sample flagged as unresolved, no 2.5 ms claim",
+    "sustained": "two adjacent same-direction |dZ|>0.35 with integrated abs(vz) load-weighted >0.50 in each",
+    "slow": "late<0.75 early and drop>0.08 or last two successive drops, last<0.70 maximum and decline>0.08",
+    "net": "D>0 and last two mean>0",
+    "self_contact": "sampled hard shell at 1 mm voxel resolution, distance <0.52 for reference separation >3 mm",
+    "static": "1.045 mm sampled minimum bridge; 0.5 percent volumes; Z interval and 1.5 mm neck erosion"
+  },
+  "metrics": [
+    "D in mm per cycle",
+    "mean square body roll radians",
+    "mean square scored Z drift mm",
+    "mean max(0,0.1-support)^2"
+  ],
+  "probe_RMS_mm": 0.018,
+  "step_RMS_mm": 0.022,
+  "max_surface_mm": 0.2,
+  "directions": [
+    "shell longitudinal redistribution plus lateral shear",
+    "core transfer with lateral shape shift",
+    "PCB slide X,Z",
+    "cell translation plus rotation"
+  ],
+  "test": "7 full reserved for first difference round. If >=1 direction has switch-count jump or ambiguous signs use reverse on most influential flagged axis. Reverse conflicts or below-noise signals do not enter prediction. Do not free extra rounds at the expense of R1 checks.",
+  "acceptance": "corrected candidate first, require all hard and gain > max(0.003, observed two-sided curvature floor at realized scale, half pair-of-cycle block difference); if uncorrected only passes report separately, no silent replacement."
+}

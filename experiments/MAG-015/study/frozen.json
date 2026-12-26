@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-27T01:21:58+08:00",
+ "files": {
+  "Robot15.java": "3a91e8050c07f8b311e7eccc9b822cb518a74a310752733f63c69c25e0a1d183",
+  "config.json": "750b5833ac2c514d2afd1023b4c6175838c4a85cf966992944e2cbca5507aaac",
+  "protocol.json": "e781b17db50b65e040dabcd0718168a20723332266ea4ad9b7cd021d15bea5c2",
+  "mapping.py": "1c30147e6aee2e12e63113911be0491c22a4aa717ba1e230a4050ff0b7d3c013",
+  "geometry.py": "7e3d9a8b82656602ee5f6d1910ba6d4b0d560d939e6566ddab741b7731ae4d3a",
+  "solid.py": "30c8fa67910cec5d8af0a6d3e3296464a01e01044b311af3c6325b6914aeb7fb",
+  "native.py": "daf97cc60858a136ae9f5ca72a4ede5e29d0ee4b0383c581090652f0369240e9",
+  "judge.py": "c508fa9c4a5c953e2835e7e7ae504536e2adb5dbe02d906b1b9e12f32f85046f",
+  "surface.py": "fb8bfcd50521f6e62667cc7a3072258fb3b36a3fe5cd3d80aeb480d470491a81",
+  "moves.py": "4e92ff67ea9cd1cd579aa1394c57485a7368dfc2588d8e5c546c29b04885bb6c",
+  "study/lattice.npz": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+  "study/selection.json": "c100236864a4420ad7d887231e9f8f30f2ff974b96b1a82a1ebbcf5abf54af6c",
+  "study/plans/R1_directions.json": "43847755f10148a6ca592a16028a92a7802cbef28352c5de4995ab50c03a0d21",
+  "study/checks/impact.json": "003b45bd74825984460657cd3fd17910a858ce154f732351b3c8843707a4c1d5",
+  "study/sensitivity.json": "0e68d4a3855600708cde137372974fba8c8e91326da22f0eedde1e9194afbde4"
+ },
+ "model": "MAG015-Q1-1",
+ "method": "COMSOL differences",
+ "baseline": "S00"
+}

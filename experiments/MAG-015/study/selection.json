@@ -1,0 +1,10 @@
+{
+ "at": "2026-12-27T01:16:55+08:00",
+ "source": "self_screen",
+ "selected": "S00",
+ "rule": "Exclude sustained slide, no start, turnover and scored side >2. Prefer low side (<1), then forward distance. No screening gradient.",
+ "count": 5,
+ "readable": 5,
+ "persistent": 0,
+ "elapsed": 266.69157004356384
+}

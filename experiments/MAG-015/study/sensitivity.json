@@ -1,0 +1,22 @@
+{
+ "at": "2026-12-27T01:21:48+08:00",
+ "observed": "failed",
+ "trace": {
+  "last": [],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M15 LICENSE true",
+   "M15 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M15 SENS CONTROL ctrl15",
+   "M15 SENS BEGIN",
+   "M15 SENS STUDY",
+   "M15 SENS SOLVER",
+   "M15 START 0.001 0.003"
+  ]
+ },
+ "verified_gradient": false,
+ "method": "COMSOL directional differences",
+ "reservation": 7,
+ "notes": "6.1 transient sensitivity support lists BDF. The frozen production scheme uses generalized alpha. The 4T initial term, 8T history and full gradient check are not qualified by this test."
+}

@@ -1,0 +1,49 @@
+{
+ "start": "2026-12-27T01:12:28+08:00",
+ "epoch": 1798305148.794943,
+ "attempts": {
+  "S00": {
+   "at": "2026-12-27T01:12:30+08:00",
+   "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+   "state": "finished",
+   "seconds": 116.866206407547,
+   "reason": "ok"
+  },
+  "S01": {
+   "at": "2026-12-27T01:12:30+08:00",
+   "key": "9b6b194cb95f6db51896c1f3406a5a2699fa75b2a450708af4a9511930d9c9ee",
+   "state": "finished",
+   "seconds": 113.040518283844,
+   "reason": "ok"
+  },
+  "S02": {
+   "at": "2026-12-27T01:14:23+08:00",
+   "key": "b9da7b8bafaf8c05a36b7f4bd2277ab4bcf23808b71607f66ddd74d641ab302b",
+   "state": "finished",
+   "seconds": 80.13415336608887,
+   "reason": "ok"
+  },
+  "S03": {
+   "at": "2026-12-27T01:14:27+08:00",
+   "key": "992f3a547755f2d8f8e7ab34aff32021a02853627386edf3852fd1cd0d0b70d3",
+   "state": "finished",
+   "seconds": 85.1434121131897,
+   "reason": "ok"
+  },
+  "S05": {
+   "at": "2026-12-27T01:15:44+08:00",
+   "key": "7cabfe58ea57a3b5538ad65262622d3bb3062f92022ff7eb4d8f90157d54cf64",
+   "state": "finished",
+   "seconds": 70.57218933105469,
+   "reason": "ok"
+  }
+ },
+ "order": [
+  "S00",
+  "S01",
+  "S02",
+  "S03",
+  "S05"
+ ],
+ "rule": "Exclude sustained slide, no start, turnover and scored side >2. Prefer low side (<1), then forward distance. No screening gradient."
+}

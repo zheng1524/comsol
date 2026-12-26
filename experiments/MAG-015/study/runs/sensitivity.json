@@ -1,0 +1,65 @@
+{
+ "label": "sensitivity",
+ "name": "S00",
+ "kind": "short",
+ "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T01:20:57+08:00",
+ "end": 0.003,
+ "code": "bc8ae6b149b462096b1c8d4212bcf0219fc941e8461e419191b0b57e943efe50",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "failed",
+ "probe": "control_test",
+ "settings": "6fe81b4005b2885eb273bbf847da238f4da7e3f614149485b6d9d6f8e2d69d32",
+ "compile": [
+  0,
+  10.84
+ ],
+ "batch": [
+  0,
+  39.53
+ ],
+ "log_hash": "02cb86cd33ebf11acf667cc0a960df729a2ca52bba3a814dbdc17074bf18c101",
+ "trace": {
+  "last": [],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M15 LICENSE true",
+   "M15 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M15 SENS CONTROL ctrl15",
+   "M15 SENS BEGIN",
+   "M15 SENS STUDY",
+   "M15 SENS SOLVER",
+   "M15 START 0.001 0.003"
+  ]
+ },
+ "table_max_error": 0.0,
+ "reason": "ValueError('no completion marker')",
+ "messages": [
+  "结束时间：2026年12月27日 上午1:21:45。",
+  "<---- 研究/解 (sol) 中的“因变量 1” -----------------------------------------------------",
+  "开始于 2026年12月27日 上午1:21:45。",
+  "           当前进度:   2 % - 因变量 1",
+  "求解时间：0 s。",
+  "物理内存: 755 MB",
+  "虚拟内存: 760 MB",
+  "结束时间：2026年12月27日 上午1:21:45。",
+  "<---- 研究/解 (sol) 中的“瞬态求解器 1” ---------------------------------------------------",
+  "开始于 2026年12月27日 上午1:21:45。",
+  "求解时间：0 s。",
+  "物理内存: 762 MB",
+  "虚拟内存: 766 MB",
+  "结束时间：2026年12月27日 上午1:21:45。",
+  "/***************/",
+  "/*****错误********/",
+  "/***************/",
+  "以下特征遇到问题：",
+  " - 特征: 瞬态求解器 1 (sol/t1)",
+  "时间步进方法广义 α 不支持解析灵敏度，请使用 BDF 方法代替。",
+  "保存时间: 1 s.",
+  "总时间: 27 s."
+ ],
+ "finish": "2026-12-27T01:21:48+08:00"
+}
