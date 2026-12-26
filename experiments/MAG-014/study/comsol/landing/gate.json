@@ -1,0 +1,128 @@
+{
+ "at": "2026-12-26T22:12:36+08:00",
+ "inputs": {
+  "Pair14.java": "b6be2e4529226a7893d5863e48133817610f5f8d625cd6743259347394b0df85",
+  "pair_geometry.py": "0c37ae122153d0cce6f6bf118d4d79ca0173f7d6f45871b5cbd07c8c7ab4cbdf",
+  "config.json": "e4324849d86e76379562bbfcc0c7becdbc3969ecc53ac740d76740367a105439",
+  "material.py": "6853ef1a35ce8c9e5a2f0bfd0bbf3bd92359423757edc7b36658ea66d77b24e1",
+  "mechanics.py": "d42856892cab6fffe34a002d821bf634f66c48c48be2939c747ac033885fa269",
+  "protocol.json": "4d2a653eb8e004c586b6b3db268cc5299e64fb3b780ea18ebc3696840ddb897c"
+ },
+ "summaries": [
+  {
+   "id": "reference019",
+   "tag": "3163_019",
+   "state": "done",
+   "through_ms": 49.625,
+   "accepted": false,
+   "tests": {
+    "positive": false,
+    "bulk": true,
+    "dilation": true,
+    "at_rest": true,
+    "contact": true,
+    "through_impact": false,
+    "margin": false,
+    "prefix_match": true
+   },
+   "max_prefix_cm_error_mm": 0.0,
+   "peak_support": 2.92672542690745,
+   "min_J": -0.035801751662436994,
+   "max_J": 2.449993009840497,
+   "min_dense_J": 0.9913450231059253,
+   "max_dense_J": 1.0062618567253265
+  },
+  {
+   "id": "void019",
+   "state": "failure",
+   "accepted": false
+  },
+  {
+   "id": "hg019",
+   "tag": "3163_019",
+   "state": "done",
+   "through_ms": 90.0,
+   "accepted": false,
+   "tests": {
+    "positive": true,
+    "bulk": true,
+    "dilation": true,
+    "at_rest": true,
+    "contact": true,
+    "through_impact": true,
+    "margin": false,
+    "prefix_match": true
+   },
+   "max_prefix_cm_error_mm": 0.0001260503860374739,
+   "peak_support": 2.927120397949447,
+   "min_J": 0.03667556554369223,
+   "max_J": 1.9394450614682912,
+   "min_dense_J": 0.9805705286107648,
+   "max_dense_J": 1.0053871325954267
+  },
+  {
+   "id": "hv019",
+   "state": "failure",
+   "accepted": false
+  },
+  {
+   "id": "hv019A",
+   "state": "failure",
+   "accepted": false
+  },
+  {
+   "id": "mx019",
+   "tag": "3163_019",
+   "state": "done",
+   "through_ms": 90.0,
+   "accepted": true,
+   "tests": {
+    "positive": true,
+    "bulk": true,
+    "dilation": true,
+    "at_rest": true,
+    "contact": true,
+    "through_impact": true,
+    "margin": true,
+    "prefix_match": true
+   },
+   "max_prefix_cm_error_mm": 0.00015633519720441847,
+   "peak_support": 2.9275714736174656,
+   "min_J": 0.6937419209623177,
+   "max_J": 1.0997907969830336,
+   "min_dense_J": 0.9798472566187012,
+   "max_dense_J": 1.0056459802515803
+  },
+  {
+   "id": "mx019A",
+   "tag": "3163_019_A",
+   "state": "done",
+   "through_ms": 90.0,
+   "accepted": true,
+   "tests": {
+    "positive": true,
+    "bulk": true,
+    "dilation": true,
+    "at_rest": true,
+    "contact": true,
+    "through_impact": true,
+    "margin": true,
+    "prefix_match": true
+   },
+   "max_prefix_cm_error_mm": null,
+   "peak_support": 2.9402893477241494,
+   "min_J": 0.6756570901568894,
+   "max_J": 1.1043982419534444,
+   "min_dense_J": 0.9780809969493419,
+   "max_dense_J": 1.0062006810883664
+  }
+ ],
+ "approved": true,
+ "short_count": 7,
+ "nominal_dt": 0.001,
+ "scheme": "mixed",
+ "prepared": {
+  "3163_019": "1bdfe02c19a77d2da708d3a1932da44748a97609636abc332dd4ab6ec2c55748",
+  "3163_019_A": "34d4cbcfad851a267ff318a9f770a7f25dc2b25b5fc5c53b6471927cc3e5ea16"
+ }
+}

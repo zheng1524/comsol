@@ -1,7 +1,7 @@
 {
  "F": 11.0,
  "R": 8.0,
- "COMSOL": 1,
+ "COMSOL": 3,
  "items": [
   {
    "id": 0,
@@ -384,8 +384,52 @@
    "error": "RuntimeError('native stopped standard_3163_019')",
    "seconds": 61.54959160002181,
    "finish": "2026-12-26T00:52:41+08:00"
+  },
+  {
+   "id": 20,
+   "label": "recheck_3163_019",
+   "group": "A",
+   "physics": "a2559b19e01b72cfcadde3ab81c7ca585043f25db2ddaccf714b48b3e1580d13",
+   "kind": "COMSOL",
+   "cells": 0,
+   "steps": 960,
+   "reserve": 1,
+   "charged": 1,
+   "pid": 31912,
+   "start": "2026-12-26T22:12:43+08:00",
+   "state": "done",
+   "parent": "3163_019",
+   "dt": 0.001,
+   "template_sha": "1bdfe02c19a77d2da708d3a1932da44748a97609636abc332dd4ab6ec2c55748",
+   "scheme": "mixed",
+   "native_state": "done",
+   "exit_code": 0,
+   "seconds": 1908.8353422999498,
+   "finish": "2026-12-26T22:44:32+08:00"
+  },
+  {
+   "id": 21,
+   "label": "recheck_3163_019_A",
+   "group": "A",
+   "physics": "a2559b19e01b72cfcadde3ab81c7ca585043f25db2ddaccf714b48b3e1580d13",
+   "kind": "COMSOL",
+   "cells": 0,
+   "steps": 960,
+   "reserve": 1,
+   "charged": 1,
+   "pid": 31912,
+   "start": "2026-12-26T22:12:43+08:00",
+   "state": "done",
+   "parent": "3163_019_A",
+   "dt": 0.001,
+   "template_sha": "34d4cbcfad851a267ff318a9f770a7f25dc2b25b5fc5c53b6471927cc3e5ea16",
+   "scheme": "mixed",
+   "native_state": "done",
+   "exit_code": 0,
+   "seconds": 2020.1175371999852,
+   "finish": "2026-12-26T22:46:23+08:00"
   }
  ],
  "start": "2026-12-26T00:12:00+08:00",
- "timestamp": "2026-12-26T00:52:41+08:00"
+ "timestamp": "2026-12-26T22:46:23+08:00"
 }

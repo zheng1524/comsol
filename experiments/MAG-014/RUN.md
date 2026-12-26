@@ -66,3 +66,15 @@ Get-Content -LiteralPath .\local\verified-final.json
 ```
 
 阶段回执为 local/verified-front.json。脚本比对 HEAD 和远端分支后，再从独立空对象库抓取分支及关键文件按 blob 核验，回执不纳入提交。
+
+## 首次着地故障的配对复核
+
+本次配对复核有独立入口。只核验归档结果时执行下列命令，无需 COMSOL 许可。两件的 321 帧位移来自整程求解，复核会从初始材料分布独立构造节点质量，并检查质心、支撑比和推进量。详见 [落地诊断](LANDING.md)。
+
+```powershell
+& $py -B audit_pair.py
+& $py -B impact_plot.py
+& $py -B stability_plot.py
+```
+
+原实验机的补查日志在 `local/pair-*.log` 和 `local/pair-*.err`。每个任务的原生进程和求解日志位于 `local/recheck_3163_019/`、`local/recheck_3163_019_A/` 下的 `pid.json` 和 `batch.log`。预算以 [账本](study/budget.json) 的预留与结算为准。仅在原机进程全部退出、原生结果与账本状态一致时，才可用 `& .\start_pair.ps1` 恢复本次配对及发布。它核对已留存的短算、输入摘要、整程源代码摘要及预算，跳过已完成项，沿用原有失败记录。主实验的 `start.ps1` 不负责这次补查。

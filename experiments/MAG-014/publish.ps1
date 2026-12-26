@@ -1,6 +1,10 @@
 param([ValidateSet('front','final')][string]$Phase)
 $ErrorActionPreference = 'Stop'
 $env:GIT_TERMINAL_PROMPT='0'
+# Process-local transport setting, shared with the workspace publication script.
+$env:GIT_CONFIG_COUNT='1'
+$env:GIT_CONFIG_KEY_0='http.version'
+$env:GIT_CONFIG_VALUE_0='HTTP/1.1'
 Set-Location -LiteralPath (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $ref='experiment/mag-014-motion-coordinates'
 $base='c95e70d1b566f0f7c8f65a7567ec7f336b5f474a'
@@ -25,7 +29,7 @@ git add -- $dir
 if ($LASTEXITCODE) {throw 'Staging failed'}
 git diff --cached --quiet
 if ($LASTEXITCODE -eq 1) {
-    git commit -q -m "MAG-014 $Phase - frozen action, risk projection and paired physical evidence" -- $dir
+    git commit -q -m "MAG-014 $Phase - COMSOL landing diagnosis and matched 8T retry" -- $dir
     if ($LASTEXITCODE) {throw 'Commit failed'}
 } elseif ($LASTEXITCODE) {throw 'Unable to inspect index'}
 & 'D:\workplace\.codex\Publish-ComsolRun.ps1' -RepositoryPath (Get-Location).Path
@@ -35,6 +39,15 @@ $remote=git ls-remote --exit-code --heads origin "refs/heads/$ref"
 if ($LASTEXITCODE -or ($remote -split '\s+')[0] -ne $sha) {throw 'Remote mismatch'}
 
 $required=@('README.md','study/screen.csv','study/budget.json','study/trials.csv','study/discovery/sealed.json','study/pair.csv','next_start/selection.json')
+if ($Phase -eq 'final' -and (Test-Path -LiteralPath "$dir/study/comsol/landing/gate.json")) {
+    $required+=@('study/comsol/decision.json','study/comsol/landing/gate.json','study/comsol/landing/shorts.csv','study/comsol/landing/model.json','study/comsol/landing/original_error.json','study/comsol/landing/vertex_audit.json','study/comsol/landing/solver_steps.csv','study/comsol/landing/local_motion.csv','LANDING.md')
+    foreach ($key in 'study/comsol/landing/reduced_steps.csv','figures/stability.png','figures/impact.png','figures/pair.png') {
+        if(Test-Path -LiteralPath "$dir/$key"){ $required+=$key }
+    }
+    foreach ($r in 'recheck_3163_019','recheck_3163_019_A') {
+        if(Test-Path -LiteralPath "$dir/study/comsol/$r.json"){ $required+="study/comsol/$r.json" }
+    }
+}
 # Fresh object store, request only this commit's trees, then download the key blobs.
 $tmp=Join-Path $PSScriptRoot "local\receipt-$Phase-$($sha.Substring(0,10))"
 if (-not (Test-Path -LiteralPath $tmp)) {

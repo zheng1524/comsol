@@ -1,0 +1,41 @@
+{
+ "id": "hg019",
+ "tag": "3163_019",
+ "scheme": "hg",
+ "dt": 0.001,
+ "end": 0.09,
+ "full": false,
+ "state": "done",
+ "started": "2026-12-26T21:59:21+08:00",
+ "source": "12b4140bb449418afbeb557324445de9ca1dbfb3cbd6c6acff5bc79e42ae252b",
+ "input_file": "b7d0be2319bca82f45e50d8cf6874e563931fcc049edb2dd01c0ed28c5a716d1",
+ "compile": {
+  "seconds": 10.64466230000835,
+  "exit_code": 0
+ },
+ "batch": {
+  "seconds": 127.54760699998587,
+  "exit_code": 0
+ },
+ "max_table_error": 0.0,
+ "mesh": [
+  "M14 MESH 1370 961"
+ ],
+ "frames": 31,
+ "mass_mg": 17758.582563745305,
+ "initial_cm": [
+  68.13387306033357,
+  9.886193571968642,
+  0.06247925936814463
+ ],
+ "moment": [
+  0.07461287995083486,
+  0.10785252475869217
+ ],
+ "peak_support": 2.927120397949447,
+ "dilation": [
+  5.8427407781502794e-05,
+  2.2503820728325685e-05
+ ],
+ "finished": "2026-12-26T22:01:40+08:00"
+}

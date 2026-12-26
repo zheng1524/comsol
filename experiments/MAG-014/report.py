@@ -5,8 +5,8 @@ def md(keys,lines):
     h='| '+' | '.join(keys)+' |'
     return '\n'.join([h,'|'+'---|'*len(keys)]+['| '+' | '.join(map(str,l))+' |' for l in lines])
 def fmt(x,n=4):return '—' if x is None else f'{x:.{n}f}'
-def report(final=False):
-    b,trial,motion,geo,paired,native=process(final)
+def report(final=False,refresh=True):
+    b,trial,motion,geo,paired,native=process(final and refresh)
     tags={r['id']:r for r in trial};mov={r['id']:r for r in motion}
     a=read(TEST/'D_decision.json');b1=read(TEST/'B1_decision.json')
     den=optional(OUT/'resolution.json');b2=optional(TEST/'B2_decision.json')
@@ -28,6 +28,12 @@ def report(final=False):
 | 修正能否兼顾风险 | 首轮三表面修正保留了正推进，并降低横漂和弱承载。两项仍越软线。未修正件更快，代价是风险上升。 |
 
 本轮从 [MAG-013 固定提交](https://github.com/zheng1524/comsol/tree/{PROTOCOL['base']}/experiments/MAG-013) 的实际隐式场静止起步。ABS 单地面 μ=0.52，周期 120 ms。表中 D 为全质量质心 4–8T 的平均纵向净位移，单位 mm/周期。所有结果来自仿真，未经实物验证。""")
+    if 'recheck' in n0:
+        a1=n0['recheck']
+        if a1['valid']:
+            msg='方向和幅度均落在预定范围内' if a1['supported'] else ('方向一致，幅度未达预设判据' if a1['same_direction'] else '没有重现正向提升')
+            add(f"**COMSOL 补查**　两件均完成 8T。配对增益 {a1['delta']:+.5f} mm/周期，自研为 {a1['reference']:+.5f} mm/周期，{msg}。[落地故障与复算记录](LANDING.md)")
+        else:add('**COMSOL 补查**　短算通过，整程未取得有效配对。详见 [复算记录](LANDING.md)。')
     if not final:add('前台完成首轮 B、D 首对、COMSOL 双件静态导入与 019 短程试算。后续按门槛运行，结束时重新生成此页并发布。')
     add('## C　从原始记录到一个动作')
     add("""019 在 X=30.875 mm 处有 8 帧超过当地半峰值，34.0625 mm 处仅 4 帧。相邻位置的峰形与持续时间不同。于是选用全体节点的法向载荷做观察，保留周期内的时间顺序，不设热点、相位段或迎地面筛选。
@@ -105,10 +111,14 @@ M2 在 X=63.0、Y=2.5、Z=9.64 mm 附近外扩 55.6 μm，在 X=32.0 mm 附近�
     add("""019 → 019 A 的真实三表面 RMS 为 0.021939 mm，外壳与两芯的局部峰为 0.12955、0.12086、0.17858 mm。直接在力学网格传递隐式值会把两芯峰压到 0.03591、0.04000 mm。改为原始 0.5 mm 场先取相，再压缩为子单元积分表。两件共用 961 个六面体与 1370 个顶点，9 列数值逐项回读一致。质量与自研离散质量吻合，惯量张量相对差 2.05% 和 2.06%，初始硬间隙 2.8662 和 2.8432 mm。表内两芯体积增量 +20.76、−21.02 mm³，硬边界为 +20.56、−20.56 mm³。保留微小体积再分配，不保证局部硬峰在积分压缩后完全保真。
 
 自研配对增益为 +0.86144 mm/周期，第三时段由 −0.150 变为 +0.238 mm。下表按 30 ms 四等分列出每周期平均净位移。按 X<50 mm 的支撑份额过半记切换，支撑小于体重 1% 的样本略去。""")
-    add(md(['求解器','步长 ms','构型','D','0–30','30–60','60–90','90–120','切换次数','平均承载比'],
-          [[r['solver'],r['dt_ms'],r['id'],fmt(r['D'])]+[fmt(r['P'+str(i)],3) for i in range(1,5)]+[r['switch_count'],fmt(r['mean_support'],3)] for r in paired]))
+    add(md(['求解器','名义步长 ms','构型','验收','D','0–30','30–60','60–90','90–120','切换次数','平均承载比'],
+          [[r['solver'],r['dt_ms'],r['id'],yes(r['accepted']),fmt(r['D'])]+[fmt(r['P'+str(i)],3) for i in range(1,5)]+[r['switch_count'],fmt(r['mean_support'],3)] for r in paired]))
     if not final:add('两件导入与 019 的 18 ms 短程试算通过。完整配对待执行，尚无跨模型支持结论。')
+    if 'recheck' in n0:
+        from landing_report import add_retry
+        add_retry(add,paired,n0['recheck'])
     for k in ['standard','half']:
+        if k=='standard' and 'recheck' in n0:continue
         if k not in n0:continue
         u=n0[k];name='1 ms' if k=='standard' else '0.5 ms'
         if u.get('valid'):
@@ -129,10 +139,13 @@ M2 在 X=63.0、Y=2.5、Z=9.64 mm 附近外扩 55.6 μm，在 X=32.0 mm 附近�
 [几何与惯量](study/geometry_pair.csv) · [求解器记录](study/native.csv) · [相位及切换时刻](study/pair.csv)""")
     add('## 核验、开销与可重启文件')
     add(f"本次已计 **{b['F']:g}F / 19，{b['R']:g}R / 10，{b['COMSOL']:g} / 4 个完整 COMSOL 名额**。同父全精度重放缓存复用，0F。静态双导入和一次 18 ms 短程试算单列。无新增 E 成本。")
+    if 'recheck' in n0:
+        t=read(PAIR/'landing/gate.json')
+        add(f"此次补查另做 {t['short_count']} 个不超过 90 ms 的短程试验，含提前停止的诊断。原始整程失败保留 1 个名额，两件复核按尝试分别记账。")
     add(md(['类别','F','R','完整 COMSOL','记录的任务秒数之和'],[[g]+[f"{sum(q['charged'] for q in b['items'] if q['group']==g and q['kind']==k):g}" for k in ['F','R','COMSOL']]+[round(sum(q.get('seconds',0) for q in b['items'] if q['group']==g),1)] for g in ['B','D','A']]))
     if errors:add('运行异常见 [队列事件](study/events.json)。'+'、'.join(e['step'] for e in errors))
     for row in native:
-        if row['state']!='done':add(row['id']+' 未完成，状态 '+row['state']+'。')
+        if row['state']!='done' and not (row['id']=='standard_3163_019' and 'recheck' in n0):add(row['id']+' 未完成，状态 '+row['state']+'。')
     add('独立进程按三场原始字节重建的合格件有 '+ '、'.join(readback['cases'])+'。B 原方向只作实测对照。D 各件独立起于 019 A，不接到 B 后代。')
     add("""[试件总表](study/trials.csv) · [风险预测与实测](study/prediction.csv) · [差分](study/finite_difference.csv) · [部位贡献](study/parts.csv) · [三维峰值](study/boundaries.csv) · [逐周期及相位](study/motion.csv) · [成本](study/cost.csv) · [可重启件](next_start/selection.json) · [失败及修复](METHOD.md#失败及修复)""")
     write(ROOT/'README.md','\n\n'.join(text)+'\n')

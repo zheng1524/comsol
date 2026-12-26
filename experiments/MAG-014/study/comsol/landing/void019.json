@@ -1,0 +1,52 @@
+{
+ "id": "void019",
+ "tag": "3163_019",
+ "scheme": "void",
+ "dt": 0.001,
+ "end": 0.075,
+ "full": false,
+ "state": "failure",
+ "started": "2026-12-26T21:55:59+08:00",
+ "source": "77cf7fb08650a1d434738a688dad623fbd884722d85652342cf37d574147b910",
+ "input_file": "b7d0be2319bca82f45e50d8cf6874e563931fcc049edb2dd01c0ed28c5a716d1",
+ "compile": {
+  "seconds": 13.808727700001327,
+  "exit_code": 0
+ },
+ "batch": {
+  "seconds": 62.686989099980565,
+  "exit_code": 0
+ },
+ "max_table_error": 0.0,
+ "mesh": [
+  "M14 MESH 1370 961"
+ ],
+ "reason": "ValueError('no M14 DONE from transient solve')",
+ "messages": [
+  "----- 研究/解 (sol) 中的“瞬态求解器 1” -------------------------------------------------->",
+  "",
+  "/***************/",
+  "/*****错误********/",
+  "/***************/",
+  "以下特征遇到问题：",
+  " - 特征: 瞬态求解器 1 (sol/t1)",
+  "非线性求解器不收敛。",
+  "试图计算负数的实数对数。",
+  "Function: log",
+  "无法计算表达式。",
+  "Expression: if(c.massD>0,((c.lam10*log(c.det10))-c.shear10)/c.det10,0)",
+  "无法计算变量。",
+  "Variable: c.vol10, Defined as: if(c.massD>0,((c.lam10*log(c.det10))-c.shear10)/c.det10,0)",
+  "无法计算变量。",
+  "Variable: c.pk02, Defined as: ((c.ff02*c.shear10)+(c.vol10*((c.ff10*c.ff21)-(c.ff11*c.ff20))))+(c.vis10*(((c.ff00*c.cc02)+(c.ff01*c.cc12))+(c.ff02*c.cc22)))",
+  "无法计算表达式。",
+  "Expression: dvol spatial*(unit m cf*c.pk02)",
+  "无法计算表达式的雅可比矩阵。",
+  "Expression: (c.massD*c.utt*unit s cf^2*test(c.u)+c.pk00*test(c.ux)*unit m cf+c.pk01*test(c.uy)*unit m cf+c.pk02*test(c.uz)*unit m cf-c.fr10*c.ut*unit s cf*test(c.u))*(dvol spatial)",
+  "时间：0.049625976562500035。",
+  "最后一个时步不收敛。",
+  "保存时间: 1 s.",
+  "总时间: 51 s."
+ ],
+ "finished": "2026-12-26T21:57:15+08:00"
+}

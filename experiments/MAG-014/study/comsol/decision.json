@@ -5,5 +5,18 @@
   "states": [
    "failure"
   ]
+ },
+ "recheck": {
+  "valid": true,
+  "delta": 0.08983672356224304,
+  "reference": 0.8614390766078337,
+  "same_direction": true,
+  "ratio": 0.10428679868575408,
+  "supported": false,
+  "at": "2026-12-26T22:46:25+08:00",
+  "scheme": "mixed",
+  "dt": 0.001,
+  "errors": {},
+  "gate": "2a922bb978d5922c64655417672bab0e159984ecc88ab2e62a8b893950edd3ac"
  }
 }

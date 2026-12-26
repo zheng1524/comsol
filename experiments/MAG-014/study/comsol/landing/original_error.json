@@ -1,0 +1,33 @@
+{
+ "name": "standard_3163_019",
+ "source": "8b04c79be7408b79086c43ae01942eb9cca2f02e709c73e2acd3baf8377124d6",
+ "original_log": "3c6633ce1b13e17931cf6c2b6e658a3c916189b049ff97750e5e6a4c1bf330a9",
+ "messages": [
+  "           当前进度:   9 % - 组装矩阵",
+  "  51    0.049625    0.000125      144   90  178     2     -      4  6.1e-16  4.2e-16",
+  "  51    0.049626  9.7656e-07 out  155   90  178     2     -     14  6.1e-16  4.2e-16",
+  "求解时间：24 s。",
+  "物理内存: 722 MB",
+  "虚拟内存: 728 MB",
+  "结束时间：2026年12月26日 上午12:52:39。",
+  "----- 研究/解 (sol) 中的“瞬态求解器 1” -------------------------------------------------->",
+  "",
+  "/***************/",
+  "/*****错误********/",
+  "/***************/",
+  "以下特征遇到问题：",
+  " - 特征: 瞬态求解器 1 (sol/t1)",
+  "非线性求解器不收敛。",
+  "试图计算负数的实数对数。",
+  "Function: log",
+  "无法计算变量。",
+  "Variable: c.vol10, Defined as: ((c.lam10*log(c.det10))-c.shear10)/c.det10",
+  "无法计算变量。",
+  "Variable: c.pk00, Defined as: (((c.shear10*c.ff00)+(c.vol10*((c.ff11*c.ff22)-(c.ff12*c.ff21))))+(c.vis10*(((c.ff00*c.cc00)+(c.ff01*c.cc10))+(c.ff02*c.cc20))))-(c.ma14*c.field0)",
+  "无法计算表达式。",
+  "Expression: dvol spatial*(c.pk00*unit m cf)",
+  "无法计算表达式的雅可比矩阵。",
+  "Expression: (c.massD*c.utt*unit s cf^2*test(c.u)+c.pk00*test(c.ux)*unit m cf+c.pk01*test(c.uy)*unit m cf+c.pk02*test(c.uz)*unit m cf-c.fr10*c.ut*unit s cf*test(c.u))*(dvol spatial)",
+  "时间：0.049625976562500035。"
+ ]
+}

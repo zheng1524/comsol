@@ -122,9 +122,9 @@ def pairing(curves):
     k=np.arange(161)/40+4
     for t,q in curves.items():
         r=t.endswith('_A')
-        prefix='自研' if t in (SRC,A) else 'COMSOL 1 ms' if t.startswith('standard') else 'COMSOL 0.5 ms'
+        prefix='自研' if t in (SRC,A) else 'COMSOL 1 ms' if t.startswith(('standard','recheck')) else 'COMSOL 0.5 ms'
         col=teal if r else ink
-        style='-' if t in (SRC,A) else '--' if t.startswith('standard') else ':'
+        style='-' if t in (SRC,A) else '--' if t.startswith(('standard','recheck')) else ':'
         ax[1].plot(k,q[0],color=col,ls=style,lw=1.8,label=prefix+(' · 019 A' if r else ' · 019'))
         z=q[1].reshape(4,40);n=np.isfinite(z).sum(0);y=np.nansum(z,axis=0)/np.maximum(n,1)
         y[n==0]=np.nan

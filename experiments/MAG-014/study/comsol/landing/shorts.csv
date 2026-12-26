@@ -1,0 +1,8 @@
+id,tag,state,through_ms,accepted,tests,max_prefix_cm_error_mm,peak_support,min_J,max_J,min_dense_J,max_dense_J
+reference019,3163_019,done,49.625,False,"{""positive"": false, ""bulk"": true, ""dilation"": true, ""at_rest"": true, ""contact"": true, ""through_impact"": false, ""margin"": false, ""prefix_match"": true}",0.0,2.92672542690745,-0.035801751662436994,2.449993009840497,0.9913450231059253,1.0062618567253265
+void019,,failure,,False,,,,,,,
+hg019,3163_019,done,90.0,False,"{""positive"": true, ""bulk"": true, ""dilation"": true, ""at_rest"": true, ""contact"": true, ""through_impact"": true, ""margin"": false, ""prefix_match"": true}",0.0001260503860374739,2.927120397949447,0.03667556554369223,1.9394450614682912,0.9805705286107648,1.0053871325954267
+hv019,,failure,,False,,,,,,,
+hv019A,,failure,,False,,,,,,,
+mx019,3163_019,done,90.0,True,"{""positive"": true, ""bulk"": true, ""dilation"": true, ""at_rest"": true, ""contact"": true, ""through_impact"": true, ""margin"": true, ""prefix_match"": true}",0.00015633519720441847,2.9275714736174656,0.6937419209623177,1.0997907969830336,0.9798472566187012,1.0056459802515803
+mx019A,3163_019_A,done,90.0,True,"{""positive"": true, ""bulk"": true, ""dilation"": true, ""at_rest"": true, ""contact"": true, ""through_impact"": true, ""margin"": true, ""prefix_match"": true}",,2.9402893477241494,0.6756570901568894,1.1043982419534444,0.9780809969493419,1.0062006810883664

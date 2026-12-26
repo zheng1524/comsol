@@ -1,0 +1,41 @@
+{
+ "id": "reference019",
+ "tag": "3163_019",
+ "scheme": "reference",
+ "dt": 0.001,
+ "end": 0.049625,
+ "full": false,
+ "state": "done",
+ "started": "2026-12-26T21:55:59+08:00",
+ "source": "973692e54f9c6c895a24524bfc98bc88e3f4e008e0a39f7a943ba53bf438c6ce",
+ "input_file": "b7d0be2319bca82f45e50d8cf6874e563931fcc049edb2dd01c0ed28c5a716d1",
+ "compile": {
+  "seconds": 12.571951799996896,
+  "exit_code": 0
+ },
+ "batch": {
+  "seconds": 62.03290239998023,
+  "exit_code": 0
+ },
+ "max_table_error": 0.0,
+ "mesh": [
+  "M14 MESH 1370 961"
+ ],
+ "frames": 20,
+ "mass_mg": 17758.582563745305,
+ "initial_cm": [
+  68.13387306033357,
+  9.886193571968642,
+  0.06247925936814463
+ ],
+ "moment": [
+  0.07461287995083486,
+  0.10785252475869217
+ ],
+ "peak_support": 2.92672542690745,
+ "dilation": [
+  2.222001591967171e-05,
+  1.1774861063962305e-05
+ ],
+ "finished": "2026-12-26T21:57:14+08:00"
+}

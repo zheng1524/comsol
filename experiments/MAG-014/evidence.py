@@ -35,7 +35,7 @@ def pair_table():
         r=read(p)
         if 'state' in r:stage.append(r)
     if stage:table('native',stage)
-    for level in ['standard','half']:
+    for level in ['standard','half','recheck']:
         for t in [SRC,A]:
             tag=level+'_'+t;s=optional(PAIR/(tag+'.json'))
             if s.get('state')=='done' and s.get('frames')==321:
