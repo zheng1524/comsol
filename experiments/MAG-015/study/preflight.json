@@ -56,6 +56,11 @@
     "label": "impact",
     "frames": 31,
     "error": 4.444444563489469e-07
+   },
+   {
+    "label": "baseline",
+    "frames": 321,
+    "error": 4.444444563489469e-07
    }
   ]
  }

@@ -19,7 +19,10 @@ $tracked=@(git diff --name-only "$base..HEAD")
 if ($LASTEXITCODE -or @($tracked | Where-Object {$_ -notlike "$dir/*"}).Count) { throw 'Unrelated branch changes' }
 $files=@(git ls-files --cached --others --exclude-standard -- $dir)
 if ($LASTEXITCODE) {throw 'Could not list new files'}
+$tops=@('.gitignore','METHOD.md','README.md','Robot15.java','TASK_MAG_015.md','common.py','config.json','controller.py','figures15.py','film.py','geometry.py','judge.py','mapping.py','material.py','measure.py','mechanics.py','moves.py','native.py','optimize.py','preflight.py','protocol.json','publish.ps1','queue_test.py','report.py','screen.py','sensitivity.py','solid.py','start.ps1','status.ps1','surface.py','verify.py')
 foreach($f in $files) {
+    $relative=$f.Substring($dir.Length+1)
+    if ($relative -notin $tops -and $relative -notmatch '^(figures|study)/'){throw "Out of scope $relative"}
     if ($f -notmatch '^experiments/MAG-015/((figures|study)/[a-zA-Z0-9_./+\-]+\.(md|png|gif|json|npz|csv)|[a-zA-Z0-9_\-]+\.(md|py|ps1|java|json)|\.gitignore)$') { throw "Unexpected path $f" }
 }
 foreach ($f in $files) {
@@ -41,7 +44,7 @@ $remote=git ls-remote --exit-code --heads origin "refs/heads/$ref"
 if ($LASTEXITCODE -or ($remote -split '\s+')[0] -ne $sha) {throw 'Remote mismatch'}
 
 $required=@('README.md','Robot15.java','protocol.json','study/frozen.json','study/checks/impact.json','study/runs/sensitivity.json','study/screening.csv','study/selection.json','study/budget.json','study/moves.csv','study/plans/R1_directions.json')
-foreach($f in 'study/outcomes.csv','study/credits.csv','study/cycles.csv','study/checks/baseline.json','study/stop.json','study/end.json','study/plans/R1_prediction.json','study/plans/R1_decision.json','study/plans/R2_decision.json','figures/replay.gif'){
+foreach($f in 'study/outcomes.csv','study/credits.csv','study/cycles.csv','study/checks/baseline.json','study/tracks/baseline.npz','study/stop.json','study/end.json','study/plans/R1_prediction.json','study/plans/R1_decision.json','study/plans/R2_decision.json','figures/replay.gif'){
     if("$dir/$f" -in $files){$required+=$f}
 }
 # Fresh object store, request only this commit's trees, then download the key blobs.

@@ -24,7 +24,7 @@ def evidence():
         assert q['settings']==readout('impact')['settings']
         rows.append(dict(source='COMSOL',model=S['model'],case=q['name'],label=n,**dict(zip(NAMES,q['values'])),valid=q['valid'],
             hard=q['ok'],issues=q['failed'],support=q['mean_support'],peak_roll_deg=q['roll_deg'],peak_side=q['peak_side'],net_side=q['net_side'],
-            slip=q['slip'],weak=q['weak_frames'],air_samples=q['unloaded'],sustained=q['persistent'],phases=q['phases'],cycles=q['cycles']))
+            slip=q['slip'],weak_frames=q['weak_frames'],air_samples=q['unloaded'],sustained=q['persistent'],phases=q['phases'],cycles=q['cycles']))
         for i in range(4):
             cycles.append(dict(source='COMSOL',model=S['model'],case=q['name'],label=n,cycle=i+5,net=q['cycles'][i],backtrack=q['backtrack'][i],
                         roll_deg=q['per_cycle_roll'][i],drift=q['drift'][i],load_weighted_slip=q['slip'][i],weak=q['per_cycle_weak'][i]))
@@ -71,7 +71,7 @@ def render(phase):
     state='阶段记录' if live else '本轮结束'
     lines=[]
     def add(s):lines.append(s.strip())
-    add(f"# MAG-015　从装配到 COMSOL 验收\n\n**{state}**　{now()}　·　{S['model']}　·　主例 {name}　·　[任务书](TASK_MAG_015.md)　·　[方法与复算](METHOD.md)")
+    add(f"# MAG-015　从装配到 COMSOL 验收\n\n**{state}**　{now()}　·　{S['model']}　·　主例 {name}　·　[任务书](TASK_MAG_015.md)　·　[方法与复算](METHOD.md)　·　[复核记录](study/preflight.json)")
     add(md(['算法环节','下一版具体做法','决策证据','未验证项'],[
         ['初始构型','保留可平移的独立横截面。固定底部覆胶和每条脱模射线的单区间。',f"自研初筛 {n_ok}/{len(starters)} 件可行，持续侧滑 {selection['persistent']} 件。S00 首次 COMSOL 落地最小 J 为 {hit['J_min']:.3f}。",'同源起点，未比较完全对称组，未扩域。'],
         ['梯度与部件变化','用实际表面移动量度量外壳、双芯、PCB 和电池方向。每次改形后重新修复并量测。',how,'单侧斜率只代表局部，混合方向内部和未测方向不能归因。'],
@@ -109,7 +109,9 @@ def render(phase):
           [[r['label'],f"{r['D']:.5f}",f"{r['tilt']:.3g}",f"{r['lateral']:.3g}",f"{r['weak']:.3g}",f"{r['support']:.3f}",issues(r['issues'])] for r in rows]))
     else:add('整程尚无可用记录。')
     if baseline:
-        add(f"第 0 步四周期净推进分别为 {nums(baseline['cycles'])} mm，累计回滑为 {nums(baseline['backtrack'])} mm。90 ms 短算与整程相同时刻节点差最大为 {baseline['impact_repeat_mm']:.3g} mm。")
+        add(f"第 0 步四周期净推进分别为 {nums(baseline['cycles'])} mm，各周期累计回滑分别为 {nums(baseline['backtrack'])} mm。90 ms 短算与整程相同时刻节点差最大为 {baseline['impact_repeat_mm']:.3g} mm。")
+        add(f"在 4–8T 内，S00 平均每周期四个时段的有符号推进依次为 {nums(baseline['phases'],'+.4f')} mm，主要前进发生在 0–30 ms，30–60 ms 和 90–120 ms 有净回退。各周期的横漂依次为 {nums(baseline['drift'],'+.4f')} mm，侧倾峰值为 {nums(baseline['per_cycle_roll'],'.4f')}°。两者逐周期增加，尚未达到持续侧滑和侧翻判据。")
+        add(f"第 0 步三个风险均低于干预线，160 帧计分支撑样本中低于体重 10% 的有 {baseline['weak_frames']} 帧。全程最大侧倾 {baseline['roll_deg']:.4f}°，计分窗横移峰值 {baseline['peak_side']:.4f} mm。净推进只取全质量质心，不能用单个局部接触点代替。[基线验收明细](study/checks/baseline.json) · [节点和积分轨迹](study/tracks/baseline.npz)")
     steps=[];pairs=[]
     if baseline:
         steps.append(('第 0 步',baseline,None))

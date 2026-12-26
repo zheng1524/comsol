@@ -9,7 +9,36 @@
  "end": 0.96,
  "code": "9b78d3e3131c91cec29c90c43d33043375b7216284e45894bd50c4b12c8af45b",
  "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
- "state": "reserved",
+ "state": "solved",
  "probe": null,
- "settings": "6fe81b4005b2885eb273bbf847da238f4da7e3f614149485b6d9d6f8e2d69d32"
+ "settings": "6fe81b4005b2885eb273bbf847da238f4da7e3f614149485b6d9d6f8e2d69d32",
+ "compile": [
+  0,
+  12.01
+ ],
+ "batch": [
+  0,
+  1541.49
+ ],
+ "log_hash": "17da8706bbf6f268817948a7b27aa1ea831f97e3e11d4ab177aeacde4019d899",
+ "trace": {
+  "last": [
+   960,
+   960.0,
+   1.0,
+   0
+  ],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M15 LICENSE true",
+   "M15 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M15 START 0.001 0.96",
+   "M15 SOLVED 1520.4712066010002",
+   "M15 DONE 1529.248880301"
+  ]
+ },
+ "table_max_error": 0.0,
+ "frames": 321,
+ "finish": "2026-12-27T01:47:56+08:00"
 }

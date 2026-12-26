@@ -1,0 +1,15 @@
+{
+ "label": "R1_shell",
+ "name": "R1_shell",
+ "kind": "full",
+ "key": "d397ee5e5d9cba3f753e236fde55efd7a505d3b3397a148d5e68b6f771bc3f1e",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T01:48:01+08:00",
+ "end": 0.96,
+ "code": "ecaadc692c769d910d7d0e9bb53ed74afcc192aabdfb034763f5a9a67862d381",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "reserved",
+ "probe": null,
+ "settings": "6fe81b4005b2885eb273bbf847da238f4da7e3f614149485b6d9d6f8e2d69d32"
+}

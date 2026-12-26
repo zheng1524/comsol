@@ -26,10 +26,30 @@
    "label": "baseline",
    "name": "S00",
    "kind": "full",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-27T01:22:01+08:00",
    "epoch": 1798305721.4700463,
-   "code": "9b78d3e3131c91cec29c90c43d33043375b7216284e45894bd50c4b12c8af45b"
+   "code": "9b78d3e3131c91cec29c90c43d33043375b7216284e45894bd50c4b12c8af45b",
+   "end": "2026-12-27T01:47:56+08:00",
+   "seconds": 1554.935640335083
+  },
+  {
+   "label": "R1_shell",
+   "name": "R1_shell",
+   "kind": "full",
+   "state": "reserved",
+   "at": "2026-12-27T01:48:01+08:00",
+   "epoch": 1798307281.349685,
+   "code": "ecaadc692c769d910d7d0e9bb53ed74afcc192aabdfb034763f5a9a67862d381"
+  },
+  {
+   "label": "R1_cores",
+   "name": "R1_cores",
+   "kind": "full",
+   "state": "reserved",
+   "at": "2026-12-27T01:48:01+08:00",
+   "epoch": 1798307281.3859205,
+   "code": "445170a78f95b57adb8d3d941ef1d2052436d69ca95a64f5cd772de9364bb719"
   }
  ],
  "epoch": 1798305435.935902,
