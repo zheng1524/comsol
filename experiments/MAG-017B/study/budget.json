@@ -81,19 +81,63 @@
    "label": "R0a8",
    "name": "R0",
    "kind": "adjoint",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-28T04:03:35+08:00",
    "epoch": 1798401815.237226,
-   "code": "31d8b07b4fa8c86cb4966f23534ea0ac237d0bbefc5670c6df1a485a151c2b76"
+   "code": "31d8b07b4fa8c86cb4966f23534ea0ac237d0bbefc5670c6df1a485a151c2b76",
+   "end": "2026-12-28T05:22:39+08:00",
+   "seconds": 4744.1170291900635
   },
   {
    "label": "B1a4",
    "name": "B1",
    "kind": "adjoint",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-28T04:19:02+08:00",
    "epoch": 1798402742.0297024,
-   "code": "04ed2038a185b2044cc236f4910181821db8c8d7f61921d6fef5cf5800647b9c"
+   "code": "04ed2038a185b2044cc236f4910181821db8c8d7f61921d6fef5cf5800647b9c",
+   "end": "2026-12-28T04:50:35+08:00",
+   "seconds": 1893.2716460227966
+  },
+  {
+   "label": "B1a8",
+   "name": "B1",
+   "kind": "adjoint",
+   "state": "solved",
+   "at": "2026-12-28T04:50:49+08:00",
+   "epoch": 1798404649.8087168,
+   "code": "456ec6360104466ce6609bead9789f00a831c8360ed406576d54f5733d8243b1",
+   "end": "2026-12-28T06:07:38+08:00",
+   "seconds": 4608.67563533783
+  },
+  {
+   "label": "R1v",
+   "name": "R1",
+   "kind": "forward",
+   "state": "solved",
+   "at": "2026-12-28T05:23:09+08:00",
+   "epoch": 1798406589.2766733,
+   "code": "d9c9a616858cb1d3f0c49fd201f2b57eb6c984ea3d27f291e5c9c11ee907a067",
+   "end": "2026-12-28T06:11:43+08:00",
+   "seconds": 2914.2602264881134
+  },
+  {
+   "label": "B2v",
+   "name": "B2",
+   "kind": "forward",
+   "state": "reserved",
+   "at": "2026-12-28T06:08:05+08:00",
+   "epoch": 1798409285.1757283,
+   "code": "f4d42909014beeb14da746fa5f135bebfc8db7fb663f467e24a294d519fd28a3"
+  },
+  {
+   "label": "R1a4",
+   "name": "R1",
+   "kind": "adjoint",
+   "state": "reserved",
+   "at": "2026-12-28T06:12:00+08:00",
+   "epoch": 1798409520.9578977,
+   "code": "847be4b4757e65beb433970e40d30c458dc0b1dacd2ec2aced610b53730cc834"
   }
  ],
  "epoch": 1798392963.6669614,
