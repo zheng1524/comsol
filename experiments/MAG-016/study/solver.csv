@@ -689,3 +689,28 @@ cores_minus,物理内存: 859 MB
 cores_minus,M16 SOLVED 2881.0493492
 cores_minus,M16 DONE 2891.0784839000003
 cores_minus,总时间: 2892 s.
+cores_grid,M16 LICENSE true
+cores_grid,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+cores_grid,M16 MESH 1429 1011
+cores_grid,M16 IMPORT 0 2409.411764720011 0.0
+cores_grid,M16 IMPORT 1 464.53997390254244 0.0
+cores_grid,M16 IMPORT 2 184.14780888874446 0.0
+cores_grid,M16 IMPORT 3 45.48912439587379 0.0
+cores_grid,M16 IMPORT 4 216.8470588235301 0.0
+cores_grid,M16 IMPORT 5 3088.0071176464858 0.0
+cores_grid,M16 IMPORT 6 3028.035970940892 0.0
+cores_grid,M16 IMPORT 7 3033.405161427793 0.0
+cores_grid,M16 IMPORT 8 3082.9499400300724 0.0
+cores_grid,M16 IMPORT 9 2720.0 0.0
+cores_grid,M16 START 0.001 0.96
+cores_grid,物理内存: 654 MB
+cores_grid,求解时间：0 s。
+cores_grid,物理内存: 649 MB
+cores_grid,瞬态求解器 (BDF)
+cores_grid,求解的自由度数：9585。
+cores_grid,时间步进已完成。
+cores_grid,求解时间：2679 s。 （44 分钟，39 秒）
+cores_grid,物理内存: 848 MB
+cores_grid,M16 SOLVED 2702.8943915
+cores_grid,M16 DONE 2711.9488878
+cores_grid,总时间: 2713 s.

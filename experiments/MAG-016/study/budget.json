@@ -177,6 +177,17 @@
    "code": "c140ba5f94aea1780d5fde11b17caaf1fef19aeb28e052fe73205fe63474fe8e",
    "end": "2026-12-27T18:27:47+08:00",
    "seconds": 2919.1277894973755
+  },
+  {
+   "label": "cores_grid",
+   "name": "cores_plus",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T18:30:53+08:00",
+   "epoch": 1798367453.270862,
+   "code": "af7a2420681a338a4882a4fdcee9b80de341ef26d37fd4b0d2c9713c9841ace8",
+   "end": "2026-12-27T19:16:34+08:00",
+   "seconds": 2741.210953235626
   }
  ],
  "epoch": 1798355823.8439262,

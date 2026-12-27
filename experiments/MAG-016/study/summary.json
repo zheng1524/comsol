@@ -40,8 +40,8 @@
    "projected": 0.022135621070443257,
    "direct": -1.8458491411939092e-06,
    "history": 0.02213746691958445,
-   "status": "grid",
-   "supported": false,
+   "status": "close",
+   "supported": true,
    "Dplus": 1.4245581225097226,
    "Dminus": 1.3999661776227406,
    "observed": 0.02459194488698202,
@@ -61,7 +61,7 @@
    "same_sign": true,
    "stable": true,
    "primary_status": "close",
-   "step_checked": false,
+   "step_checked": true,
    "seconds": 2974.5880377292633
   }
  ],
