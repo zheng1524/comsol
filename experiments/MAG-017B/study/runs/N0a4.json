@@ -1,0 +1,21 @@
+{
+ "label": "N0a4",
+ "name": "N0",
+ "key": "1c0cff69b9f0c19705bb58e1fe3176a882298130ffb19859edf99ba14c960f83",
+ "model": "MAG017B-Q1-UV-A2",
+ "source": "COMSOL",
+ "start": "2026-12-28T01:35:52+08:00",
+ "end": 0.48,
+ "code": "fd264533b7f2d54529e8c4c139fb7b5ea9b7728b9bfbc15618a04f3e3fcf29af",
+ "table": "b8ecefefa9e69c81bf3307c61deaec31f65009222bf169a8bf3b293cd7ad7c28",
+ "mesh": "5e8d633f9cbe94abe371b60bd07ca8752a30e96461b1e7af87e632ebd176ebd9",
+ "state": "reserved",
+ "mode": "adjoint",
+ "dt": 0.001,
+ "maxiter": 48,
+ "settings": "54ec6964bd5ba973b59ef907b2d89216e2fd68a34267b8f0601009c096539257",
+ "compile": [
+  0,
+  12.97
+ ]
+}

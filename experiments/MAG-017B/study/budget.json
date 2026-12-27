@@ -1,0 +1,25 @@
+{
+ "items": [
+  {
+   "label": "B0a4",
+   "name": "B0",
+   "kind": "adjoint",
+   "state": "reserved",
+   "at": "2026-12-28T01:36:03+08:00",
+   "epoch": 1798392963.667146,
+   "code": "bdf4ed1190527f00b27f4630661f24d25b2bd1772ae1f73d82d74237e8ea2539"
+  },
+  {
+   "label": "N0a4",
+   "name": "N0",
+   "kind": "adjoint",
+   "state": "reserved",
+   "at": "2026-12-28T01:36:05+08:00",
+   "epoch": 1798392965.2687953,
+   "code": "fd264533b7f2d54529e8c4c139fb7b5ea9b7728b9bfbc15618a04f3e3fcf29af"
+  }
+ ],
+ "epoch": 1798392963.6669614,
+ "start": "2026-12-28T01:36:03+08:00",
+ "limit": 72000
+}

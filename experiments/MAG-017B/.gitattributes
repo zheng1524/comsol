@@ -1,0 +1,8 @@
+*.csv -text whitespace=cr-at-eol
+*.py -text whitespace=cr-at-eol
+*.java -text whitespace=cr-at-eol
+*.md -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
+*.npz -text
+*.mp4 -text
+*.png -text

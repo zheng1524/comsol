@@ -1,0 +1,61 @@
+{
+ "deadline_s": 72000,
+ "parallel": 2,
+ "dt_s": 0.001,
+ "output_ms": 3,
+ "hard": {
+  "sampled_J": [
+   0.5,
+   1.6
+  ],
+  "all_J_positive": true,
+  "dense": 0.01,
+  "max_penetration_mm": 0.25,
+  "volume_drift": 0.1,
+  "shape_rms_mm": 0.15,
+  "shape_peak_mm": 0.5,
+  "roll_deg": 12,
+  "side_mm": 2,
+  "mean_support": [
+   0.8,
+   1.2
+  ],
+  "flight": "no two adjacent unloaded 3 ms samples. Finer duration unknown",
+  "sustained": "two adjacent same-direction |dZ|>0.35 with integrated abs(vz) load-weighted >0.50 in each",
+  "slow": "late<0.75 early and drop>0.08 or last two successive drops, last<0.70 maximum and decline>0.08",
+  "net": "all four scored dx positive",
+  "self_contact": "sampled hard shell at 1 mm voxel resolution, distance <0.52 for reference separation >3 mm",
+  "static": "1.045 mm sampled minimum bridge; 0.5 percent volumes; Z interval and 1.5 mm neck erosion",
+  "mean_support_rule": "both 3 ms sampled and vertical momentum balance"
+ },
+ "base": "0dace8d7a00e2d487ff9b66e26b19e4137c51191",
+ "scheme": "BDF2",
+ "threads": 2,
+ "model": "MAG017B-Q1-UV-A2",
+ "integrator": "BDF manual 2, 1ms, output each 3ms, adjoint fromforward",
+ "form": "mixed",
+ "endpoints": [
+  0.48,
+  0.96
+ ],
+ "mask": "one fixed per initial design",
+ "pitch_mm": 0.5,
+ "blur_mm": 2,
+ "rms_target_mm": 0.018,
+ "peak_mm": 0.13,
+ "allow_joint": true,
+ "threshold": "pass all gates and improvement above max(0.003,5*repeat,2*abs(shape-finite-table),1e-6) mm/T. No speed credit before stability.",
+ "max_launches": 40,
+ "max_rounds": 4,
+ "seeds": {
+  "B": "B05_paired",
+  "N": "N17004_common",
+  "R": "R2_corrected_native",
+  "C": "B05_common",
+  "D": "B03_common"
+ },
+ "angle_limit_deg": 2.0,
+ "maxiter": 48,
+ "retry_scale": 0.5,
+ "risk_scale": 0.5
+}
