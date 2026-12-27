@@ -1,0 +1,55 @@
+{
+ "label": "d09",
+ "name": "S00",
+ "source": "COMSOL",
+ "model": "S00-M16-Q1-UV",
+ "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+ "code": "3081e8c43b269699338850968613faff1729d467347b8bc13f60e63830356ecd",
+ "settings": "d1080071295148f3794e786c1789f2902068cf353e8232bb8ecac238887eddb6",
+ "frames": 19,
+ "through_ms": 54.00000000000004,
+ "mass_error_mg": 5.4569682106375694e-11,
+ "cm_error_mm": 4.186099431535695e-07,
+ "moment_error": 7.494005416219807e-16,
+ "J_min": 0.7578139967831015,
+ "J_max": 1.08913380318514,
+ "min_material": 0.9671480473697949,
+ "max_material": 1.0056697099483933,
+ "min_at_ms": 54,
+ "cell_min": 978,
+ "peak_support": 3.6236118002900217,
+ "first_peak_ms": 48,
+ "dilation": [
+  7.645678622436591e-06,
+  5.161557792576765e-05
+ ],
+ "rms_shape": [
+  0.0016572537943248843,
+  0.008285989171819233
+ ],
+ "peak_shape": [
+  0.005715012010958523,
+  0.01725296478696814
+ ],
+ "roll_deg": 0.04615666187463228,
+ "minimum_shell_y": 0.3823771357466068,
+ "self_hits": [],
+ "valid": true,
+ "tests": {
+  "completed": true,
+  "at_rest": true,
+  "mass": true,
+  "magnetization": true,
+  "centroid": true,
+  "contact": true,
+  "geometry": true,
+  "noninverted": true,
+  "material": true,
+  "device_volume": true,
+  "device_shape": true,
+  "impact_margin": true
+ },
+ "failed": [],
+ "ok": true,
+ "checked": "2026-12-27T15:33:05+08:00"
+}

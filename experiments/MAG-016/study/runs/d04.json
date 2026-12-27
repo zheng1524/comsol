@@ -1,0 +1,61 @@
+{
+ "label": "d04",
+ "name": "S00",
+ "kind": "short",
+ "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T15:18:19+08:00",
+ "end": 0.003,
+ "code": "09ca3c730dcca886406187ad78ce0ff483d43d0ad0b0a8d3f77290ee9546d433",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "failed",
+ "mode": "field",
+ "dt": 0.001,
+ "settings": "d1080071295148f3794e786c1789f2902068cf353e8232bb8ecac238887eddb6",
+ "compile": [
+  0,
+  11.92
+ ],
+ "batch": [
+  0,
+  27.45
+ ],
+ "log_hash": "f2e66f4a57499194f1bdff47bc4e8699b414c6bf1f4180df5d2212007f4e239e",
+ "trace": {
+  "last": [],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M16 LICENSE true",
+   "M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)"
+  ]
+ },
+ "table_max_error": 0.0,
+ "reason": "ValueError('no completion marker')",
+ "messages": [
+  "M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+  "           当前进度:   0 % - 形成联合体",
+  "M16 MESH 1429 1011",
+  "M16 IMPORT 0 2409.411764720044 0.0",
+  "M16 IMPORT 1 464.53997390249947 0.0",
+  "M16 IMPORT 2 184.14780888874424 0.0",
+  "M16 IMPORT 3 45.48912439587379 0.0",
+  "M16 IMPORT 4 216.8470588235301 0.0",
+  "M16 IMPORT 5 3088.0071176464858 0.0",
+  "M16 IMPORT 6 3028.035970940892 0.0",
+  "M16 IMPORT 7 3033.405161427793 0.0",
+  "M16 IMPORT 8 3082.949940030073 0.0",
+  "M16 IMPORT 9 2720.0 0.0",
+  "/***************/",
+  "/*****错误********/",
+  "/***************/",
+  "属性值无效。",
+  " - 属性: order (单元阶次)",
+  "“单元阶次”为字符串。",
+  "有效的形函数阶次",
+  "保存时间: 1 s.",
+  "总时间: 15 s."
+ ],
+ "finish": "2026-12-27T15:18:58+08:00"
+}

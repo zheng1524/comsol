@@ -1,0 +1,52 @@
+{
+ "label": "d06",
+ "name": "S00",
+ "kind": "short",
+ "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T15:19:30+08:00",
+ "end": 0.003,
+ "code": "dbf1901279eac521833aa4c4757e1d4d479fa0e7df884bb4716c6bd743d185ca",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "solved",
+ "mode": "scalar",
+ "dt": 0.001,
+ "settings": "d1080071295148f3794e786c1789f2902068cf353e8232bb8ecac238887eddb6",
+ "compile": [
+  0,
+  11.43
+ ],
+ "batch": [
+  0,
+  44.0
+ ],
+ "log_hash": "8f33ea0093a91346234156d85bc22a4cd081378ba08f4cad04991952e88a78fe",
+ "trace": {
+  "last": [
+   6,
+   0.0,
+   1.0,
+   0
+  ],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M16 LICENSE true",
+   "M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M16 SENS PARAM",
+   "M16 SENS STUDY",
+   "M16 SENS SOLVER",
+   "M16 START 0.001 0.003",
+   "M16 SOLVED 30.4965374",
+   "M16 DONE 31.008712900000003"
+  ]
+ },
+ "table_max_error": 0.0,
+ "export": [
+  "M16 TERMINAL [65.16484340151736, 65.16484340151736]",
+  "M16 TERMINAL [NaN, 2.440187032046813]"
+ ],
+ "frames": 2,
+ "finish": "2026-12-27T15:20:26+08:00"
+}

@@ -1,0 +1,77 @@
+{
+ "label": "d08",
+ "name": "S00",
+ "kind": "short",
+ "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T15:22:23+08:00",
+ "end": 0.06,
+ "code": "e11e3a507e94c40dbb9524a60b0cf2344c86a01cfad61483968c0997106ae006",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "failed",
+ "mode": "cross",
+ "dt": 0.001,
+ "settings": "d1080071295148f3794e786c1789f2902068cf353e8232bb8ecac238887eddb6",
+ "compile": [
+  0,
+  13.62
+ ],
+ "batch": [
+  0,
+  137.93
+ ],
+ "log_hash": "ab9530b6ed500080f58170b1cb9487aafa98e20e284bef62782e32644c284f3c",
+ "trace": {
+  "last": [
+   60,
+   60.0,
+   0.0,
+   0
+  ],
+  "reductions": [
+   [
+    60,
+    60.0,
+    0.0,
+    0
+   ]
+  ],
+  "consecutive": false,
+  "version": [
+   "M16 LICENSE true",
+   "M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M16 SENS MATERIAL 9",
+   "M16 SENS STUDY",
+   "M16 SENS SOLVER",
+   "M16 START 0.001 0.06"
+  ]
+ },
+ "table_max_error": 0.0,
+ "reason": "ValueError('no completion marker')",
+ "messages": [
+  "求解时间：102 s。 （1 分钟，42 秒）",
+  "物理内存: 739 MB",
+  "虚拟内存: 737 MB",
+  "结束时间：2026年12月27日 下午3:24:53。",
+  "/***************/",
+  "/*****错误********/",
+  "/***************/",
+  "以下特征遇到问题：",
+  " - 特征: 瞬态求解器 1 (sol/t1)",
+  "伴随解失败。",
+  "试图计算负数的实数对数。",
+  "Function: log",
+  "无法计算变量。",
+  "Variable: c.vol10, Defined as: (((c.lam10*log(c.det10))-c.shear10)/c.det10)+c.hgv14",
+  "无法计算变量。",
+  "Variable: c.pk00, Defined as: ((((c.shear10*c.ff00)+(c.vol10*((c.ff11*c.ff22)-(c.ff12*c.ff21))))+(c.vis10*(((c.ff00*c.cc00)+(c.ff01*c.cc10))+(c.ff02*c.cc20))))-(c.ma14*c.field0))-(",
+  "无法计算表达式。",
+  "Expression: dvol spatial*(c.pk00*unit m cf)",
+  "无法计算表达式的雅可比矩阵。",
+  "Expression: (c.massD*c.utt*unit s cf^2*test(c.u)+c.pk00*test(c.ux)*unit m cf+c.pk01*test(c.uy)*unit m cf+c.pk02*test(c.uz)*unit m cf-c.fr10*c.ut*unit s cf*test(c.u)+1130874.6335810",
+  "保存时间: 1 s.",
+  "总时间: 125 s."
+ ],
+ "finish": "2026-12-27T15:24:55+08:00"
+}

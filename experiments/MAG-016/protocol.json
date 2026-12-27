@@ -1,0 +1,48 @@
+{
+ "deadline_s": 18000,
+ "parallel": 2,
+ "dt_s": 0.001,
+ "output_ms": 3,
+ "hard": {
+  "sampled_J": [
+   0.5,
+   1.6
+  ],
+  "all_J_positive": true,
+  "dense": 0.01,
+  "max_penetration_mm": 0.25,
+  "volume_drift": 0.1,
+  "shape_rms_mm": 0.15,
+  "shape_peak_mm": 0.5,
+  "roll_deg": 12,
+  "side_mm": 2,
+  "mean_support": [
+   0.8,
+   1.2
+  ],
+  "flight": "reject >=2 consecutive sampled unloaded frames spaced 3 ms; single sample flagged as unresolved, no 2.5 ms claim",
+  "sustained": "two adjacent same-direction |dZ|>0.35 with integrated abs(vz) load-weighted >0.50 in each",
+  "slow": "late<0.75 early and drop>0.08 or last two successive drops, last<0.70 maximum and decline>0.08",
+  "net": "D>0 and last two mean>0",
+  "self_contact": "sampled hard shell at 1 mm voxel resolution, distance <0.52 for reference separation >3 mm",
+  "static": "1.045 mm sampled minimum bridge; 0.5 percent volumes; Z interval and 1.5 mm neck erosion"
+ },
+ "base": "99b180f5b07ee9a45f12646557166ab4a54d5d62",
+ "scheme": "BDF2",
+ "threads": 2,
+ "model": "S00-M16-Q1-UV",
+ "integrator": "BDF manual 2, 1ms, output each 3ms, adjoint fromforward",
+ "form": "mixed",
+ "endpoints": [
+  0.48,
+  0.96
+ ],
+ "mask": "S00",
+ "pitch_mm": 0.5,
+ "blur_mm": 2,
+ "rms_target_mm": 0.018,
+ "peak_mm": 0.13,
+ "old_cos_limit": 0.2,
+ "allow_joint": true,
+ "threshold": "signal > max(0.003 mm/T screening floor, 2*abs(D_plus+D_minus-2*D0), 5*abs(4T reproducibility discrepancy)/4, 2*abs(delta_g-delta_table), 1e-6). Sign correct and ratio in [0.5,2] for directional support, [0.8,1.25] for close magnitude. No extrapolation to continuum."
+}

@@ -1,0 +1,47 @@
+{
+ "label": "d02",
+ "name": "S00",
+ "kind": "short",
+ "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T15:17:03+08:00",
+ "end": 0.003,
+ "code": "bed7086d567c24b8f81c54cd5112c314cad42f2b90870bfef1206ae697549a32",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "solved",
+ "mode": "look",
+ "dt": 0.001,
+ "settings": "2b0d4385b1435af1ad9a4263226ea90d4dd26517466fcb570bc129e4649a2b10",
+ "compile": [
+  0,
+  13.73
+ ],
+ "batch": [
+  0,
+  29.18
+ ],
+ "log_hash": "eeb99ad357934500d5fc5f72ab29ac9ede307121a9a123d6fd07d02e622a7417",
+ "trace": {
+  "last": [],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M16 LICENSE true",
+   "M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M16 DONE inspection"
+  ]
+ },
+ "table_max_error": 0.0,
+ "field": [
+  "M16 FIELD name p16",
+  "M16 FIELD shapeFunctionType shlag",
+  "M16 FIELD order 1",
+  "M16 FIELD initialValue 0",
+  "M16 FIELD useBounds on",
+  "M16 FIELD lbound 0",
+  "M16 FIELD ubound 0",
+  "M16 FIELD scale 1"
+ ],
+ "finish": "2026-12-27T15:17:46+08:00"
+}

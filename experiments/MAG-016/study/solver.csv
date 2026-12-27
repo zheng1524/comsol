@@ -1,0 +1,469 @@
+run,detail
+d01,M16 LICENSE true
+d01,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d01,M16 MESH 1429 1011
+d01,M16 IMPORT 0 2409.411764720044 0.0
+d01,M16 IMPORT 1 464.53997390249947 0.0
+d01,M16 IMPORT 2 184.14780888874424 0.0
+d01,M16 IMPORT 3 45.48912439587379 0.0
+d01,M16 IMPORT 4 216.8470588235301 0.0
+d01,M16 IMPORT 5 3088.0071176464858 0.0
+d01,M16 IMPORT 6 3028.035970940892 0.0
+d01,M16 IMPORT 7 3033.405161427793 0.0
+d01,M16 IMPORT 8 3082.949940030073 0.0
+d01,M16 IMPORT 9 2720.0 0.0
+d01,M16 SENS PARAM
+d01,总时间: 20 s.
+d02,M16 LICENSE true
+d02,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d02,M16 MESH 1429 1011
+d02,M16 IMPORT 0 2409.411764720044 0.0
+d02,M16 IMPORT 1 464.53997390249947 0.0
+d02,M16 IMPORT 2 184.14780888874424 0.0
+d02,M16 IMPORT 3 45.48912439587379 0.0
+d02,M16 IMPORT 4 216.8470588235301 0.0
+d02,M16 IMPORT 5 3088.0071176464858 0.0
+d02,M16 IMPORT 6 3028.035970940892 0.0
+d02,M16 IMPORT 7 3033.405161427793 0.0
+d02,M16 IMPORT 8 3082.949940030073 0.0
+d02,M16 IMPORT 9 2720.0 0.0
+d02,M16 FIELD name p16
+d02,M16 FIELD shapeFunctionType shlag
+d02,M16 FIELD order 1
+d02,M16 FIELD initialValue 0
+d02,M16 FIELD useBounds on
+d02,M16 FIELD lbound 0
+d02,M16 FIELD ubound 0
+d02,M16 FIELD scale 1
+d02,M16 DONE inspection
+d02,总时间: 16 s.
+d03,M16 LICENSE true
+d03,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d03,M16 MESH 1429 1011
+d03,M16 IMPORT 0 2409.411764720044 0.0
+d03,M16 IMPORT 1 464.53997390249947 0.0
+d03,M16 IMPORT 2 184.14780888874424 0.0
+d03,M16 IMPORT 3 45.48912439587379 0.0
+d03,M16 IMPORT 4 216.8470588235301 0.0
+d03,M16 IMPORT 5 3088.0071176464858 0.0
+d03,M16 IMPORT 6 3028.035970940892 0.0
+d03,M16 IMPORT 7 3033.405161427793 0.0
+d03,M16 IMPORT 8 3082.949940030073 0.0
+d03,M16 IMPORT 9 2720.0 0.0
+d03,M16 SENS PARAM
+d03,M16 SENS STUDY
+d03,"M16 PROPERTY control user [user, sn]"
+d03,M16 PROPERTY sensfunc 1000*c.tot16(c.massD*(x/1[m]+c.u))/c.tot16(c.massD) null
+d03,M16 PROPERTY descr  null
+d03,"M16 PROPERTY descractive off [on, off]"
+d03,"M16 PROPERTY sensmethod adjoint [adjoint, forward, numeric]"
+d03,"M16 PROPERTY manual_adjcpsteps off [on, off]"
+d03,M16 PROPERTY adjcpsteps 5 null
+d03,"M16 PROPERTY manual_adjrtol off [on, off]"
+d03,M16 PROPERTY adjrtol 1 null
+d03,"M16 PROPERTY manual_adjatol off [on, off]"
+d03,M16 PROPERTY adjatol 1.0E-4 null
+d03,"M16 PROPERTY manual_adjquadrtol off [on, off]"
+d03,M16 PROPERTY adjquadrtol 0.01 null
+d03,"M16 PROPERTY manual_adjquadatol off [on, off]"
+d03,M16 PROPERTY adjquadatol 1.0E-8 null
+d03,"M16 PROPERTY manual_sensrtol off [on, off]"
+d03,M16 PROPERTY sensrtol 1 null
+d03,"M16 PROPERTY manual_sensatol off [on, off]"
+d03,M16 PROPERTY sensatol 1.0E-4 null
+d03,"M16 PROPERTY outsens On [Off, On]"
+d03,"M16 PROPERTY tstepssens auto [auto, fromforward, manual]"
+d03,"M16 PROPERTY reversetimesteplist on [on, off]"
+d03,"M16 PROPERTY bdfordersensforward 2 [1, 2]"
+d03,M16 PROPERTY maxnrintermediatesteps 0 null
+d03,"M16 PROPERTY maxnrintermediatestepsactive off [on, off]"
+d03,"M16 PROPERTY bdfordersens 2 [1, 2]"
+d03,M16 PROPERTY initialstepfractionsens-1 1 null
+d03,M16 PROPERTY initialstepgrowthratesens-1 1.5 null
+d03,M16 PROPERTY timestepsens-1 -0.01 null
+d03,M16 PROPERTY initialstepfractionsens-2 1 null
+d03,M16 PROPERTY initialstepgrowthratesens-2 1.5 null
+d03,M16 PROPERTY timestepsens-2 -0.01 null
+d03,"M16 PROPERTY nojacmethod automatic [automatic, on, off]"
+d03,M16 SENS SOLVER
+d03,M16 START 0.001 0.003
+d03,物理内存: 586 MB
+d03,求解时间：0 s。
+d03,物理内存: 591 MB
+d03,瞬态求解器 (BDF)
+d03,求解的自由度数：5298。
+d03,求解时间：4 s。
+d03,物理内存: 663 MB
+d03,总时间: 25 s.
+d04,M16 LICENSE true
+d04,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d04,M16 MESH 1429 1011
+d04,M16 IMPORT 0 2409.411764720044 0.0
+d04,M16 IMPORT 1 464.53997390249947 0.0
+d04,M16 IMPORT 2 184.14780888874424 0.0
+d04,M16 IMPORT 3 45.48912439587379 0.0
+d04,M16 IMPORT 4 216.8470588235301 0.0
+d04,M16 IMPORT 5 3088.0071176464858 0.0
+d04,M16 IMPORT 6 3028.035970940892 0.0
+d04,M16 IMPORT 7 3033.405161427793 0.0
+d04,M16 IMPORT 8 3082.949940030073 0.0
+d04,M16 IMPORT 9 2720.0 0.0
+d04,总时间: 15 s.
+d05,M16 LICENSE true
+d05,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d05,M16 MESH 1429 1011
+d05,M16 IMPORT 0 2409.411764720044 0.0
+d05,M16 IMPORT 1 464.53997390249947 0.0
+d05,M16 IMPORT 2 184.14780888874424 0.0
+d05,M16 IMPORT 3 45.48912439587379 0.0
+d05,M16 IMPORT 4 216.8470588235301 0.0
+d05,M16 IMPORT 5 3088.0071176464858 0.0
+d05,M16 IMPORT 6 3028.035970940892 0.0
+d05,M16 IMPORT 7 3033.405161427793 0.0
+d05,M16 IMPORT 8 3082.949940030073 0.0
+d05,M16 IMPORT 9 2720.0 0.0
+d05,M16 SENS MATERIAL 9
+d05,M16 SENS STUDY
+d05,"M16 PROPERTY control user [user, sn]"
+d05,M16 PROPERTY sensfunc score16 null
+d05,M16 PROPERTY descr  null
+d05,"M16 PROPERTY descractive off [on, off]"
+d05,"M16 PROPERTY sensmethod adjoint [adjoint, forward, numeric]"
+d05,"M16 PROPERTY manual_adjcpsteps off [on, off]"
+d05,M16 PROPERTY adjcpsteps 5 null
+d05,"M16 PROPERTY manual_adjrtol off [on, off]"
+d05,M16 PROPERTY adjrtol 1 null
+d05,"M16 PROPERTY manual_adjatol off [on, off]"
+d05,M16 PROPERTY adjatol 1.0E-4 null
+d05,"M16 PROPERTY manual_adjquadrtol off [on, off]"
+d05,M16 PROPERTY adjquadrtol 0.01 null
+d05,"M16 PROPERTY manual_adjquadatol off [on, off]"
+d05,M16 PROPERTY adjquadatol 1.0E-8 null
+d05,"M16 PROPERTY manual_sensrtol off [on, off]"
+d05,M16 PROPERTY sensrtol 1 null
+d05,"M16 PROPERTY manual_sensatol off [on, off]"
+d05,M16 PROPERTY sensatol 1.0E-4 null
+d05,"M16 PROPERTY outsens On [Off, On]"
+d05,"M16 PROPERTY tstepssens fromforward [auto, fromforward, manual]"
+d05,"M16 PROPERTY reversetimesteplist on [on, off]"
+d05,"M16 PROPERTY bdfordersensforward 2 [1, 2]"
+d05,M16 PROPERTY maxnrintermediatesteps 0 null
+d05,"M16 PROPERTY maxnrintermediatestepsactive off [on, off]"
+d05,"M16 PROPERTY bdfordersens 2 [1, 2]"
+d05,M16 PROPERTY initialstepfractionsens-1 1 null
+d05,M16 PROPERTY initialstepgrowthratesens-1 1.5 null
+d05,M16 PROPERTY timestepsens-1 -0.01 null
+d05,M16 PROPERTY initialstepfractionsens-2 1 null
+d05,M16 PROPERTY initialstepgrowthratesens-2 1.5 null
+d05,M16 PROPERTY timestepsens-2 -0.01 null
+d05,"M16 PROPERTY nojacmethod automatic [automatic, on, off]"
+d05,M16 SENS SOLVER
+d05,M16 START 0.001 0.003
+d05,物理内存: 606 MB
+d05,求解时间：0 s。
+d05,物理内存: 610 MB
+d05,瞬态求解器 (BDF)
+d05,求解的自由度数：5298。
+d05,时间步进已完成。
+d05,求解时间：79 s。 （1 分钟，19 秒）
+d05,物理内存: 746 MB
+d05,M16 SOLVED 100.4362473
+d05,M16 DONE 101.2484153
+d05,总时间: 102 s.
+d06,M16 LICENSE true
+d06,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d06,M16 MESH 1429 1011
+d06,M16 IMPORT 0 2409.411764720044 0.0
+d06,M16 IMPORT 1 464.53997390249947 0.0
+d06,M16 IMPORT 2 184.14780888874424 0.0
+d06,M16 IMPORT 3 45.48912439587379 0.0
+d06,M16 IMPORT 4 216.8470588235301 0.0
+d06,M16 IMPORT 5 3088.0071176464858 0.0
+d06,M16 IMPORT 6 3028.035970940892 0.0
+d06,M16 IMPORT 7 3033.405161427793 0.0
+d06,M16 IMPORT 8 3082.949940030073 0.0
+d06,M16 IMPORT 9 2720.0 0.0
+d06,M16 SENS PARAM
+d06,M16 SENS STUDY
+d06,"M16 PROPERTY control user [user, sn]"
+d06,M16 PROPERTY sensfunc score16 null
+d06,M16 PROPERTY descr  null
+d06,"M16 PROPERTY descractive off [on, off]"
+d06,"M16 PROPERTY sensmethod adjoint [adjoint, forward, numeric]"
+d06,"M16 PROPERTY manual_adjcpsteps off [on, off]"
+d06,M16 PROPERTY adjcpsteps 5 null
+d06,"M16 PROPERTY manual_adjrtol off [on, off]"
+d06,M16 PROPERTY adjrtol 1 null
+d06,"M16 PROPERTY manual_adjatol off [on, off]"
+d06,M16 PROPERTY adjatol 1.0E-4 null
+d06,"M16 PROPERTY manual_adjquadrtol off [on, off]"
+d06,M16 PROPERTY adjquadrtol 0.01 null
+d06,"M16 PROPERTY manual_adjquadatol off [on, off]"
+d06,M16 PROPERTY adjquadatol 1.0E-8 null
+d06,"M16 PROPERTY manual_sensrtol off [on, off]"
+d06,M16 PROPERTY sensrtol 1 null
+d06,"M16 PROPERTY manual_sensatol off [on, off]"
+d06,M16 PROPERTY sensatol 1.0E-4 null
+d06,"M16 PROPERTY outsens On [Off, On]"
+d06,"M16 PROPERTY tstepssens fromforward [auto, fromforward, manual]"
+d06,"M16 PROPERTY reversetimesteplist on [on, off]"
+d06,"M16 PROPERTY bdfordersensforward 2 [1, 2]"
+d06,M16 PROPERTY maxnrintermediatesteps 0 null
+d06,"M16 PROPERTY maxnrintermediatestepsactive off [on, off]"
+d06,"M16 PROPERTY bdfordersens 2 [1, 2]"
+d06,M16 PROPERTY initialstepfractionsens-1 1 null
+d06,M16 PROPERTY initialstepgrowthratesens-1 1.5 null
+d06,M16 PROPERTY timestepsens-1 -0.01 null
+d06,M16 PROPERTY initialstepfractionsens-2 1 null
+d06,M16 PROPERTY initialstepgrowthratesens-2 1.5 null
+d06,M16 PROPERTY timestepsens-2 -0.01 null
+d06,"M16 PROPERTY nojacmethod automatic [automatic, on, off]"
+d06,M16 SENS SOLVER
+d06,M16 START 0.001 0.003
+d06,物理内存: 581 MB
+d06,求解时间：0 s。
+d06,物理内存: 586 MB
+d06,瞬态求解器 (BDF)
+d06,求解的自由度数：5298。
+d06,时间步进已完成。
+d06,求解时间：10 s。
+d06,物理内存: 708 MB
+d06,M16 SOLVED 30.4965374
+d06,M16 DONE 31.008712900000003
+d06,总时间: 32 s.
+d08,M16 LICENSE true
+d08,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d08,M16 MESH 1429 1011
+d08,M16 IMPORT 0 2409.411764720044 0.0
+d08,M16 IMPORT 1 464.53997390249947 0.0
+d08,M16 IMPORT 2 184.14780888874424 0.0
+d08,M16 IMPORT 3 45.48912439587379 0.0
+d08,M16 IMPORT 4 216.8470588235301 0.0
+d08,M16 IMPORT 5 3088.0071176464858 0.0
+d08,M16 IMPORT 6 3028.035970940892 0.0
+d08,M16 IMPORT 7 3033.405161427793 0.0
+d08,M16 IMPORT 8 3082.949940030073 0.0
+d08,M16 IMPORT 9 2720.0 0.0
+d08,M16 SENS MATERIAL 9
+d08,M16 SENS STUDY
+d08,"M16 PROPERTY control user [user, sn]"
+d08,M16 PROPERTY sensfunc score16 null
+d08,M16 PROPERTY descr  null
+d08,"M16 PROPERTY descractive off [on, off]"
+d08,"M16 PROPERTY sensmethod adjoint [adjoint, forward, numeric]"
+d08,"M16 PROPERTY manual_adjcpsteps off [on, off]"
+d08,M16 PROPERTY adjcpsteps 5 null
+d08,"M16 PROPERTY manual_adjrtol off [on, off]"
+d08,M16 PROPERTY adjrtol 1 null
+d08,"M16 PROPERTY manual_adjatol off [on, off]"
+d08,M16 PROPERTY adjatol 1.0E-4 null
+d08,"M16 PROPERTY manual_adjquadrtol off [on, off]"
+d08,M16 PROPERTY adjquadrtol 0.01 null
+d08,"M16 PROPERTY manual_adjquadatol off [on, off]"
+d08,M16 PROPERTY adjquadatol 1.0E-8 null
+d08,"M16 PROPERTY manual_sensrtol off [on, off]"
+d08,M16 PROPERTY sensrtol 1 null
+d08,"M16 PROPERTY manual_sensatol off [on, off]"
+d08,M16 PROPERTY sensatol 1.0E-4 null
+d08,"M16 PROPERTY outsens On [Off, On]"
+d08,"M16 PROPERTY tstepssens fromforward [auto, fromforward, manual]"
+d08,"M16 PROPERTY reversetimesteplist on [on, off]"
+d08,"M16 PROPERTY bdfordersensforward 2 [1, 2]"
+d08,M16 PROPERTY maxnrintermediatesteps 0 null
+d08,"M16 PROPERTY maxnrintermediatestepsactive off [on, off]"
+d08,"M16 PROPERTY bdfordersens 2 [1, 2]"
+d08,M16 PROPERTY initialstepfractionsens-1 1 null
+d08,M16 PROPERTY initialstepgrowthratesens-1 1.5 null
+d08,M16 PROPERTY timestepsens-1 -0.01 null
+d08,M16 PROPERTY initialstepfractionsens-2 1 null
+d08,M16 PROPERTY initialstepgrowthratesens-2 1.5 null
+d08,M16 PROPERTY timestepsens-2 -0.01 null
+d08,"M16 PROPERTY nojacmethod automatic [automatic, on, off]"
+d08,M16 SENS SOLVER
+d08,M16 START 0.001 0.06
+d08,物理内存: 592 MB
+d08,求解时间：0 s。
+d08,物理内存: 596 MB
+d08,瞬态求解器 (BDF)
+d08,求解的自由度数：5298。
+d08,求解时间：102 s。 （1 分钟，42 秒）
+d08,物理内存: 739 MB
+d08,总时间: 125 s.
+d07,M16 LICENSE true
+d07,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d07,M16 MESH 1429 1011
+d07,M16 IMPORT 0 2409.411764720044 0.0
+d07,M16 IMPORT 1 464.53997390249947 0.0
+d07,M16 IMPORT 2 184.14780888874424 0.0
+d07,M16 IMPORT 3 45.48912439587379 0.0
+d07,M16 IMPORT 4 216.8470588235301 0.0
+d07,M16 IMPORT 5 3088.0071176464858 0.0
+d07,M16 IMPORT 6 3028.035970940892 0.0
+d07,M16 IMPORT 7 3033.405161427793 0.0
+d07,M16 IMPORT 8 3082.949940030073 0.0
+d07,M16 IMPORT 9 2720.0 0.0
+d07,M16 SENS MATERIAL 9
+d07,M16 SENS STUDY
+d07,"M16 PROPERTY control user [user, sn]"
+d07,M16 PROPERTY sensfunc score16 null
+d07,M16 PROPERTY descr  null
+d07,"M16 PROPERTY descractive off [on, off]"
+d07,"M16 PROPERTY sensmethod adjoint [adjoint, forward, numeric]"
+d07,"M16 PROPERTY manual_adjcpsteps off [on, off]"
+d07,M16 PROPERTY adjcpsteps 5 null
+d07,"M16 PROPERTY manual_adjrtol off [on, off]"
+d07,M16 PROPERTY adjrtol 1 null
+d07,"M16 PROPERTY manual_adjatol off [on, off]"
+d07,M16 PROPERTY adjatol 1.0E-4 null
+d07,"M16 PROPERTY manual_adjquadrtol off [on, off]"
+d07,M16 PROPERTY adjquadrtol 0.01 null
+d07,"M16 PROPERTY manual_adjquadatol off [on, off]"
+d07,M16 PROPERTY adjquadatol 1.0E-8 null
+d07,"M16 PROPERTY manual_sensrtol off [on, off]"
+d07,M16 PROPERTY sensrtol 1 null
+d07,"M16 PROPERTY manual_sensatol off [on, off]"
+d07,M16 PROPERTY sensatol 1.0E-4 null
+d07,"M16 PROPERTY outsens On [Off, On]"
+d07,"M16 PROPERTY tstepssens fromforward [auto, fromforward, manual]"
+d07,"M16 PROPERTY reversetimesteplist on [on, off]"
+d07,"M16 PROPERTY bdfordersensforward 2 [1, 2]"
+d07,M16 PROPERTY maxnrintermediatesteps 0 null
+d07,"M16 PROPERTY maxnrintermediatestepsactive off [on, off]"
+d07,"M16 PROPERTY bdfordersens 2 [1, 2]"
+d07,M16 PROPERTY initialstepfractionsens-1 1 null
+d07,M16 PROPERTY initialstepgrowthratesens-1 1.5 null
+d07,M16 PROPERTY timestepsens-1 -0.01 null
+d07,M16 PROPERTY initialstepfractionsens-2 1 null
+d07,M16 PROPERTY initialstepgrowthratesens-2 1.5 null
+d07,M16 PROPERTY timestepsens-2 -0.01 null
+d07,"M16 PROPERTY nojacmethod automatic [automatic, on, off]"
+d07,M16 SENS SOLVER
+d07,M16 START 0.001 0.003
+d07,物理内存: 607 MB
+d07,求解时间：0 s。
+d07,物理内存: 608 MB
+d07,瞬态求解器 (BDF)
+d07,求解的自由度数：5298。
+d07,时间步进已完成。
+d07,求解时间：85 s。 （1 分钟，25 秒）
+d07,物理内存: 766 MB
+d07,M16 SOLVED 107.1091947
+d07,M16 DONE 107.9006851
+d07,总时间: 109 s.
+d09,M16 LICENSE true
+d09,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d09,M16 MESH 1429 1011
+d09,M16 IMPORT 0 2409.411764720044 0.0
+d09,M16 IMPORT 1 464.53997390249947 0.0
+d09,M16 IMPORT 2 184.14780888874424 0.0
+d09,M16 IMPORT 3 45.48912439587379 0.0
+d09,M16 IMPORT 4 216.8470588235301 0.0
+d09,M16 IMPORT 5 3088.0071176464858 0.0
+d09,M16 IMPORT 6 3028.035970940892 0.0
+d09,M16 IMPORT 7 3033.405161427793 0.0
+d09,M16 IMPORT 8 3082.949940030073 0.0
+d09,M16 IMPORT 9 2720.0 0.0
+d09,M16 SENS MATERIAL 9
+d09,M16 SENS STUDY
+d09,"M16 PROPERTY control user [user, sn]"
+d09,M16 PROPERTY sensfunc score16 null
+d09,M16 PROPERTY descr  null
+d09,"M16 PROPERTY descractive off [on, off]"
+d09,"M16 PROPERTY sensmethod adjoint [adjoint, forward, numeric]"
+d09,"M16 PROPERTY manual_adjcpsteps off [on, off]"
+d09,M16 PROPERTY adjcpsteps 5 null
+d09,"M16 PROPERTY manual_adjrtol off [on, off]"
+d09,M16 PROPERTY adjrtol 1 null
+d09,"M16 PROPERTY manual_adjatol off [on, off]"
+d09,M16 PROPERTY adjatol 1.0E-4 null
+d09,"M16 PROPERTY manual_adjquadrtol off [on, off]"
+d09,M16 PROPERTY adjquadrtol 0.01 null
+d09,"M16 PROPERTY manual_adjquadatol off [on, off]"
+d09,M16 PROPERTY adjquadatol 1.0E-8 null
+d09,"M16 PROPERTY manual_sensrtol off [on, off]"
+d09,M16 PROPERTY sensrtol 1 null
+d09,"M16 PROPERTY manual_sensatol off [on, off]"
+d09,M16 PROPERTY sensatol 1.0E-4 null
+d09,"M16 PROPERTY outsens On [Off, On]"
+d09,"M16 PROPERTY tstepssens fromforward [auto, fromforward, manual]"
+d09,"M16 PROPERTY reversetimesteplist on [on, off]"
+d09,"M16 PROPERTY bdfordersensforward 2 [1, 2]"
+d09,M16 PROPERTY maxnrintermediatesteps 0 null
+d09,"M16 PROPERTY maxnrintermediatestepsactive off [on, off]"
+d09,"M16 PROPERTY bdfordersens 2 [1, 2]"
+d09,M16 PROPERTY initialstepfractionsens-1 1 null
+d09,M16 PROPERTY initialstepgrowthratesens-1 1.5 null
+d09,M16 PROPERTY timestepsens-1 -0.01 null
+d09,M16 PROPERTY initialstepfractionsens-2 1 null
+d09,M16 PROPERTY initialstepgrowthratesens-2 1.5 null
+d09,M16 PROPERTY timestepsens-2 -0.01 null
+d09,"M16 PROPERTY nojacmethod automatic [automatic, on, off]"
+d09,M16 SENS SOLVER
+d09,M16 START 0.001 0.054
+d09,物理内存: 600 MB
+d09,求解时间：0 s。
+d09,物理内存: 611 MB
+d09,瞬态求解器 (BDF)
+d09,求解的自由度数：9585。
+d09,时间步进已完成。
+d09,求解时间：357 s。 （5 分钟，57 秒）
+d09,物理内存: 846 MB
+d09,M16 SOLVED 379.82489130000005
+d09,"M16 SCALAR [NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, NaN, 0.011938000654483688]"
+d09,M16 DONE 381.71424790000003
+d09,总时间: 383 s.
+d10,M16 LICENSE true
+d10,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+d10,M16 MESH 1429 1011
+d10,M16 IMPORT 0 2409.411764720044 0.0
+d10,M16 IMPORT 1 464.53997390249947 0.0
+d10,M16 IMPORT 2 184.14780888874424 0.0
+d10,M16 IMPORT 3 45.48912439587379 0.0
+d10,M16 IMPORT 4 216.8470588235301 0.0
+d10,M16 IMPORT 5 3088.0071176464858 0.0
+d10,M16 IMPORT 6 3028.035970940892 0.0
+d10,M16 IMPORT 7 3033.405161427793 0.0
+d10,M16 IMPORT 8 3082.949940030073 0.0
+d10,M16 IMPORT 9 2720.0 0.0
+d10,M16 SENS MATERIAL 9
+d10,M16 SENS STUDY
+d10,"M16 PROPERTY control user [user, sn]"
+d10,M16 PROPERTY sensfunc score16 null
+d10,M16 PROPERTY descr  null
+d10,"M16 PROPERTY descractive off [on, off]"
+d10,"M16 PROPERTY sensmethod adjoint [adjoint, forward, numeric]"
+d10,"M16 PROPERTY manual_adjcpsteps off [on, off]"
+d10,M16 PROPERTY adjcpsteps 5 null
+d10,"M16 PROPERTY manual_adjrtol off [on, off]"
+d10,M16 PROPERTY adjrtol 1 null
+d10,"M16 PROPERTY manual_adjatol off [on, off]"
+d10,M16 PROPERTY adjatol 1.0E-4 null
+d10,"M16 PROPERTY manual_adjquadrtol off [on, off]"
+d10,M16 PROPERTY adjquadrtol 0.01 null
+d10,"M16 PROPERTY manual_adjquadatol off [on, off]"
+d10,M16 PROPERTY adjquadatol 1.0E-8 null
+d10,"M16 PROPERTY manual_sensrtol off [on, off]"
+d10,M16 PROPERTY sensrtol 1 null
+d10,"M16 PROPERTY manual_sensatol off [on, off]"
+d10,M16 PROPERTY sensatol 1.0E-4 null
+d10,"M16 PROPERTY outsens On [Off, On]"
+d10,"M16 PROPERTY tstepssens fromforward [auto, fromforward, manual]"
+d10,"M16 PROPERTY reversetimesteplist on [on, off]"
+d10,"M16 PROPERTY bdfordersensforward 2 [1, 2]"
+d10,M16 PROPERTY maxnrintermediatesteps 0 null
+d10,"M16 PROPERTY maxnrintermediatestepsactive off [on, off]"
+d10,"M16 PROPERTY bdfordersens 2 [1, 2]"
+d10,M16 PROPERTY initialstepfractionsens-1 1 null
+d10,M16 PROPERTY initialstepgrowthratesens-1 1.5 null
+d10,M16 PROPERTY timestepsens-1 -0.01 null
+d10,M16 PROPERTY initialstepfractionsens-2 1 null
+d10,M16 PROPERTY initialstepgrowthratesens-2 1.5 null
+d10,M16 PROPERTY timestepsens-2 -0.01 null
+d10,"M16 PROPERTY nojacmethod automatic [automatic, on, off]"
+d10,M16 SENS SOLVER
+d10,M16 START 0.001 0.054
+d10,物理内存: 597 MB
+d10,求解时间：0 s。
+d10,物理内存: 609 MB
+d10,瞬态求解器 (BDF)
+d10,求解的自由度数：8574。

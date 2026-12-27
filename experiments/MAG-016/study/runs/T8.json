@@ -1,0 +1,17 @@
+{
+ "label": "T8",
+ "name": "S00",
+ "kind": "full",
+ "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+ "model": "S00-M16-Q1-UV",
+ "source": "COMSOL",
+ "clock": 1798356787.9185238,
+ "start": "2026-12-27T15:33:07+08:00",
+ "end": 0.96,
+ "code": "22a28bbd1121168c6a55f181de8491ce87a87f4473d8fe112d95a87758fb9aa1",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "reserved",
+ "mode": "mixed-longfield",
+ "dt": 0.001,
+ "settings": "b8e63d9e28d92879d6640945bd271150ebf2da5028f3cbd12ff37966e9e50410"
+}

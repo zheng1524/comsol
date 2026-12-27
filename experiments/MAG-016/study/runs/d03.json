@@ -1,0 +1,70 @@
+{
+ "label": "d03",
+ "name": "S00",
+ "kind": "short",
+ "key": "d08229b432ca713e456482f6fa86ad0b0da6762e6dc0f89e632c5ccf754380f5",
+ "model": "MAG015-Q1-1",
+ "source": "COMSOL",
+ "start": "2026-12-27T15:18:19+08:00",
+ "end": 0.003,
+ "code": "075fb456162cfef5659def59d5a7f917fc780b66f82aeab282ebdff814c3194f",
+ "mesh": "8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf",
+ "state": "failed",
+ "mode": "scalar",
+ "dt": 0.001,
+ "settings": "d1080071295148f3794e786c1789f2902068cf353e8232bb8ecac238887eddb6",
+ "compile": [
+  0,
+  13.86
+ ],
+ "batch": [
+  0,
+  37.02
+ ],
+ "log_hash": "351041247e74a593a52fc824e8ee0b974e3fdfda7581f9abacf34cf271b9dea7",
+ "trace": {
+  "last": [
+   3,
+   3.0,
+   1.0,
+   0
+  ],
+  "reductions": [],
+  "consecutive": true,
+  "version": [
+   "M16 LICENSE true",
+   "M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M16 SENS PARAM",
+   "M16 SENS STUDY",
+   "M16 SENS SOLVER",
+   "M16 START 0.001 0.003"
+  ]
+ },
+ "table_max_error": 0.0,
+ "reason": "ValueError('no completion marker')",
+ "messages": [
+  "   1       0.001       0.001        2    2    2     1     0      0  1.6e-14  1.1e-14",
+  "-          当前进度:  15 % - 组装矩阵",
+  "-          当前进度:  15 % - 矩阵分解",
+  "   2       0.002       0.001        4    3    4     1     0      0  2.1e-14  8.8e-15",
+  "--         当前进度:  26 % - 组装矩阵",
+  "--         当前进度:  26 % - 矩阵分解",
+  "   3       0.003       0.001 out    6    4    6     2     0      0  1.9e-15  8.4e-16",
+  "---        当前进度:  37 % - 求解线性方程组",
+  "求解时间：4 s。",
+  "物理内存: 663 MB",
+  "虚拟内存: 661 MB",
+  "结束时间：2026年12月27日 下午3:19:08。",
+  "/***************/",
+  "/*****错误********/",
+  "/***************/",
+  "以下特征遇到问题：",
+  " - 特征: 瞬态求解器 1 (sol/t1)",
+  "找不到伴随矩阵的一致初始值。",
+  "表达式出现语法错误。",
+  " - 表达式: 1000*c.tot16(c.massD*(x/1[m]+c.u))/c.tot16(c.massD)",
+  "保存时间: 1 s.",
+  "总时间: 25 s."
+ ],
+ "finish": "2026-12-27T15:19:10+08:00"
+}
