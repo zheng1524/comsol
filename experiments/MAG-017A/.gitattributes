@@ -6,6 +6,6 @@
 *.mp4 -text
 *.md -text
 *.py -text whitespace=cr-at-eol
-*.json -text
+*.json -text whitespace=cr-at-eol
 *.html -text
 *.txt -text

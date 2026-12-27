@@ -1,0 +1,146 @@
+[
+ {
+  "file": "B_common.mp4",
+  "sha256": "3545230c1034b286a44b7b84ea7daa1f775818a9a7bdb47346407f3c4a9ed467",
+  "frames": 161,
+  "size": [
+   1664,
+   1386
+  ]
+ },
+ {
+  "file": "B_common.png",
+  "sha256": "02adbc056a923ab8d423c5355b3e855dab10f339424d344ed849fcd7fb769637",
+  "size": [
+   1664,
+   1386
+  ],
+  "frames": 1
+ },
+ {
+  "file": "B_paired.mp4",
+  "sha256": "53303e3ddcafac2c4bd23246b9d3c265487f37e26c57415b96462bb1682d0206",
+  "frames": 161,
+  "size": [
+   1664,
+   1386
+  ]
+ },
+ {
+  "file": "B_paired.png",
+  "sha256": "ed80b0ded7e51720c0247d1e7876f3b2190bce069eb0502b9e6367b91dce6efc",
+  "size": [
+   1664,
+   1386
+  ],
+  "frames": 1
+ },
+ {
+  "file": "edge.mp4",
+  "sha256": "4e850a311282fd7331b8524374c149a48c3fa7d426ebaf437b85326c1c9c49ea",
+  "frames": 161,
+  "size": [
+   1664,
+   982
+  ]
+ },
+ {
+  "file": "edge.png",
+  "sha256": "c9ac15c49273dc60614c66303d5ec970cd1d82e7b07a2248db3aedf985ccd45b",
+  "size": [
+   1664,
+   982
+  ],
+  "frames": 1
+ },
+ {
+  "file": "history.mp4",
+  "sha256": "f845954e6117966b6dc9fa34af6f0a8da129317eb724f865b0931e7aee032b72",
+  "frames": 161,
+  "size": [
+   1664,
+   1184
+  ]
+ },
+ {
+  "file": "history.png",
+  "sha256": "b745c7ac2dde7b3e7937a41b469b742247fdcffda829d947d12ea64d0582eb8d",
+  "size": [
+   1664,
+   1184
+  ],
+  "frames": 1
+ },
+ {
+  "file": "motion.png",
+  "sha256": "f6aaf5ad2d6736bc11e959c5d1bda886f8409aa28e6cd4fe349aa46523fd6494",
+  "size": [
+   1580,
+   1091
+  ],
+  "frames": 1
+ },
+ {
+  "file": "N_common.mp4",
+  "sha256": "ad5cbb28f61c3137f097d1b18391f9c417ec9b7ca573896f45da82034c6f2478",
+  "frames": 161,
+  "size": [
+   1664,
+   1386
+  ]
+ },
+ {
+  "file": "N_common.png",
+  "sha256": "c4dbcc9d91ebef7fcbd01ccc0fa92170e4700004784a9b01703a1a77472fbde9",
+  "size": [
+   1664,
+   1386
+  ],
+  "frames": 1
+ },
+ {
+  "file": "N_paired.mp4",
+  "sha256": "40d761fb9c0e921ea75feb6deba7c4d7d32728016899dd2371772114f703cb75",
+  "frames": 161,
+  "size": [
+   1664,
+   1386
+  ]
+ },
+ {
+  "file": "N_paired.png",
+  "sha256": "74c407a5422ff3891cb4aa3e39136faed2014259c3f0354e3c6d31599885e266",
+  "size": [
+   1664,
+   1386
+  ],
+  "frames": 1
+ },
+ {
+  "file": "scored.gif",
+  "sha256": "0c6d31d422e76bd8f2d848103f2e57c797364de3fe10ba4b865f76b5021b8042",
+  "size": [
+   1080,
+   900
+  ],
+  "frames": 81
+ },
+ {
+  "file": "shortlist.mp4",
+  "sha256": "251caf25c3247ea7e6af9bbfb43f048ffad5dc5ec4bb36e1541e4895a57c5039",
+  "frames": 161,
+  "size": [
+   1664,
+   1386
+  ]
+ },
+ {
+  "file": "shortlist.png",
+  "sha256": "8ed6900a9d337270c3cc72a6ef6b2c6fa2ab5eaf11aa21267666a11871b720b4",
+  "size": [
+   1664,
+   1386
+  ],
+  "frames": 1
+ }
+]
