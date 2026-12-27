@@ -1,0 +1,369 @@
+﻿root,path,bytes,allocated,sha256,group,evidence
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/adjoint.elastic_vjp-9.py313.1.nbc,249097,249856,748f3c9549652f38ced052c06f48730561f456c198c756f0e42e399494a0665d,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/adjoint.elastic_vjp-9.py313.nbi,2324,4096,1877a24dedc8e23e78aa2081fa5d0749ed7cc49ada0314a63d0380fed51e26e4,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/adjoint.omega_vjp-83.py313.1.nbc,248442,249856,2e4e17c5e4cd6546cdc8286d699533327ab96b91b8e5378f6ed31774e82b992b,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/adjoint.omega_vjp-83.py313.nbi,1587,4096,429ec9f946b3af5dbb258af5a2ef0facbcabef48a2dea08bcc3bf7c929a976e3,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/adjoint.reverse_chunk-132.py313.1.nbc,1044580,1048576,a3198943f1a9dabf2b76ed0b54bfac4441f51be1dbea84c9fdfc04792d015fe3,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/adjoint.reverse_chunk-132.py313.nbi,2665,4096,7bf0a248341b4547d66737dcff8a5c42c0f0d7557319b4e8e1256c5abdd1e3ef,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/adjoint.rigid_vjp-89.py313.1.nbc,770915,774144,bd3a16b9c69a1e4239f0e1f422f769628d36a396cae9d272c3a4f966af0dbcd1,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/adjoint.rigid_vjp-89.py313.nbi,1655,4096,0f8f8e369408108e9e07fea74a0a68e6d56215b7cd18c4d03f36a87dd6f9e3b3,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/measure.reactions-22.py313.1.nbc,342700,344064,9044fc502a9258a43f0a9e87867512c5c4ff8055425586dde21b7e1c134ff504,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/measure.reactions-22.py313.nbi,2377,4096,1a95adaf7c7fa315c51a6194913a19ba713062d0d6e4d56cb9f0165ea6cf327f,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.bonds-130.py313.1.nbc,195278,196608,7df18ff6622b7e6ccd869785b59e3958978004de8fd453311b8b37b880c17595,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.bonds-130.py313.nbi,1638,4096,f3801cddb7644042f5865c1ce5a356292f875ffd3aa8d35bcf586f2299edd0c1,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.cayley-113.py313.1.nbc,114053,114688,5c206bff52d6906ff7b3713fc61bcd14dcc20aaa024bc5d49946f38349bc9bd5,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.cayley-113.py313.nbi,1520,4096,99c63add2ee856cf3284d1567ba03e417c330156c0651139a60baaaac585b2e9,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.elastic-63.py313.1.nbc,128458,131072,b606eb8838ee8768f91ee2831fca241ecd076af76afc1611e93c6592b01db008,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.elastic-63.py313.nbi,1718,4096,f351c28b3448cbc6e577efa1295ab04b8fa779fa1cdbbf5766759e63d8ec3781,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.forward_step-178.py313.1.nbc,513941,516096,a214dc7ff37ca7447b75b55a77063acef4b93d6cd675ab5624f4dcae47055b61,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.forward_step-178.py313.nbi,2333,4096,a01a2fc11cef8c1719e14a4b2246f3d687eea7673a9ada5b74e995049c4df59c,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.loads-26.py313.1.nbc,31094,32768,4a1dd9c773bf03d48f92f69e70336f7291be12012f3a21553ad6957e6257e826,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.loads-26.py313.nbi,1412,4096,d5bc8391d0c437a24994e794542a76f8351cd1701f0cfd515375284870041277,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.normal_impulse-151.py313.1.nbc,27161,28672,fb654f120752e19edf2eda92e14df92703d3b70bf326434540b83f166e7f7487,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.normal_impulse-151.py313.nbi,1414,4096,397cdb6c9950a899e0eae0539f0e65578539fc277c4d3cbf05f1a832784e897a,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.omega-118.py313.1.nbc,80310,81920,f009e017c1c3544a9f99d627e9ae3645dced095a0902a471d5447cdc6ab23488,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.omega-118.py313.nbi,1583,4096,628aecea8edb403274397ee7bd0a22a3425c3c053c5cc31d3c8bd754c3a6b8bd,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.roll-213.py313.1.nbc,507843,507904,e8288e2a5bfba04e8d7f6a42a94ac071826a36742e4b4060c63b6696814a4ffb,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.roll-213.py313.2.nbc,507698,507904,b4befadaf4b680ec05e786ae629b4197d1f7330d8de4b77013f841ca753a8b42,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/mechanics.roll-213.py313.nbi,3575,4096,d9212b879b062c8bedb4bc42182ebb174fb272a9ca5bee0cab05f779bb320a0c,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/plane.planar-44.py313.1.nbc,378572,380928,b30cd31c7a5bda694d95146503f13a95c7432b2d085a92c3376393369ce105ab,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/plane.planar-44.py313.nbi,2320,4096,c0691954289816dbdf67c47f572859b467a489621774b5f9d6d2f999bc5737aa,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/solid.simplex-8.py313.1.nbc,68623,69632,43d66a5b5786720de0419e5507ed491415d5284e9fd79207d44e1312d9d3f245,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/solid.simplex-8.py313.nbi,1515,4096,60bff81fbdfe44b2d9a0652ce4c767d960ca508c9bedb9d1471c11ce5e04e7c6,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/solid.volume-51.py313.1.nbc,50144,53248,5d808841916ad98e81d58b1a0abd1671a3f483ad4e190290b4ee4dd448598549,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/solid.volume-51.py313.2.nbc,52951,53248,8295e32c1efd79802eedfb27ecd62cdc2f1c4e1542a6678b1a80db3ccac92e04,jit,Numba rebuild on import and first call
+12,jit/MAG-012_64316d35dbe835a39915baaae99234942812ea4c/solid.volume-51.py313.nbi,2778,4096,f4a9da2d7eb870f523c022f7c9ff4414d16ba9fc076c3f050e1db84d2b3a06c6,jit,Numba rebuild on import and first call
+12,surface_3109_007.npz,7128190,7131136,78da83fdc717385eb778c69c034cb86d97b35a61ec4f72c74be6e9bd6db501ac,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_011.npz,10691910,10694656,044ead473309d56825b6dd73a21e75c227fc7e885c14b5b94134ed72cf16ac16,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_015.npz,7128190,7131136,d0b129ac2980e9901688205090da026f4526c6d179cbf415d954bdcc9e1d9cf4,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_024.npz,10691910,10694656,6a4ffe63d900bd3ce45cd23587b025ff926797cb3b2d443334863623700314e4,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_025.npz,10691910,10694656,de27d1a447b528aefabc72ba0aa3dc99e2df0358025badcc6a1dc9cee29a9817,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_032.npz,7128190,7131136,f7cc0dedb5f81c62a1e0aa74904f4c633a7373d6313f4a31e61203d8bb1e959a,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_033.npz,7128190,7131136,55196c4c716c0c37ac815ca122cfcbdcb4f907d54be363d25881fb47d65f416c,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_034.npz,7128190,7131136,938429ecaa958893bd800d066763aabf8c06526cb09bd25148572fd2653467d4,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_036.npz,7128190,7131136,bfc07fef557be28ff7315df1120aaf95a8ea3ca0d8071fa3810f063e6de3a6c0,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3109_037.npz,7128190,7131136,c285db0b8acf733709e554806153f71a666a9ddf5b983b40ea6fad4a528d95d7,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3137_004.npz,7128190,7131136,4e7459dea0430ed05f1742a2e902832563adbf372ac5890f0811162500579876,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3137_008.npz,10691910,10694656,5ce187bde34354f1db130ba805ea0a71046b4a863a2378403f98e685775a90c9,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3137_013.npz,7128190,7131136,867e112789db05fe7f24c37fa00ddb575df7c3a52841e3b2e794210ddf5ef5fc,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3137_015.npz,10691910,10694656,3023fa9d3931fa943ae46e5167a9512b359bd60587ff035232e9df5e9ec4f45e,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3137_029.npz,10691910,10694656,6beeb78f2549e5d9cecd3a4fd87dc6b82775f20847093e3046710de82029e078,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3137_030.npz,7128190,7131136,46b5f18ab0268e36786660aa6bd74e396215bedec34966db765669ba929796cb,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3137_034.npz,7128190,7131136,776c005a0fcd6202661743455b58005b3bf8fb7f73738e97d43f937b1c4be1d3,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_005.npz,10691910,10694656,ff43d6b10b5b54a41d05545bf45447fa309c475941e9078ef4596b66bc7abe9d,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_009.npz,7128190,7131136,098ec408d0bf4cca8f36fd231ef054ac2a0ffc3d2698f86337fe47b2460691a0,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_011.npz,10691910,10694656,3226b9243788f3532711fec6abdcdd23754a38ab18409a12c96ac7564a4faeb7,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_014.npz,10691910,10694656,3dc4a17af47bf4f794d3c3b139360b32e8588add5b3c8bc669479e09d3edbc68,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_019.npz,10691910,10694656,e6086cbede817e360d6e8d18e1a3a5877eb9ae6dd336a5157c85441cd95753d8,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_019_fdM.npz,10691910,10694656,1ea95e4bb134b47379db8dceef00fcc0a6efe31cea809d16720b15fa2ee699fb,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_019_fdP.npz,10691910,10694656,4dbe72411b0b37d67cbfdbee1c26446f180cbfbf5eca29af7a5f2ce71f973efb,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_019_gradient.npz,10691910,10694656,f9661a907fd3c6c6dd60a77818a42d68d7435ea8c5e06092359d5b9bb297fbd9,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_019_joint.npz,10691910,10694656,0fbb9faa83673dc093dd6ee68a4c6607564d7baf9131e7ed63e8d03ee7b17d38,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_028.npz,10691910,10694656,fed2cdf7421d1d739a884bd0744d11f0927e494e3ec63ba414cda1c83ad2ab4f,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_033.npz,10691910,10694656,807bfeeb11058ed07b38f13054fda42e00df2eabb1182679ed9b25217c04003e,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_034.npz,10691910,10694656,0934639569009b0b0e8cc890b95de1beb8cdac54c99a2ae32d011fca74559867,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_035.npz,10691910,10694656,2b71b32cba7cb0b34bfc03f0f5568b016bdc57bf7a50e7cedb5e6ef5616a1f0d,surface,"analyze.designs + reconstruct, exact arrays"
+12,surface_3163_037.npz,10691910,10694656,e517fab5ee91d8ecdef16fe95b51d955915b20aad620644e993a3565f3d05942,surface,"analyze.designs + reconstruct, exact arrays"
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/adjoint.elastic_vjp-9.py313.1.nbc,249127,249856,01869be005aff492c9d8183b015bc058b11686d4cb2bfe0ff7fed188de6260d2,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/adjoint.elastic_vjp-9.py313.nbi,2324,4096,0d4a0a8f264881334c6b0fcb8852c93662a04f040e34ad049fc9836c02bd5d05,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/adjoint.omega_vjp-83.py313.1.nbc,248416,249856,a90bca4dceb804d212465714a348deb350d7144f9a3e1514481e32c6d54bb294,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/adjoint.omega_vjp-83.py313.nbi,1587,4096,b92c78d628830a7cedb343f1f21469922a41484c8e2f4f3248960fbef432e072,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/adjoint.reverse_chunk-132.py313.1.nbc,1175542,1175552,eca7b96bd8aff340324e4f1c8ff8a135b58172ac012e48e1768e82d6bdce3ef5,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/adjoint.reverse_chunk-132.py313.nbi,2669,4096,38216b03c8533d43f2fe5c8d334854cc60f433fe3922783a59e383801bba648d,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/adjoint.rigid_vjp-89.py313.1.nbc,839684,843776,685b9bf9bb979c8d41992b475a5c0e12d3aa7389bcd421f9394d77e65037b03b,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/adjoint.rigid_vjp-89.py313.nbi,1655,4096,7d1f8cb2cc171b4a4556766b78b4e278f51cd9e6fcc493d9467cc97f40e591b7,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/measure.reactions-22.py313.1.nbc,368582,368640,cc1973bed969f25e076ab7890c0bea2bd972691eca107b2b87ac735e92543bbf,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/measure.reactions-22.py313.nbi,2377,4096,146e3f8d4896f4d163d1c1f60bc7c6da71ffca8f1b41aac0bf87806147b004a5,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.bonds-130.py313.1.nbc,195298,196608,7c13fe90817a8606c1bf1598199a5b1d52c331277d5ff1ab25b54da761be0d72,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.bonds-130.py313.nbi,1638,4096,b7c8728c5447860cc7bf45b051e7732dba244733d801870552fe026c8271b84c,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.cayley-113.py313.1.nbc,114160,114688,0bef97c45b1e127aa0d44d68a0a84424b7573b735d8757033e4e9f1ca7182d31,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.cayley-113.py313.nbi,1520,4096,4d7839fe3b00c16e43b4001f223934ca9a8f039e933f8804cecd10c74d7875d7,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.elastic-63.py313.1.nbc,128498,131072,780975900a97a8e6001c16e83dd8b7b3cd4449819791a78447c62bac0d3fd679,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.elastic-63.py313.nbi,1718,4096,4ed852a63843d72872ebe38ff47e7fc56a4e6cb944426a33903280d413a992fd,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.forward_step-178.py313.1.nbc,514102,516096,b0c938d9290f0f4086f77ec5e7106e0d1ad89d52ef0344b6164364104d92557d,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.forward_step-178.py313.nbi,2333,4096,8819351194c8304843b15da74ed11f8e32cf579809e67781defcae3f812b8fee,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.loads-26.py313.1.nbc,31135,32768,b8b2d1e0aca3a19ca06745f4cd0d8664406878791ab56961c77302120b7f8ca3,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.loads-26.py313.nbi,1412,4096,d5bc8391d0c437a24994e794542a76f8351cd1701f0cfd515375284870041277,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.normal_impulse-151.py313.1.nbc,27177,28672,05200f2ada82e8e254efb57c57d5a6422062aa98df19426417090a12185d132f,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.normal_impulse-151.py313.nbi,1414,4096,397cdb6c9950a899e0eae0539f0e65578539fc277c4d3cbf05f1a832784e897a,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.omega-118.py313.1.nbc,80325,81920,f7a5d321fa8f09fe81937209775439e860311a48cff606d66824fe70fb2639c8,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.omega-118.py313.nbi,1583,4096,7944bd735864d925ff9d706ea07d58e1566ba99222298e0ce54bd8d17d939003,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.roll-213.py313.1.nbc,507862,507904,36923f3057938fcdb328cb8344ae8baba5928c6e31a7007d008e1b3f134f4753,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/mechanics.roll-213.py313.nbi,2419,4096,a61aa394826abd6dec4eff3efb389de77d9a3391d54e331f4fdbf2dda6472e46,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/solid.simplex-8.py313.1.nbc,68628,69632,adeaf10a92ac0ee02d6404443d34ebad1830363c6fbad610be9300de31d5028f,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/solid.simplex-8.py313.nbi,1515,4096,11ccd2dfdd77eead2b493a224069379705b924622646b02b7498169021abfc98,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/solid.volume-51.py313.1.nbc,50149,53248,cb394be3c27caa38db380a5559a09787b98806a2f4b2d5d6d3c9c2c6d2700fa6,jit,Numba rebuild on import and first call
+13,jit/MAG-013_f29f1dfefcc0db16fd2cc71748d40cab6b8cb1b2/solid.volume-51.py313.nbi,1638,4096,e618051daa37711ee6c801dcde4fa96adfe8d5b8e8ede22584138aa1655e194a,jit,Numba rebuild on import and first call
+14,clean-review/experiments/MAG-013/next_start/3163_019/material.npz,2352789,2355200,2c7713d73cb8c20b3efbe59b395a1506a51750bb25e233467ba8b8275ebfd041,staging,exact copy of experiments/MAG-013/next_start/3163_019/material.npz
+14,clean-review/experiments/MAG-013/next_start/3163_019_A/material.npz,3260386,3260416,ca411118d1d4b0774e249015525dfc4f9a78fe89c643e827df592c930e848549,staging,exact copy of experiments/MAG-013/next_start/3163_019_A/material.npz
+14,clean-review/experiments/MAG-013/next_start/3163_019_B/material.npz,3264397,3264512,320cea1d4534395224e0b0cbcde2159ddc843e41442a697ed9d410cc8bb579e0,staging,exact copy of experiments/MAG-013/next_start/3163_019_B/material.npz
+14,clean-review/experiments/MAG-013/next_start/3163_019_C/material.npz,3257797,3260416,73cbf1df33018ae68bfcfcf160811e9b83910f985ae153999618d0ce54a20ef2,staging,exact copy of experiments/MAG-013/next_start/3163_019_C/material.npz
+14,clean-review/experiments/MAG-013/next_start/3163_037/material.npz,1754338,1757184,d1447e2cda115fad76ab7e4a20f89b9ff314b9a97e8b3a6f3b1a9bbcb8874e15,staging,exact copy of experiments/MAG-013/next_start/3163_037/material.npz
+14,clean-review/experiments/MAG-013/next_start/3163_037_local/material.npz,2775251,2777088,733d9736258a04c36e1f85ebd0be029e2e387c15de4fc9b8986298c9f8264011,staging,exact copy of experiments/MAG-013/next_start/3163_037_local/material.npz
+14,clean-review/experiments/MAG-013/next_start/3163_037_scope/material.npz,2456660,2457600,9735ae23df7accf531426c6b5aaccfebb12361fe177442cc1b610b0e88c7e10b,staging,exact copy of experiments/MAG-013/next_start/3163_037_scope/material.npz
+14,clean-review/experiments/MAG-013/study/design/3163_019_A.npz,2391792,2392064,1c650bff84b927ac24bc57ab8839aef92069cb2438b480ab0270a919de0ec868,staging,exact copy of experiments/MAG-013/study/design/3163_019_A.npz
+14,clean-review/experiments/MAG-013/study/design/3163_019_A_next.npz,2517154,2519040,99a09f48245ba47d75fa7b942c6bfd0b5fe1d8d64348ed069db5b5a8039a7f2c,staging,exact copy of experiments/MAG-013/study/design/3163_019_A_next.npz
+14,clean-review/experiments/MAG-013/study/design/3163_019_B.npz,2396412,2400256,55eaedea838bb3b2f93dc090355c02ea033208be962f6077ac638149de1bdedc,staging,exact copy of experiments/MAG-013/study/design/3163_019_B.npz
+14,clean-review/experiments/MAG-013/study/design/3163_019_C.npz,2389567,2392064,39703240911547f1e11de17eb69f8208aad679c5b8deae443de7728396e15dd7,staging,exact copy of experiments/MAG-013/study/design/3163_019_C.npz
+14,clean-review/experiments/MAG-013/study/design/3163_037_local.npz,2087643,2088960,da87d7d5c7d58df67fea7d17ed45935db6af40dc4560aaa8332584b915050cef,staging,exact copy of experiments/MAG-013/study/design/3163_037_local.npz
+14,clean-review/experiments/MAG-013/study/design/3163_037_scope.npz,1773080,1773568,0e4fdc0e2ffe1a95c42b67c3045ce749756a090972ca163837ed9ffcf5af056f,staging,exact copy of experiments/MAG-013/study/design/3163_037_scope.npz
+14,clean-review/experiments/MAG-013/study/plans/3163_019_A.npz,18183,20480,d01f1e05069f2878947ffe7e6e260dceaf791785595c6bebaefbeacb7332de68,staging,exact copy of experiments/MAG-013/study/plans/3163_019_A.npz
+14,clean-review/experiments/MAG-013/study/plans/3163_019_A_next.npz,18196,20480,a974589537db9bf68eedde90c9b0b8fb8fe139430dbd946a64793e2d3408780c,staging,exact copy of experiments/MAG-013/study/plans/3163_019_A_next.npz
+14,clean-review/experiments/MAG-013/study/plans/3163_019_B.npz,18185,20480,16ce1f86ba814222135aa7e4c96deaee24ab4a3d065736170ce8593e2b2a45f2,staging,exact copy of experiments/MAG-013/study/plans/3163_019_B.npz
+14,clean-review/experiments/MAG-013/study/plans/3163_019_C.npz,18320,20480,c42c00347cdfec11096bd280c52b18ac666449468262e2417ab7ff4f8177710a,staging,exact copy of experiments/MAG-013/study/plans/3163_019_C.npz
+14,clean-review/experiments/MAG-013/study/plans/3163_037_local.npz,18483,20480,981fdc01b90b9fa91535a9b0c06f33cb4c40b0f2a87180b7e1b7863c4af98093,staging,exact copy of experiments/MAG-013/study/plans/3163_037_local.npz
+14,clean-review/experiments/MAG-013/study/plans/3163_037_scope.npz,14935,16384,4250985e7413a53f1254602ceea4893ee3a67f100f621d5a67fdcab03c9cfd71,staging,exact copy of experiments/MAG-013/study/plans/3163_037_scope.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019.npz,3033661,3035136,2ef4ae96af18f5a3776caff46825db70c995fe178ac66ed5b7a92cfd5512b0d1,staging,exact copy of experiments/MAG-013/study/tracks/3163_019.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019_A.npz,3048653,3051520,900501d8a6c226bb1eff0963ee692d6e1ea2a60606949e785a7b29ed57cfdb5a,staging,exact copy of experiments/MAG-013/study/tracks/3163_019_A.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019_A_fdM.npz,3048744,3051520,239397b7db58598c0727652d86f6ec75b284d4e45a089e229cb590c326fc7a69,staging,exact copy of experiments/MAG-013/study/tracks/3163_019_A_fdM.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019_A_fdP.npz,3048936,3051520,f03ffffb5c85acbd7e1b22bae42923f078be65eb5783b65d9afbdd3ff788ce18,staging,exact copy of experiments/MAG-013/study/tracks/3163_019_A_fdP.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019_A_next.npz,3005496,3006464,3c6ca3fb134168ec6638567903cc42f7bff8cba7601c374b7746fb7d65077c95,staging,exact copy of experiments/MAG-013/study/tracks/3163_019_A_next.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019_B.npz,3039727,3043328,31102029f94a604749a0c46ff288834b605477ee1a3d7e8e094b1299fc8d99eb,staging,exact copy of experiments/MAG-013/study/tracks/3163_019_B.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019_C.npz,3034089,3035136,7ed31a40650040b554a0467f0f66daa8fd39d298395f8ca630f7995fbecac20d,staging,exact copy of experiments/MAG-013/study/tracks/3163_019_C.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019_fdM.npz,3033550,3035136,1aef80c7b2a0d6e8dc54d1dd4100db9c66e2ee844c05d86583c93bddaa04999a,staging,exact copy of experiments/MAG-013/study/tracks/3163_019_fdM.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_019_fdP.npz,3033612,3035136,0e412757ad78001d4c7abc07051aa63991e9f3f5944216c4c306476019d5a1d7,staging,exact copy of experiments/MAG-013/study/tracks/3163_019_fdP.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_037.npz,3260613,3264512,5f8564465ca395785266312a39ea813abbc67363a359c801bbf232146e355fa5,staging,exact copy of experiments/MAG-013/study/tracks/3163_037.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_037_fdM.npz,3261153,3264512,d964d1e53354f9d4e18e7016c9f9812ca550eca64d1a22cc5b312fc75325ed0c,staging,exact copy of experiments/MAG-013/study/tracks/3163_037_fdM.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_037_fdP.npz,3261328,3264512,f99ae6b082fa861ce1a382a4a2aded6924947d948127da13e13cc30d02c4cbb6,staging,exact copy of experiments/MAG-013/study/tracks/3163_037_fdP.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_037_local.npz,3286170,3289088,b3aea04ca91b37184b1e4973546b688b82e463c68c435b76e79c5c24f4f7cba8,staging,exact copy of experiments/MAG-013/study/tracks/3163_037_local.npz
+14,clean-review/experiments/MAG-013/study/tracks/3163_037_scope.npz,3290722,3293184,bb014f95138caafcf836306c4fc9604fc330d1db7d501a3ad00315b931f4febc,staging,exact copy of experiments/MAG-013/study/tracks/3163_037_scope.npz
+14,clean-review/experiments/MAG-014/figures/discovery.png,159342,159744,6100e21ab65b01f634b8bf3ff38aa75a36f6c6b29f3feb6aa61cbde398560370,staging,exact copy of experiments/MAG-014/figures/discovery.png
+14,clean-review/experiments/MAG-014/figures/transfer.png,286642,286720,42d201fed402291d04b1c4d9235c2c584077ee4010663a1aedf64346a467082d,staging,exact copy of experiments/MAG-014/figures/transfer.png
+14,clean-review/experiments/MAG-014/next_start/B1_projected/material.npz,3379593,3383296,c31ffa365fa370d278d71de3670004f47da22ea63c23ea31154f4d3097945b60,staging,exact copy of experiments/MAG-014/next_start/B1_projected/material.npz
+14,clean-review/experiments/MAG-014/next_start/D_M2/material.npz,3371453,3375104,bfcce26fa5a135a725efd216731ea250a08826d98763304470497bcb9ea3741a,staging,exact copy of experiments/MAG-014/next_start/D_M2/material.npz
+14,clean-review/experiments/MAG-014/next_start/D_M3/material.npz,3374463,3375104,ebb235f7ffe547d04990c0f454cebb07da077ae8fd0cd291184208e545448179,staging,exact copy of experiments/MAG-014/next_start/D_M3/material.npz
+14,clean-review/experiments/MAG-014/study/comsol/pilot.npz,8515,12288,df760eaaf8dd03ca9fc98f13f7e4172d80194c87bb35622a513d70dfd3574c25,staging,exact copy of experiments/MAG-014/study/comsol/pilot.npz
+14,clean-review/experiments/MAG-014/study/design/B1_raw.npz,2508354,2510848,1375ee8e7029651a2556870aa283b1bfd07f03673824cc3065ddb6625ea1d5b6,staging,exact copy of experiments/MAG-014/study/design/B1_raw.npz
+14,clean-review/experiments/MAG-014/study/design/B1_tangent.npz,2508329,2510848,2e2b9b5e6d12be33f90087c857b1e222918ef98c942bb8ac100865c853b133b5,staging,exact copy of experiments/MAG-014/study/design/B1_tangent.npz
+14,clean-review/experiments/MAG-014/study/discovery/3163_019.npz,33120,36864,a4ab7c5a6613b7d619e0200ac158eda22b5b2f3aa0a320f737af178e317b91e7,staging,exact copy of experiments/MAG-014/study/discovery/3163_019.npz
+14,clean-review/experiments/MAG-014/study/discovery/3163_019_A.npz,33185,36864,6c1f680df28d8ea4a99f3f9208c30a937ad1049d3e9e18829e3fc5ef6defa6ef,staging,exact copy of experiments/MAG-014/study/discovery/3163_019_A.npz
+14,clean-review/experiments/MAG-014/study/discovery/3163_019_A_graded.npz,19754,20480,d3e39b87b71aae2cbb1c469d0666bd897053f8dbe2c68ba3e56369bd54c23d59,staging,exact copy of experiments/MAG-014/study/discovery/3163_019_A_graded.npz
+14,clean-review/experiments/MAG-014/study/discovery/3163_019_graded.npz,19732,20480,468717f250882ff2f137dbba27ab71d964c9b11e546bd7d8b12d25ad18246bd7,staging,exact copy of experiments/MAG-014/study/discovery/3163_019_graded.npz
+14,clean-review/experiments/MAG-014/study/discovery/3163_037.npz,36851,36864,38642ed3563ab2a146cbb420566c28cbd2bdfd31ca7092bb10c4198734b61113,staging,exact copy of experiments/MAG-014/study/discovery/3163_037.npz
+14,clean-review/experiments/MAG-014/study/discovery/3163_037_graded.npz,20233,20480,6720d56f9072881f37a644f5687e05bbf971027bac0d5cbf6e4d4b4d81baac6c,staging,exact copy of experiments/MAG-014/study/discovery/3163_037_graded.npz
+14,clean-review/experiments/MAG-014/study/discovery/model.npz,2867,4096,7954c49b9f481ae36fe04cc8632409670fcbb7385a76d0553388ff1862758f00,staging,exact copy of experiments/MAG-014/study/discovery/model.npz
+14,clean-review/experiments/MAG-014/study/discovery/series.npz,9001,12288,f8538a61c42b2939f436e5889216af0b9088aa03c02102fbac07b26a846384c8,staging,exact copy of experiments/MAG-014/study/discovery/series.npz
+14,clean-review/experiments/MAG-014/study/discovery/source_label.npz,4090,4096,4b2a908f376da84154f0e13d66fd059e3d744cd8f182137847f812527ef0d4bd,staging,exact copy of experiments/MAG-014/study/discovery/source_label.npz
+14,clean-review/experiments/MAG-014/study/features.csv,924,4096,f960de525142eb1433a444d44051cfac10364fe4170bf2f97ec8b2a74d80b3f1,staging,exact copy of experiments/MAG-014/study/features.csv
+14,clean-review/experiments/MAG-014/study/geometry_pair.csv,2672,4096,c6c1b2e946820244c4c6f894afcef5e95669568d284110143bf0755276b0d012,staging,exact copy of experiments/MAG-014/study/geometry_pair.csv
+14,clean-review/experiments/MAG-014/study/localization.csv,347,352,44b3411459b387a966cbdd5c12e87cf61744b03d485d6138381a71abb7afa7b3,staging,exact copy of experiments/MAG-014/study/localization.csv
+14,clean-review/experiments/MAG-014/study/plans/B1_projected.npz,17174,20480,5e78ffedf28161f8bedf121822524f51207b88fdf532b9cbceedb42f056923ea,staging,exact copy of experiments/MAG-014/study/plans/B1_projected.npz
+14,clean-review/experiments/MAG-014/study/plans/B1_raw.npz,17390,20480,fce44fafaea065d935d34c014f0f80b5a773658c89ad74b6cd2d79e8ba408ddc,staging,exact copy of experiments/MAG-014/study/plans/B1_raw.npz
+14,clean-review/experiments/MAG-014/study/plans/B1_tangent.npz,17407,20480,5e87790e0b9776bb0d2b814c8f52182c6d6dde4d85a013d58e7fab4ea9f6fb0d,staging,exact copy of experiments/MAG-014/study/plans/B1_tangent.npz
+14,clean-review/experiments/MAG-014/study/plans/D_M2.npz,3779,4096,d211f13cac8ef4862f3c11031f20a74886807fcc62ddba3d0c83f1148acc7799,staging,exact copy of experiments/MAG-014/study/plans/D_M2.npz
+14,clean-review/experiments/MAG-014/study/plans/D_M3.npz,4102,8192,90204b340acb596b426addb9cbcb21af9a7dd9c258a6480ab78fca82cf477207,staging,exact copy of experiments/MAG-014/study/plans/D_M3.npz
+14,clean-review/experiments/MAG-014/study/reactions.csv,4913,8192,c58650cc22982735dde0019deac16118175c515558c5b3fb4d67405df4e5d8b3,staging,exact copy of experiments/MAG-014/study/reactions.csv
+14,clean-review/experiments/MAG-014/study/regions.csv,873,4096,3b4786e6da2cdd5d09f8bffff03326eb08351400df35d78d46fc769e825163c3,staging,exact copy of experiments/MAG-014/study/regions.csv
+14,clean-review/experiments/MAG-014/study/screen.csv,1128,4096,74f00d352e02891bde4555f6c395b60e77d59cd9e52e42bfd5835e00ae64b992,staging,exact copy of experiments/MAG-014/study/screen.csv
+14,clean-review/experiments/MAG-014/study/stations.csv,887,4096,636f1fa1c510ed04a3aa25c7b72de3b401ed40f6d061e086196c6a097900fb0b,staging,exact copy of experiments/MAG-014/study/stations.csv
+14,clean-review/experiments/MAG-014/study/tracks/B1_projected.npz,3038145,3039232,9ba2ddea8f81b92104975f2e0e5cac2afad9334b11c2698040e50f056204caf2,staging,exact copy of experiments/MAG-014/study/tracks/B1_projected.npz
+14,clean-review/experiments/MAG-014/study/tracks/B1_raw.npz,3059884,3063808,b64deb30e9c06cb3a4d91a04e64ae152a374ede75b2d2bcd8c6408fbcede2bbb,staging,exact copy of experiments/MAG-014/study/tracks/B1_raw.npz
+14,clean-review/experiments/MAG-014/study/tracks/D_M2.npz,3059695,3059712,36facfe86b3e14294a6ae36e99c56ea9acf93f03ca613c3d9e782340bcf4b639,staging,exact copy of experiments/MAG-014/study/tracks/D_M2.npz
+14,clean-review/experiments/MAG-014/study/tracks/D_M3.npz,3054416,3055616,545bf026ab2efda816842a562ca21f3ec50d34f47f640ab5cf75c4fbb57b56eb,staging,exact copy of experiments/MAG-014/study/tracks/D_M3.npz
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/adjoint.elastic_vjp-9.py313.1.nbc,249110,249856,c8ebd8b300e989d302c1c9616159cde50316708702335facb1cd3cd3e6e068ed,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/adjoint.elastic_vjp-9.py313.nbi,2324,4096,d66e7ed069905f308662f90b753b19e99b1d2a57a4ee7b311fb3b52ed4e1a325,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/adjoint.omega_vjp-83.py313.1.nbc,248486,249856,0c73419897ea431ac2b608b91ac1983ed2194736ae92e855408c00cc66c536de,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/adjoint.omega_vjp-83.py313.nbi,1587,4096,ee5db5615157e7e363e43e830e41a6446a16186a71022a16072c0bac00421578,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/adjoint.reverse_chunk-132.py313.1.nbc,1049779,1052672,266a67528f4163f09f9c3d3e94bc53f3934ac846f769a3a4fec21a84b7ff68fe,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/adjoint.reverse_chunk-132.py313.nbi,2669,4096,2e4a9bcdd4ec6563ef1999ceef81985b5ee3a481dc6e36716cb2a458fbcf299e,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/adjoint.rigid_vjp-89.py313.1.nbc,771130,774144,f65f07edccdb5539fe1be4f137b49d76e53a2be066dad83e03d286fca343029a,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/adjoint.rigid_vjp-89.py313.nbi,1655,4096,1f9ed6edc7c221072a04961c304d31f79f9f09d01126cd5db0c6979ca8af4dc0,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/measure.reactions-22.py313.1.nbc,363332,364544,dd8d9248c620179050174a5365e532094c1196fef7fe59e03e59947062c8bfd7,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/measure.reactions-22.py313.nbi,2377,4096,999cac5dc500a35795acd0ccefbf3c201deeaa39b7ff991d56794a310da58963,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.bonds-130.py313.1.nbc,195287,196608,6b67e0eeee98e918089b9c267ab88dfa6048d016afb235ff32caf5d54fd4d10c,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.bonds-130.py313.nbi,1638,4096,142e6c77f6fed36efcf6bff5342fa2f44809db16ae8dd5c44f33adfa0e5f5fc6,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.cayley-113.py313.1.nbc,114173,114688,e6a8edc6ccd62c200eef5834e133e1510806ee191852709c8764a2318de0002a,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.cayley-113.py313.nbi,1520,4096,e6e279f35b89a84ce5d9671095b95a8dc42082c9d077790941c2952e9d1b3855,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.elastic-63.py313.1.nbc,128495,131072,932b93a13f6f846dd62f7262e8556ca3a2ea3e4c100fe64ee25bdfb3f2e39d8a,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.elastic-63.py313.nbi,1718,4096,1fc88ccce266fc7f170dadb9f55214ed043078f7c5ee714168f0b3f09f504c88,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.forward_step-178.py313.1.nbc,514114,516096,f539d5bf4ff118de0940c00a49956c6e2a969f5fa5f78fd3d29d156506959988,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.forward_step-178.py313.nbi,2333,4096,19554f3c7447bea345a190a68e7bfd14babe864f6b9a03ce5afd4d857177953a,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.loads-26.py313.1.nbc,31128,32768,07854b6eb4b3b03f02bf8ea95873fe4ce7f5ef7c2351d02f6311e95260564523,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.loads-26.py313.nbi,1412,4096,6f7a65d26248b112a5ba3d59a1e9b951d0781bf4e584bc3713f03ce4e71048ac,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.normal_impulse-151.py313.1.nbc,27169,28672,969fe5c0a63f21f4fe195a14f282350f6e1ef5fd6d3b9a04ca6137efdbc05eb4,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.normal_impulse-151.py313.nbi,1414,4096,61951eb81a7c33d791532ed2c2e07c2cbddc6cba5a7199a188af2ad90816debd,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.omega-118.py313.1.nbc,80318,81920,c76ee50ab3dd703ce01198f15dbf23702780456ef9307205cfcebdaca051850f,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.omega-118.py313.nbi,1583,4096,d1c865e31c9d094ef4b1e689bc86df0090625126de85a645de59cf1f1d3abd7e,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.roll-213.py313.1.nbc,507866,507904,0069872772d9763c9d4e5f46ef45637a0a2dedd06743ae632d53944f532e43f2,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/mechanics.roll-213.py313.nbi,2419,4096,bff75856ebc81ffd3a1e13e6c783e1c362a08e3ac8bfb1c011345a5388e8f027,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/solid.simplex-8.py313.1.nbc,68572,69632,c0f274890bb5b7a5cb4a879695bb502ec5f1b8d08a0186b1f82c7fe28b99e3d8,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/solid.simplex-8.py313.nbi,1515,4096,904ab72422c2f0559e507047278502c92a389ca5dd4046e3b81669a893013b09,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/solid.volume-51.py313.1.nbc,50152,53248,b22cce677d0c4888fe9e35293595e8a232872afe47389e7d9e2041dd69992a8a,jit,Numba rebuild on import and first call
+14,jit/MAG-014_7835ab692f5574cd8c43299ff5be80c166fe441a/solid.volume-51.py313.nbi,1638,4096,31e8871a9f90191a6da5f444cc553997c226cf6569db11e22c2769544a3c9435,jit,Numba rebuild on import and first call
+15,R1_battery/Robot15.class,1829527,1830912,c64094c94c62db1e4901ebbb61a4a255d2b3202149b0f17c65bf7f83b514336d,class,comsolcompile on exact source 9c4eb6f50f9173ce158f83acb03e6dd25910dda56adb6d5e8e914db117e377a9
+15,R1_battery/Robot15.java,1819345,1822720,9c4eb6f50f9173ce158f83acb03e6dd25910dda56adb6d5e8e914db117e377a9,java,native.native_source checked vs study/runs/R1_battery.json
+15,R1_battery/native.npz,4339700,4341760,c4694715946cb7f3ba313125ad0421d693fdd2c0347a5189f1eeb1fecae64b97,native,study/tracks/R1_battery.npz data and nm byte-equal
+15,R1_battery_mesh.npz,827776,831488,bf02000f0234e4d20f0f7444da73b7a142c225fa012bdd5adbbe2a4d7acd760c,mesh,mapping.mesh + study/imports/R1_battery.json table hash
+15,R1_cores/Robot15.class,1828826,1830912,0382197d23a6e137051b74b64cef223f7a3dead6899ec6532223697e3f22e0c6,class,comsolcompile on exact source 445170a78f95b57adb8d3d941ef1d2052436d69ca95a64f5cd772de9364bb719
+15,R1_cores/Robot15.java,1818644,1822720,445170a78f95b57adb8d3d941ef1d2052436d69ca95a64f5cd772de9364bb719,java,native.native_source checked vs study/runs/R1_cores.json
+15,R1_cores/native.npz,4338308,4341760,df904ed18e4c0d62b4b79741d05ac6f998f2d440a8a5968f569005dda7beb1f2,native,study/tracks/R1_cores.npz data and nm byte-equal
+15,R1_cores_mesh.npz,901998,905216,22fc2602e1ab60f887a6f7e1081d56a8b82446373affffbf82608655d2617b18,mesh,mapping.mesh + study/imports/R1_cores.json table hash
+15,R1_free/Robot15.class,1828804,1830912,1cd21b0f1352cbe4a56d1b381027dcec8232bd8b220370f26a09763c64f4fc56,class,comsolcompile on exact source 9aed9f01aa4b0e463edb3d8b5716da71eef8dfd011d569fe22e317ffce874cc9
+15,R1_free/Robot15.java,1818622,1818624,9aed9f01aa4b0e463edb3d8b5716da71eef8dfd011d569fe22e317ffce874cc9,java,native.native_source checked vs study/runs/R1_free.json
+15,R1_free/native.npz,4338250,4341760,37aafece95f92fe09e5ca379567b42295fc7ba4ce026e84f6734e8d36584ed28,native,study/tracks/R1_free.npz data and nm byte-equal
+15,R1_free_mesh.npz,989938,991232,29a70d49559ad9a3fb72df041c6b4e89657913d4e786f4fe0a8f5d90daa7f211,mesh,mapping.mesh + study/imports/R1_free.json table hash
+15,R1_pcb/Robot15.class,1835008,1835008,cbdf2c2f091d196e0e1a89100303bdef61f1052680eb541597b3b69090854592,class,comsolcompile on exact source 65dc1572c070cda8937ded57091de3b4e5597f4d15838f18c224766bec8d42b1
+15,R1_pcb/Robot15.java,1824826,1826816,65dc1572c070cda8937ded57091de3b4e5597f4d15838f18c224766bec8d42b1,java,native.native_source checked vs study/runs/R1_pcb.json
+15,R1_pcb/native.npz,4339278,4341760,31f019c78d764380b785eaf5b93c31cbe613f3c7d6b85e8fedbd7b3b8449c85a,native,study/tracks/R1_pcb.npz data and nm byte-equal
+15,R1_pcb_mesh.npz,828195,831488,9c11838c2f9f2e2e278125956c9ab18463674d3be83f505526c39e9c42512261,mesh,mapping.mesh + study/imports/R1_pcb.json table hash
+15,R1_reverse/Robot15.class,1829566,1830912,533e51f9680b799c4eee2c5e55e8bf99c7a034e6be08e9258c45e4578ed23425,class,comsolcompile on exact source 25752ac226c57aa052701477852f9cfd157b47b5958544750db8080912c476e9
+15,R1_reverse/Robot15.java,1819384,1822720,25752ac226c57aa052701477852f9cfd157b47b5958544750db8080912c476e9,java,native.native_source checked vs study/runs/R1_reverse.json
+15,R1_reverse/native.npz,4340266,4341760,94efcae7280bb326b1125729463a1db218f91dbb4cd78a3726dcbfdc007ca26f,native,study/tracks/R1_reverse.npz data and nm byte-equal
+15,R1_reverse_mesh.npz,828650,831488,b44bb414ad53e122f85a5be27d656bacbfec75c4183b63bdd49968b25508bb49,mesh,mapping.mesh + study/imports/R1_reverse.json table hash
+15,R1_shell/Robot15.class,1834743,1835008,a5e1b2fe3d1ddaecb74dc135c8017eeaeece2f24ecc98fb252fb79a69f760f8e,class,comsolcompile on exact source ecaadc692c769d910d7d0e9bb53ed74afcc192aabdfb034763f5a9a67862d381
+15,R1_shell/Robot15.java,1824561,1826816,ecaadc692c769d910d7d0e9bb53ed74afcc192aabdfb034763f5a9a67862d381,java,native.native_source checked vs study/runs/R1_shell.json
+15,R1_shell/native.npz,4341507,4341760,4b88d5b2e92047642c144afa5e45fd071e26b87696216deb5403fd8f6a1f0be0,native,study/tracks/R1_shell.npz data and nm byte-equal
+15,R1_shell_mesh.npz,957841,958464,9671c05cf8469b99540cfe4e3a877691f246fe61e50f39c478660527d3eb841e,mesh,mapping.mesh + study/imports/R1_shell.json table hash
+15,R2_battery/Robot15.class,1828807,1830912,a47738c10992f0ef6c380d6d0ad27703e5b04340947f6aa215da88b65236cd1b,class,comsolcompile on exact source c9e9f19494d513852d46779b48e5c4750be7bbf2dc2e91e88d63fdab1dc41bf7
+15,R2_battery/Robot15.java,1818625,1822720,c9e9f19494d513852d46779b48e5c4750be7bbf2dc2e91e88d63fdab1dc41bf7,java,native.native_source checked vs study/runs/R2_battery.json
+15,R2_battery/native.npz,4338046,4341760,6c7a70a93b3952f6c97f6747d6bd1339d51073d09fbc84f74b85fcd9ff01dede,native,study/tracks/R2_battery.npz data and nm byte-equal
+15,R2_battery_mesh.npz,989513,991232,a8577ed2203522632d453a53e2f29a9f896a14e5440334b0bc3452b6b51e92e8,mesh,mapping.mesh + study/imports/R2_battery.json table hash
+15,R2_cores/Robot15.class,1828897,1830912,5eb9319f8445d3dfbce63f6454b5ecf2b6f1dba6715e087ea5a9f70092c8cdf4,class,comsolcompile on exact source 2435b084fc86c1c7d01c0523caa5846684dea888df08b523f062fa1ba0e05cd6
+15,R2_cores/Robot15.java,1818715,1822720,2435b084fc86c1c7d01c0523caa5846684dea888df08b523f062fa1ba0e05cd6,java,native.native_source checked vs study/runs/R2_cores.json
+15,R2_cores/native.npz,4337902,4341760,f24363c03cb0049b26f3682f803d7c5742fa3d506ed3757a0fb263971a3e3072,native,study/tracks/R2_cores.npz data and nm byte-equal
+15,R2_cores_mesh.npz,990078,991232,caa5bfb6a35c5d8759be61571863664a3217a10d5cd9f89f931d9346a94f185d,mesh,mapping.mesh + study/imports/R2_cores.json table hash
+15,R2_corrected/Robot15.class,1828903,1830912,c41f00701dc13675bd7222f21e659d028667a8a341a95b0267f7b31708064c50,class,comsolcompile on exact source 28dc8513bbb1dc9a5582e01cc1fbd937256227b6f518854febea06c2eab89883
+15,R2_corrected/Robot15.java,1818721,1822720,28dc8513bbb1dc9a5582e01cc1fbd937256227b6f518854febea06c2eab89883,java,native.native_source checked vs study/runs/R2_corrected.json
+15,R2_corrected/native.npz,4337434,4337664,8c00b698d4caa7f0b4785bb9977c714ac657f2d83b481941a5708207da01bc7f,native,study/tracks/R2_corrected.npz data and nm byte-equal
+15,R2_corrected_mesh.npz,991848,995328,8eba9733100287961924e95edb8f91c14376968473c460b7ac515c683289b59c,mesh,mapping.mesh + study/imports/R2_corrected.json table hash
+15,R2_pcb/Robot15.class,1828744,1830912,a1db1720e2c66c044f5f10b55dedc6d5ea6a85857c90998a1e27091635939976,class,comsolcompile on exact source 790700a6fb6c59e0f73e3472ac02348c30dff572b3f5d44ff2bbd5babe4dc4fb
+15,R2_pcb/Robot15.java,1818562,1818624,790700a6fb6c59e0f73e3472ac02348c30dff572b3f5d44ff2bbd5babe4dc4fb,java,native.native_source checked vs study/runs/R2_pcb.json
+15,R2_pcb/native.npz,4337647,4337664,517cbe1604f80ef5cf48123d719254287b6793d7b11c5ec757a917d5ec41bfc5,native,study/tracks/R2_pcb.npz data and nm byte-equal
+15,R2_pcb_mesh.npz,989799,991232,32c3e8a770fd6e4c474aca196e9569bf1991150165392a85310767b443183183,mesh,mapping.mesh + study/imports/R2_pcb.json table hash
+15,R2_shell/Robot15.class,1828723,1830912,d1317f0e21278fd23c3513af34b68f5ffb27bbffe42bbfa8e692725be1c37d43,class,comsolcompile on exact source 22f3429f779f688b1286ef1358f30613cd0b7e6bcf17a89e7348d15b23f13795
+15,R2_shell/Robot15.java,1818541,1818624,22f3429f779f688b1286ef1358f30613cd0b7e6bcf17a89e7348d15b23f13795,java,native.native_source checked vs study/runs/R2_shell.json
+15,R2_shell/native.npz,4339998,4341760,afc7d7d5d38da84b7ac446d89bd9b24a4a0ece905c6ba3c3006430536765b6f4,native,study/tracks/R2_shell.npz data and nm byte-equal
+15,R2_shell_mesh.npz,996176,999424,c425da886b96d9d5f4ffb5e0f3c479c7e9eea6f8af608a6a85e599adc7d97d73,mesh,mapping.mesh + study/imports/R2_shell.json table hash
+15,S00_mesh.npz,828292,831488,f76a6f52dd69103df45c8384d867bbbabf46c4ebb8a840fef6a9afa000de8da3,mesh,mapping.mesh + study/imports/S00.json table hash
+15,baseline/Robot15.class,1829554,1830912,ea163da6e855d899723c6e24de1bf012b7362bd9a8e251108952c1e4ab6f070b,class,comsolcompile on exact source 9b78d3e3131c91cec29c90c43d33043375b7216284e45894bd50c4b12c8af45b
+15,baseline/Robot15.java,1819372,1822720,9b78d3e3131c91cec29c90c43d33043375b7216284e45894bd50c4b12c8af45b,java,native.native_source checked vs study/runs/baseline.json
+15,baseline/native.npz,4340144,4341760,f0eb76f24be07667ebfbc917fd3eb1cbda92d870d5bb0beaf13cc2797c741177,native,study/tracks/baseline.npz data and nm byte-equal
+15,control_test_mesh.npz,993355,995328,6c4c2ef6b4585739eec8776a8364f00fb277435e46083ed743ea6dc3269b3a8e,mesh,mapping.mesh + study/imports/control_test.json table hash
+15,impact/Robot15.class,1829554,1830912,6ae44b630e04679055996c949e54912af6672848557e889fb372b59257102bb2,class,comsolcompile on exact source 4342d3d4396bc3cf3dcf8e3cdad5d64fd5a2b2868244cb5c9cd4fc63bd20f6c3
+15,impact/Robot15.java,1819372,1822720,4342d3d4396bc3cf3dcf8e3cdad5d64fd5a2b2868244cb5c9cd4fc63bd20f6c3,java,native.native_source checked vs study/runs/impact.json
+15,impact/native.npz,252845,253952,c907bd7c1f434f94756138ce8d1c1a53a9ddbd2c4e4b78ab3f6680c6a346da21,native,study/tracks/impact.npz data and nm byte-equal
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.bonds-130.py313.1.nbc,195277,196608,fc8fea6ac8084cfbfb88c2646d9dce7f826bf52c75d58f88b21deef236d3f7e4,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.bonds-130.py313.nbi,1638,4096,517ad457150a69472160dc79dc6b8acb6880188cb6a2cf57081e6161a0a1ff31,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.cayley-113.py313.1.nbc,114052,114688,c6752528e0162184d3be7516a50405b0cc1bd98909fbca404da71670ac99c453,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.cayley-113.py313.nbi,1520,4096,eba016cc6903c0194c37136248f83cf1ccb453a910abfa4336063f85d1c9fdc4,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.elastic-63.py313.1.nbc,128480,131072,5fcea9b86be5c9e1cc907748ad56e6a8b11acde05ec057b2f7dbc186ee96f4e3,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.elastic-63.py313.nbi,1718,4096,290798336e44728d11eae6b00d2b0df3dd3a74e49f40465d3cc24f5c676fdad1,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.forward_step-178.py313.1.nbc,513957,516096,5d83812ee688edf2607283a176649d473a7be1c21e681a55401380d83ca4a90c,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.forward_step-178.py313.nbi,2333,4096,6d372919e9f16ccab349ab28ce0afb6fc88b6b7847cab1c76c32b943123a9862,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.loads-26.py313.1.nbc,31094,32768,9b1cea1b8ae0d5d7fa2c4dac20d8a919884e58cb538458166d6e1309c24107c7,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.loads-26.py313.nbi,1412,4096,b1ceb397af2e198e4821030ced0a9d7413bb8eae68a64af16654fd455dbcc05d,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.normal_impulse-151.py313.1.nbc,27160,28672,a71da2f9bb799300bfcaa7e3507ee8c05c779f6ff61a4e2030c706b0d67d9d93,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.normal_impulse-151.py313.nbi,1414,4096,e5f4568008c2c5774135d7391a634f0aa6fc28c64f2495a1ac3e2dad38ddd263,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.omega-118.py313.1.nbc,80309,81920,2817c29081b899e7edbc4f78934281ab0b23cc5e9c824944430b0e8928220302,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.omega-118.py313.nbi,1583,4096,726e210c8e0dd0d30f9cae0b0832a5c2723830817cbdef58b0369201bc7830fa,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.roll-213.py313.1.nbc,507663,507904,dc4c7640fadcab0b3f4020a807923873d3212e9b5005fee6b11dd5e904b4604c,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/mechanics.roll-213.py313.nbi,2419,4096,ddda019e3bd1a8181ddd9d5b0d03a76715fb434e86ab22b445f42e465a9a3b0d,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/solid.simplex-8.py313.1.nbc,68563,69632,65b19915380760c2d7065204ecf0e3a3857436611df31a27ec46f2fb6dbbda66,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/solid.simplex-8.py313.nbi,1515,4096,8ffd62ee021a6fc7ed140d1c4062aed30ee246dd2d0fe9c7815274796e6ddd06,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/solid.volume-51.py313.1.nbc,50200,53248,53b2dca8a7599dc5bdea0a5ad899d0c5153d1341bb79bc0152bf286b7c212db6,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/solid.volume-51.py313.2.nbc,53024,53248,df2d04e3fbd35ecd208ebdac42c938d268fa8f744ea4f7452d6ed107e5576955,jit,Numba rebuild on import and first call
+15,jit/MAG-015_23986e1d2defbc524478d367c22a13a6ff2a87d7/solid.volume-51.py313.nbi,2778,4096,db99816b5390564fc188edc2dbd2d85c6dfdc5c0310cb3afeaac93125576a8bf,jit,Numba rebuild on import and first call
+15,offline-proof/figures/impact.png,170277,172032,ec4fe0b3140cffe5222fa78f6f45fb1613cfb282340a77aeacc55fe742c28d8a,staging,exact copy of experiments/MAG-015/figures/impact.png
+15,offline-proof/figures/landing.png,37671,40960,80d7bf605b6d98ed7778d917c6cd096760bb1fa9760fcfd5eb18344749dd96bd,staging,exact copy of experiments/MAG-015/figures/landing.png
+15,offline-proof/figures/preselect.png,157195,159744,ec97fea8c0dcffc67fb66cc5521499fdcfa4d8bb52cad3088d6377dd92b10fcf,staging,exact copy of experiments/MAG-015/figures/preselect.png
+15,offline-proof/figures/repair.png,52298,53248,79de089b847f6d72b40197b155de0cfa2c55e7157d9dacfecb54cec147186243,staging,exact copy of experiments/MAG-015/figures/repair.png
+15,offline-proof/figures/starters.png,83804,86016,a6999dc44468ed4b31eaf342e6d1a5e7fa721ca10ea3c555ab43b83423d6271a,staging,exact copy of experiments/MAG-015/figures/starters.png
+15,offline-proof/study.tar,36413440,36413440,44059fdd5d095b91167e7e2ef56d70ea2e840678745e4758ad9ba6a8f2131551,archive,105 members individually matched to retained files
+15,offline-proof/study/before_bridge.csv,4802,8192,e190a8540a8a67b21a56d56f909e21d8f5eb3f43c3c17d7675d2f5fbb40f808f,staging,exact copy of experiments/MAG-015/study/before_bridge.csv
+15,offline-proof/study/design/R1_battery.npz,2843137,2846720,5a8ae0dec875acdc58e0a2787d9a760fcf27546721df2789cf5140be76a1c4a7,staging,exact copy of experiments/MAG-015/study/design/R1_battery.npz
+15,offline-proof/study/design/R1_cores.npz,6662371,6664192,fe6965dc98c56efa17ec2ddfd0d20f4d1f92bf245043b34abdb4bbe84fc7748d,staging,exact copy of experiments/MAG-015/study/design/R1_cores.npz
+15,offline-proof/study/design/R1_pcb.npz,2843137,2846720,5a8ae0dec875acdc58e0a2787d9a760fcf27546721df2789cf5140be76a1c4a7,staging,exact copy of experiments/MAG-015/study/design/R1_pcb.npz
+15,offline-proof/study/design/R1_shell.npz,3452989,3457024,e2cb03851107d262a9c3590249d04fb8c0a7a3e920f3ba94ae90e4c210a7ff07,staging,exact copy of experiments/MAG-015/study/design/R1_shell.npz
+15,offline-proof/study/design/S00.npz,2843137,2846720,5a8ae0dec875acdc58e0a2787d9a760fcf27546721df2789cf5140be76a1c4a7,staging,exact copy of experiments/MAG-015/study/design/S00.npz
+15,offline-proof/study/design/S01.npz,2173401,2174976,1409fa646a26369fddcbe19a1c556ffb9ba67015631a22e2b345b7d9aa425867,staging,exact copy of experiments/MAG-015/study/design/S01.npz
+15,offline-proof/study/design/S02.npz,2867766,2871296,1dbd1bd859e1067a3a8aa3da3546ee2b5b6ef7829cc330b3e8156d8df872473f,staging,exact copy of experiments/MAG-015/study/design/S02.npz
+15,offline-proof/study/design/S03.npz,2204942,2207744,573609ba00e1f1cedd29ac3b3f36f6947743b004202f908c404b09296c04b796,staging,exact copy of experiments/MAG-015/study/design/S03.npz
+15,offline-proof/study/design/S05.npz,2161802,2162688,6ed10727980ed8790a1bb59af0550125fbf3dbdf7707324f0cae0fb4a8d61bb2,staging,exact copy of experiments/MAG-015/study/design/S05.npz
+15,offline-proof/study/design/control_test.npz,7176842,7180288,3654ecc88e965c6ced1cd851394d869db7d2cc8d57d3dd9d005e7f96e376fadd,staging,exact copy of experiments/MAG-015/study/design/control_test.npz
+15,offline-proof/study/generation.csv,4781,8192,48932a4d8531ee89fabf60dfd4b9ae046f72b385485d9f260a319c3137824266,staging,exact copy of experiments/MAG-015/study/generation.csv
+15,offline-proof/study/initial_islands.csv,4718,8192,722a7b6c0aaaf113453fc835e0d7e01ec7c119aede05c14af8b24c6bd5e60bae,staging,exact copy of experiments/MAG-015/study/initial_islands.csv
+15,offline-proof/study/lattice.npz,4461,8192,8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf,staging,exact copy of experiments/MAG-015/study/lattice.npz
+15,offline-proof/study/screen/S00.npz,9915,12288,3001769add5064022b408b83e6c10293c74319afd2bc400cea58a2d55a105045,staging,exact copy of experiments/MAG-015/study/screen/S00.npz
+15,offline-proof/study/screen/S01.npz,9991,12288,4d5d80e3fe8382514bcbc546f60222f01510bf597fd04d7753d97a3ad1d1fe33,staging,exact copy of experiments/MAG-015/study/screen/S01.npz
+15,offline-proof/study/screen/S02.npz,9879,12288,6cc068bb76b3216a48ed5a0fb3d591f2a877d57eaa34d9fe6a9d1de9254381c8,staging,exact copy of experiments/MAG-015/study/screen/S02.npz
+15,offline-proof/study/screen/S03.npz,9912,12288,7b6826b9d1492d5d80a55ab537a21263ef217ce229e2fda5872501a63596cd01,staging,exact copy of experiments/MAG-015/study/screen/S03.npz
+15,offline-proof/study/screen/S05.npz,9945,12288,042601a95f99e801abeec02d5cca7148f1b3ad1ec6fc8d0ee838c053451acf77,staging,exact copy of experiments/MAG-015/study/screen/S05.npz
+15,offline-proof/study/screening.csv,2025,4096,886122d6ad5371d37abcc902208ac96b2cda41f0700c5b2d2841ef28d2666fcc,staging,exact copy of experiments/MAG-015/study/screening.csv
+15,offline-proof/study/tracks/impact.npz,263242,266240,9124db33bd127a0f1f2c4aa1a6ea6eccf77e4eb6192b5ba657aaac05bc29db84,staging,exact copy of experiments/MAG-015/study/tracks/impact.npz
+15,sensitivity/Robot15.class,3529142,3530752,c5cb27545ca74c307e2740cbb48fdb6f33deb6c1dcef38f0f0e41f1a514fc333,class,comsolcompile on exact source bc8ae6b149b462096b1c8d4212bcf0219fc941e8461e419191b0b57e943efe50
+15,sensitivity/Robot15.java,3566249,3567616,bc8ae6b149b462096b1c8d4212bcf0219fc941e8461e419191b0b57e943efe50,java,native.native_source checked vs study/runs/sensitivity.json
+16,S00_mesh.npz,828292,831488,f76a6f52dd69103df45c8384d867bbbabf46c4ebb8a840fef6a9afa000de8da3,mesh,mapping.mesh + study/imports/S00.json table hash
+16,T4/native.npz,2053480,2056192,8de3115874787a63527c505e0b9c8a9ad69160ce06c24fef57a125fd64633a95,native,study/tracks/T4.npz data and nm byte-equal
+16,T8/native.npz,4342287,4345856,289b925320b9cb8f467afbb8f132a7ae6419015b384941c5726169e6b096f55b,native,study/tracks/T8.npz data and nm byte-equal
+16,cores_grid/native.npz,4344234,4345856,5f4e927942afa3a78b3996bee7bcd20cdf1b4ab1e9029f3cc71eb5c0cb26b4a4,native,study/tracks/cores_grid.npz data and nm byte-equal
+16,cores_minus/native.npz,4340945,4341760,02e6949ebdcba91ea7d1ad633810690b4a2c7fecca60c924742edc26193f8aa7,native,study/tracks/cores_minus.npz data and nm byte-equal
+16,cores_minus_mesh.npz,861716,864256,c0f2707eb71b605958a65d65005e45e1c5dd8aa70ae859a472cba6635eb5343f,mesh,mapping.mesh + study/imports/cores_minus.json table hash
+16,cores_plus/native.npz,4344529,4345856,53f390bd5dbbca68aae2821c1c4a1b625ee0c0869594561af585330f4e5cb571,native,study/tracks/cores_plus.npz data and nm byte-equal
+16,cores_plus_mesh.npz,857150,860160,ff9a881563c4d0bb4837d136cade2af9031c904612658191716bb865ec61bae9,mesh,mapping.mesh + study/imports/cores_plus.json table hash
+16,d09/native.npz,89294,90112,500414946af0228389f7f6b0859f0e4e4d5980e6d99a542b89ba50a495869c61,native,study/tracks/d09.npz data and nm byte-equal
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/figures.march-47.py313.1.nbc,73966,77824,e9075dc00e11483aff901c1684d07332e5320c1f55e083d494a06460a996b91b,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/figures.march-47.py313.nbi,1585,4096,b906c083d3d9f292de8d34777677e46d6bf463eff54b314bcc0153def43a720d,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/figures.point-35.py313.1.nbc,32017,32768,fd8dcb6abb73705f183fd71bcd38127a6c2a051f2d190d88bdee46be044649f3,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/figures.point-35.py313.nbi,1523,4096,6458667cb9d5b679a2611018315de7d1accac0188e4339f7e5376aa5740486ac,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/shape.derivative-6.py313.1.nbc,41124,45056,bdf8649a0fe47c045f952efd8cdcf3ce2434d23bb29c910507db1b530d5bf115,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/shape.derivative-6.py313.nbi,1518,4096,5d80ccfb5cd0671c3a0eeb3807e87e43d2fd134812ad10e56b4b06190c6e9457,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/solid.simplex-8.py313.1.nbc,68561,69632,7d1f5fa165b5a7bc89e6328c04f43c85ffd539a566a6cc60f15240a534c94331,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/solid.simplex-8.py313.nbi,1515,4096,8ffd62ee021a6fc7ed140d1c4062aed30ee246dd2d0fe9c7815274796e6ddd06,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/solid.volume-51.py313.1.nbc,50141,53248,958cda8e375ad45eda6fb8dde15f9b50f065c9b48cdfabec53dc47a39dd56872,jit,Numba rebuild on import and first call
+16,jit/MAG-016_01fb8954dc027cb89299d53ac8ef9ad6d49ec4d7/solid.volume-51.py313.nbi,1638,4096,6fb8a11f882e191d6c2a27d7068e4f886c2c22ed67fd17be38b39d0534fb74b1,jit,Numba rebuild on import and first call
+16,shell_minus/native.npz,4343181,4345856,243072f91d0d0a415b2e5cb816ae3aa941faec679a7bb120779e97d8cc750f8e,native,study/tracks/shell_minus.npz data and nm byte-equal
+16,shell_minus_mesh.npz,955708,958464,1542a01c2709cd4a6033d9aff5b713ad73e94bb2d1b88e30351bc6183617101f,mesh,mapping.mesh + study/imports/shell_minus.json table hash
+16,shell_plus/native.npz,4342567,4345856,a6a7cb81b2c40742d3de56d598b359e1d1c6da0cec7e1c20c4642c5eb48799c1,native,study/tracks/shell_plus.npz data and nm byte-equal
+16,shell_plus_mesh.npz,924316,925696,d571a6f49838c895192a4e2966ac3314975e1887419e0ddb7cd92d3573a301a6,mesh,mapping.mesh + study/imports/shell_plus.json table hash
+16,unit/local/S00_mesh.npz,828292,831488,f76a6f52dd69103df45c8384d867bbbabf46c4ebb8a840fef6a9afa000de8da3,synthetic,"smoke.py random test, seed 16001"
+16,unit/local/cores_minus_mesh.npz,866106,868352,4b762f3cc7a7ec39453b3d95e67a757e400ac73172a0e3b7dbc139d8a72ec8b6,synthetic,"smoke.py random test, seed 16001"
+16,unit/local/cores_plus_mesh.npz,863563,864256,fa67c33f0c1139807ee76a2c8b8acbd15e6f9d4ed8bf18b4ea522d05add62942,synthetic,"smoke.py random test, seed 16001"
+16,unit/local/joint_minus_mesh.npz,983117,987136,35c54a40cbc08207f5b8de96d34afb593ee4c47a4bab2742baf2a9d2f2524d4e,synthetic,"smoke.py random test, seed 16001"
+16,unit/local/joint_plus_mesh.npz,998781,999424,c3b9b36baaf007abd84221d874fc5a76dd0257d0e06df7632360ea0bb9dfe508,synthetic,"smoke.py random test, seed 16001"
+16,unit/local/shell_minus_mesh.npz,960058,962560,23dcd6bf747c0545319d3a343a6f9ac66ffa3f25667f7bb8064796ffa3ba98e6,synthetic,"smoke.py random test, seed 16001"
+16,unit/local/shell_plus_mesh.npz,981109,983040,1f1cfb402f531432655eb0aebe760d2083962aca058dd502a6bb7f12f5c75351,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/design/cores_minus.npz,3107365,3108864,d00dff541e949281b343682f1e588cea7b7770fa2dc37be1fb90a99d1e351052,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/design/cores_plus.npz,3106374,3108864,ba97691cc7a161dfcf09baad96a82bcb082fb67e0b50adca555f28a120123c86,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/design/joint_minus.npz,3487821,3489792,5a85e59430e3eff9af1ec153c4c38cb3e91e10f3b0c25891108ea39f70ca3f34,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/design/joint_plus.npz,3528276,3530752,ed8612876f148a1f8f6315f0ca30266e589d5205a253de235ef397e223ad8151,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/design/shell_minus.npz,3227985,3231744,791caf5976f7f19d7a1541014678dbe9bf9666ad701072d7a449eeddd977d667,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/design/shell_plus.npz,3269838,3272704,14d4e61abae3a92d194d0a958fe34fa51a5c2bc9763e5801cfb778e47a9e9271,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/gradient.npz,6523214,6524928,8edb32788e8a1bb7151dafe6effc516ef4f6abc732d1378f57bcccc50a2e4b5c,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/lattice.npz,4461,8192,8bc7e252769d329023247629325e2b77ae66a9d640eb497ea41dcdc9c2b3f2cf,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/surface/part0.npz,4573938,4575232,bfa4ec37f1843112eced8b111c191b94de518b2ee278dc7f1fa5570c21df7379,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/surface/part1.npz,1930729,1933312,777f46fccd7d12c97bc1dce5a04897e81284ff259e35821bfea5ffa9d1da107e,synthetic,"smoke.py random test, seed 16001"
+16,unit/study/surface/part2.npz,1409997,1413120,00c892bb852d24bda5a302942a225ef8423002d26b6430a0c5a873e65198dd7f,synthetic,"smoke.py random test, seed 16001"
+16C,T4/Robot16.class,1835407,1839104,43e8152dd94387d1748aab2211c30477e8ac84aaa061b0b58b9c94e614c29efe,class,comsolcompile on exact source 640dd944ddc242bd91085f088ef5c587722abdcd30f80246f5f9c06d92194e7f
+16C,T4/Robot16.java,1823062,1826816,640dd944ddc242bd91085f088ef5c587722abdcd30f80246f5f9c06d92194e7f,java,evidence.source checked vs study/runs/T4.json
+16C,T8/Robot16.class,1835407,1839104,3a7f69ec3c31ba2653b0a4945e978778dea64852248a47124a88ed2a04879e93,class,comsolcompile on exact source 22a28bbd1121168c6a55f181de8491ce87a87f4473d8fe112d95a87758fb9aa1
+16C,T8/Robot16.java,1823062,1826816,22a28bbd1121168c6a55f181de8491ce87a87f4473d8fe112d95a87758fb9aa1,java,evidence.source checked vs study/runs/T8.json
+16C,cores_grid/Robot16.class,1830621,1830912,7d56bdd8e10ff8c1453a27f80fea09a0d84d87211396f54da0181c4223d7e44b,class,comsolcompile on exact source af7a2420681a338a4882a4fdcee9b80de341ef26d37fd4b0d2c9713c9841ace8
+16C,cores_grid/Robot16.java,1820098,1822720,af7a2420681a338a4882a4fdcee9b80de341ef26d37fd4b0d2c9713c9841ace8,java,evidence.source checked vs study/runs/cores_grid.json
+16C,cores_minus/Robot16.class,1830245,1830912,c279e8da3d9ebe41d6aaea15b1e009b5bebce61f4ef84e3e424f86495a56d7cd,class,comsolcompile on exact source c140ba5f94aea1780d5fde11b17caaf1fef19aeb28e052fe73205fe63474fe8e
+16C,cores_minus/Robot16.java,1819722,1822720,c140ba5f94aea1780d5fde11b17caaf1fef19aeb28e052fe73205fe63474fe8e,java,evidence.source checked vs study/runs/cores_minus.json
+16C,cores_plus/Robot16.class,1830621,1830912,08f5a37f79fb9cfd58cdb80d8cb6f15e446d3409a7bcff096fba09ab114ec7cb,class,comsolcompile on exact source 9775d7043e3b50d759c51c8a2fa48fdf6e17042e1a0ca0d15ffbdebd6356da20
+16C,cores_plus/Robot16.java,1820098,1822720,9775d7043e3b50d759c51c8a2fa48fdf6e17042e1a0ca0d15ffbdebd6356da20,java,evidence.source checked vs study/runs/cores_plus.json
+16C,d01/Robot16.class,1831957,1835008,db4ab1ec58659ac1953b5e707d56b9c4679ee1d84d34fc4194f288c4ce0b52f2,class,comsolcompile on exact source 59ae2d5bb16e9a426181d619ce89167d12a57891a3f03bdf9d905b92a9c41fba
+16C,d01/Robot16.java,1820727,1822720,59ae2d5bb16e9a426181d619ce89167d12a57891a3f03bdf9d905b92a9c41fba,java,evidence.source checked vs study/runs/d01.json
+16C,d02/Robot16.class,1818683,1822720,86d9be369a6d791c57255f2a0c30ac47740ce818faa4c89e64191556f2ebd53c,class,comsolcompile on exact source bed7086d567c24b8f81c54cd5112c314cad42f2b90870bfef1206ae697549a32
+16C,d02/Robot16.java,1812579,1814528,bed7086d567c24b8f81c54cd5112c314cad42f2b90870bfef1206ae697549a32,java,evidence.source checked vs study/runs/d02.json
+16C,d03/Robot16.class,1831959,1835008,5dbe587051b7ce54ef1c4cb2ef62c2fe0c439ebb9d0027e49d10dba917b7a6c8,class,comsolcompile on exact source 075fb456162cfef5659def59d5a7f917fc780b66f82aeab282ebdff814c3194f
+16C,d03/Robot16.java,1820729,1822720,075fb456162cfef5659def59d5a7f917fc780b66f82aeab282ebdff814c3194f,java,evidence.source checked vs study/runs/d03.json
+16C,d04/Robot16.class,1833608,1835008,1d84b4fbbdcae5dd8ee4400ac099c5ecc81209d36c15882446a5e2995b28b4b3,class,comsolcompile on exact source 09ca3c730dcca886406187ad78ce0ff483d43d0ad0b0a8d3f77290ee9546d433
+16C,d04/Robot16.java,1821734,1822720,09ca3c730dcca886406187ad78ce0ff483d43d0ad0b0a8d3f77290ee9546d433,java,evidence.source checked vs study/runs/d04.json
+16C,d05/Robot16.class,1833853,1835008,5a6926bf782b35774c89631a7dec672f0fd2ea234cb945e95f862257bf26181b,class,comsolcompile on exact source 6bd268ebcd2dc4f40d4820dfbdd3eb1a9d08dacd7b6d1bc3d910846278dc029e
+16C,d05/Robot16.java,1821883,1822720,6bd268ebcd2dc4f40d4820dfbdd3eb1a9d08dacd7b6d1bc3d910846278dc029e,java,evidence.source checked vs study/runs/d05.json
+16C,d06/Robot16.class,1832200,1835008,b6fb7748c2787fc7056874584ec46c0f26730e88e1a0f3da70a555252ed01bc7,class,comsolcompile on exact source dbf1901279eac521833aa4c4757e1d4d479fa0e7df884bb4716c6bd743d185ca
+16C,d06/Robot16.java,1820876,1822720,dbf1901279eac521833aa4c4757e1d4d479fa0e7df884bb4716c6bd743d185ca,java,evidence.source checked vs study/runs/d06.json
+16C,d07/Robot16.class,1833921,1835008,23fab2f9e389ca9717d12fc0fd196f621075627820b70461d36d6ae92d835a51,class,comsolcompile on exact source bee5b696dc4119956632eb8ae90a7b26494c6a81ea663bd37a9164d0d5c89bec
+16C,d07/Robot16.java,1821940,1822720,bee5b696dc4119956632eb8ae90a7b26494c6a81ea663bd37a9164d0d5c89bec,java,evidence.source checked vs study/runs/d07.json
+16C,d08/Robot16.class,1834433,1835008,4a13073ed76a7cd8854f9b51e22b73715f3d1541819fdec2f3bc71822b353cc3,class,comsolcompile on exact source e11e3a507e94c40dbb9524a60b0cf2344c86a01cfad61483968c0997106ae006
+16C,d08/Robot16.java,1822290,1822720,e11e3a507e94c40dbb9524a60b0cf2344c86a01cfad61483968c0997106ae006,java,evidence.source checked vs study/runs/d08.json
+16C,d09/Robot16.class,1835896,1839104,6fe11584cdaa1ea5ecf8b7d9bd06acf9512a8ab14b16f8a4735773160cdda5dc,class,comsolcompile on exact source 3081e8c43b269699338850968613faff1729d467347b8bc13f60e63830356ecd
+16C,d09/Robot16.java,1823399,1826816,3081e8c43b269699338850968613faff1729d467347b8bc13f60e63830356ecd,java,evidence.source checked vs study/runs/d09.json
+16C,d10/Robot16.class,1835468,1839104,033c95c9d13f4ce727d0a34dcb23fe7370cbca0b1e95f7fc6f85f1bd6e612dbd,class,comsolcompile on exact source a2f3dd8c88eab10d8455e9fd641362e250108b330b1cc734cdc1240de67dea2a
+16C,d10/Robot16.java,1822866,1826816,a2f3dd8c88eab10d8455e9fd641362e250108b330b1cc734cdc1240de67dea2a,java,evidence.source checked vs study/runs/d10.json
+16C,shell_minus/Robot16.class,1830504,1830912,1255b2f3c06e46ad1014d3eb341e90181669c835a7fcc123dd978f5212573590,class,comsolcompile on exact source e7249180b4d087d2e451628d15fad6988c79e662f275aa50cd45d39cfb094324
+16C,shell_minus/Robot16.java,1819981,1822720,e7249180b4d087d2e451628d15fad6988c79e662f275aa50cd45d39cfb094324,java,evidence.source checked vs study/runs/shell_minus.json
+16C,shell_plus/Robot16.class,1835946,1839104,dc281c13ef92f5f45e6bb673b554a6920a7345d87de77564135763e46471666d,class,comsolcompile on exact source 45e901e9a24dbcf482c2a3ad8c89739f238d413eb1db90a3b3ed67098da7dc9a
+16C,shell_plus/Robot16.java,1825423,1826816,45e901e9a24dbcf482c2a3ad8c89739f238d413eb1db90a3b3ed67098da7dc9a,java,evidence.source checked vs study/runs/shell_plus.json

@@ -1,0 +1,50 @@
+{
+ "recommended": [
+  "B05_paired",
+  "B03_common",
+  "N17004_common",
+  "N17007_common",
+  "R2_corrected_native",
+  "H02_native"
+ ],
+ "reserves": [
+  "B01_common",
+  "B04_common",
+  "B06_common",
+  "H01_native",
+  "H03_native"
+ ],
+ "controls": [
+  "S00_native",
+  "R2_corrected_native",
+  "N17002_paired",
+  "N17002_common",
+  "B04_common",
+  "B05_common",
+  "B03_paired",
+  "N17004_paired",
+  "N17007_paired"
+ ],
+ "diagnostic_only": [
+  "N17001_common",
+  "N17002_common",
+  "B02_common",
+  "N17005_common",
+  "N17009_common",
+  "N17001_paired",
+  "B01_paired",
+  "N17002_paired",
+  "B02_paired",
+  "N17004_paired",
+  "B03_paired",
+  "N17005_paired",
+  "B04_paired",
+  "N17007_paired",
+  "N17009_paired",
+  "B06_paired",
+  "N17001_common_q4",
+  "N17001_paired_q4",
+  "N17004_paired_q4"
+ ],
+ "gate": "Wait for user-confirmed identifiers before formal COMSOL. No active remagnetization."
+}

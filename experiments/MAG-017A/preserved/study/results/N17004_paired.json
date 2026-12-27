@@ -1,0 +1,21 @@
+{
+ "run_id": "N17004_paired",
+ "id": "N17004",
+ "group": "N",
+ "pair": "3",
+ "family": "N17004",
+ "mode": "paired",
+ "angle1_deg": "20.672124671224992",
+ "angle2_deg": "9.848723710832274",
+ "input_id": "062986785f920d117c570989b12c5366f30be13d6e05e4445264bce71ee30e74",
+ "status": "numerical",
+ "failed": [
+  "determinant"
+ ],
+ "model_id": "6daa040074db5dcf82924929ad9fcce0a6cdc6d63c39e94a0ae92e3385e455f9",
+ "cache_key": "8c5fbc2086e9ea4088dfc8d4cab588c87771ef213f662b286b44cb5685480d7a",
+ "failure_step": 21358,
+ "raw_sha": "4bd22ffb05438d5e44b20a795e60057e138b8f68fbe939d233425ee6e7fc4f6e",
+ "elapsed_s": 36.272151947021484,
+ "steps": 21250
+}

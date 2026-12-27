@@ -1,0 +1,518 @@
+{
+ "version": {
+  "parent": "97ebd08e7a7c98ead24f691b2c275689d0bbbca4",
+  "python": "3.13.12",
+  "numpy": "2.5.5",
+  "numba": "0.68.1",
+  "scipy": "1.18.1",
+  "code": {
+   "bind17.py": "58268f2c259c4bbf71d9135e3c3e505892e38dc9648edfb1e5ebe4e4f5f76c3c",
+   "common.py": "ada291503b94271957c22f578813e259c6818342d6f246d704b3e905113e93c5",
+   "geometry.py": "7e3d9a8b82656602ee5f6d1910ba6d4b0d560d939e6566ddab741b7731ae4d3a",
+   "material.py": "37d23d08bcc86b6d85d6319ade3854fc81b766168417fd12a76e198152a3b7f7",
+   "measure.py": "2e03951a0a71b190357b362738ca0a56aba00fdce71b0b09e7b7001bf2f3e204",
+   "mechanics.py": "dfb6f9bf00857caef514d4cbc3718472c455fa7e312977dd7d8f873a7ee8a14d",
+   "run17.py": "d6be85324faaa609487b1c74d386f9a16700d745f317e59dddbe42039c4db968",
+   "score17.py": "9de14b47d5ac71d4fced1ba22fad826db833c233eb1db27e541400dd13b878f6",
+   "solid.py": "30c8fa67910cec5d8af0a6d3e3296464a01e01044b311af3c6325b6914aeb7fb"
+  },
+  "config": "750b5833ac2c514d2afd1023b4c6175838c4a85cf966992944e2cbca5507aaac",
+  "plan": "740ecb10e895a960770e2b1064cf38a50f53d6b303e597ae144910d338a9cc0e",
+  "criteria": "0884812d67d71e32200eaeab78c66d0abbdb3b192516896fb9f0bbcbb4aabf63"
+ },
+ "started": "2026-12-27T23:44:07+08:00",
+ "epoch": 1798386247.8038907,
+ "attempts": {
+  "N17005_common": {
+   "at": "2026-12-27T23:44:07+08:00",
+   "epoch": 1798386247.808596,
+   "stage": "front",
+   "state": "physical",
+   "input_id": "89a3bb7b1f0d24ba38b7e9fd2bb61cfafbd33cea1710f31556b9dc305bce026e",
+   "seconds": 95.48140287399292,
+   "until": "2026-12-27T23:45:43+08:00",
+   "end_epoch": 1798386343.294554,
+   "steps": 40000,
+   "failed": [
+    "advance"
+   ]
+  },
+  "B03_common": {
+   "at": "2026-12-27T23:44:07+08:00",
+   "epoch": 1798386247.80942,
+   "stage": "front",
+   "state": "pass",
+   "input_id": "3fb089649602634013d2d18a08e59bc6f34a3de696dbe608f1623a1ea8403811",
+   "seconds": 95.55484795570374,
+   "until": "2026-12-27T23:45:43+08:00",
+   "end_epoch": 1798386343.3675451,
+   "steps": 40000,
+   "failed": []
+  },
+  "S00_native": {
+   "at": "2026-12-27T23:45:53+08:00",
+   "epoch": 1798386353.8827279,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "0b6da62ec167b4c1d90abb1088487039f999c0ff44205909e90e7fb1b8ed20b7",
+   "seconds": 86.98251366615295,
+   "until": "2026-12-27T23:47:20+08:00",
+   "end_epoch": 1798386440.8737366,
+   "steps": 40000,
+   "failed": []
+  },
+  "R2_corrected_native": {
+   "at": "2026-12-27T23:45:53+08:00",
+   "epoch": 1798386353.8839962,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "01b702f9c30414a3ac739829edc195034ad3854c3371bbc5988ca3466a551ac7",
+   "seconds": 86.11297225952148,
+   "until": "2026-12-27T23:47:20+08:00",
+   "end_epoch": 1798386440.00203,
+   "steps": 40000,
+   "failed": []
+  },
+  "H01_native": {
+   "at": "2026-12-27T23:47:20+08:00",
+   "epoch": 1798386440.011336,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "60526ee968f26dbd60b0aec0f4ec88355f88594e5ec4963b085c95cec6b1f431",
+   "seconds": 78.97103238105774,
+   "until": "2026-12-27T23:48:38+08:00",
+   "end_epoch": 1798386518.9861882,
+   "steps": 40000,
+   "failed": []
+  },
+  "H02_native": {
+   "at": "2026-12-27T23:47:20+08:00",
+   "epoch": 1798386440.8843536,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "21b045ca886715322a12baac783c2eb8ea1608d3a13c0751d4ed8eaf8cef451b",
+   "seconds": 79.59687423706055,
+   "until": "2026-12-27T23:48:40+08:00",
+   "end_epoch": 1798386520.4851005,
+   "steps": 40000,
+   "failed": []
+  },
+  "H03_native": {
+   "at": "2026-12-27T23:48:38+08:00",
+   "epoch": 1798386518.9956894,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "ea3a90861c767122b53e7cbab460899e61c789ee1d5e3291ab8f8f81937ad7c9",
+   "seconds": 76.44503927230835,
+   "until": "2026-12-27T23:49:55+08:00",
+   "end_epoch": 1798386595.4451168,
+   "steps": 40000,
+   "failed": []
+  },
+  "N17001_common": {
+   "at": "2026-12-27T23:48:40+08:00",
+   "epoch": 1798386520.4947379,
+   "stage": "rest",
+   "state": "numerical",
+   "input_id": "9069d33f6df1d9b9d8c1997249992e76b9f3ea4b00a3a01468ca77d42cfbcc2a",
+   "seconds": 47.00454306602478,
+   "until": "2026-12-27T23:49:27+08:00",
+   "end_epoch": 1798386567.5030599,
+   "steps": 36875,
+   "failed": [
+    "determinant"
+   ]
+  },
+  "B01_common": {
+   "at": "2026-12-27T23:49:27+08:00",
+   "epoch": 1798386567.5116334,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "602288094f10a6a2dbf2b9cf916a23f96c5fdcd46fed7cf0ec7f7ce4f7f86b31",
+   "seconds": 79.76841926574707,
+   "until": "2026-12-27T23:50:47+08:00",
+   "end_epoch": 1798386647.283845,
+   "steps": 40000,
+   "failed": []
+  },
+  "N17002_common": {
+   "at": "2026-12-27T23:49:55+08:00",
+   "epoch": 1798386595.4552367,
+   "stage": "rest",
+   "state": "physical",
+   "input_id": "4cd467f1078c67ae21b7faf8a182501e4d4b9ec9231fe8b92e1d7c36e986d6d4",
+   "seconds": 71.97534728050232,
+   "until": "2026-12-27T23:51:07+08:00",
+   "end_epoch": 1798386667.4346948,
+   "steps": 40000,
+   "failed": [
+    "advance"
+   ]
+  },
+  "B02_common": {
+   "at": "2026-12-27T23:50:47+08:00",
+   "epoch": 1798386647.2929971,
+   "stage": "rest",
+   "state": "physical",
+   "input_id": "84ed337a22195f5efebbe9d3a3d6a8a7d829180602209e069acbafd055df46cb",
+   "seconds": 81.0244779586792,
+   "until": "2026-12-27T23:52:08+08:00",
+   "end_epoch": 1798386728.3217878,
+   "steps": 40000,
+   "failed": [
+    "advance"
+   ]
+  },
+  "N17004_common": {
+   "at": "2026-12-27T23:51:07+08:00",
+   "epoch": 1798386667.4442139,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "f7b502cedfa91190f4cca4e222292538b2e66649e58a9121e7e0f2782a84894f",
+   "seconds": 75.93106293678284,
+   "until": "2026-12-27T23:52:23+08:00",
+   "end_epoch": 1798386743.3796623,
+   "steps": 40000,
+   "failed": []
+  },
+  "B04_common": {
+   "at": "2026-12-27T23:52:08+08:00",
+   "epoch": 1798386728.332602,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "c6c602e521ff0e6602a86c95496d064640ec6f247a90c55ed6e50894178ccf10",
+   "seconds": 66.52230834960938,
+   "until": "2026-12-27T23:53:14+08:00",
+   "end_epoch": 1798386794.8588426,
+   "steps": 40000,
+   "failed": []
+  },
+  "N17007_common": {
+   "at": "2026-12-27T23:52:23+08:00",
+   "epoch": 1798386743.3970914,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "d3052d58b7128c5712d7ab1687a81a053dec40fa89582aa2d2e06ee9a68bae80",
+   "seconds": 59.547956466674805,
+   "until": "2026-12-27T23:53:22+08:00",
+   "end_epoch": 1798386802.948941,
+   "steps": 40000,
+   "failed": []
+  },
+  "B05_common": {
+   "at": "2026-12-27T23:53:14+08:00",
+   "epoch": 1798386794.8708584,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "395636652f6b1ce77c9d9ee9e7b847cd7f56ecde450cb57b3500f213668780d6",
+   "seconds": 69.24306607246399,
+   "until": "2026-12-27T23:54:24+08:00",
+   "end_epoch": 1798386864.119866,
+   "steps": 40000,
+   "failed": []
+  },
+  "N17009_common": {
+   "at": "2026-12-27T23:53:22+08:00",
+   "epoch": 1798386802.9580855,
+   "stage": "rest",
+   "state": "physical",
+   "input_id": "c23f2d9baebab56f9e44f4773ab5f33830c2430cc9d3b17546dce81c053d1491",
+   "seconds": 60.406113386154175,
+   "until": "2026-12-27T23:54:23+08:00",
+   "end_epoch": 1798386863.3685303,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "steady",
+    "roll",
+    "side",
+    "slide",
+    "flight"
+   ]
+  },
+  "B06_common": {
+   "at": "2026-12-27T23:54:23+08:00",
+   "epoch": 1798386863.3786707,
+   "stage": "rest",
+   "state": "pass",
+   "input_id": "2e21358248b7790d955462ccb8df7a7001ea04cac684d735c03d6d793caad7f9",
+   "seconds": 61.00820970535278,
+   "until": "2026-12-27T23:55:24+08:00",
+   "end_epoch": 1798386924.3909407,
+   "steps": 40000,
+   "failed": []
+  },
+  "N17001_paired": {
+   "at": "2026-12-27T23:55:27+08:00",
+   "epoch": 1798386927.3123684,
+   "stage": "coverage",
+   "state": "numerical",
+   "input_id": "7f7bf3bf292dec2404568a934c0f51083f0a454b1397fd72dac1b2d0f07e3b36",
+   "seconds": 31.76041531562805,
+   "until": "2026-12-27T23:55:59+08:00",
+   "end_epoch": 1798386959.0766146,
+   "steps": 24250,
+   "failed": [
+    "determinant"
+   ]
+  },
+  "N17001_common_q4": {
+   "at": "2026-12-27T23:57:03+08:00",
+   "epoch": 1798387023.41002,
+   "stage": "edge_recheck",
+   "state": "physical",
+   "input_id": "9069d33f6df1d9b9d8c1997249992e76b9f3ea4b00a3a01468ca77d42cfbcc2a",
+   "seconds": 41.81907367706299,
+   "until": "2026-12-27T23:57:45+08:00",
+   "end_epoch": 1798387065.2333932,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "steady",
+    "upright",
+    "roll",
+    "side",
+    "slide",
+    "flight"
+   ]
+  },
+  "N17001_paired_q4": {
+   "at": "2026-12-27T23:57:03+08:00",
+   "epoch": 1798387023.4112926,
+   "stage": "edge_recheck",
+   "state": "physical",
+   "input_id": "7f7bf3bf292dec2404568a934c0f51083f0a454b1397fd72dac1b2d0f07e3b36",
+   "seconds": 39.75910806655884,
+   "until": "2026-12-27T23:57:43+08:00",
+   "end_epoch": 1798387063.174874,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "steady",
+    "upright",
+    "roll",
+    "side",
+    "slide",
+    "flight"
+   ]
+  },
+  "B01_paired": {
+   "at": "2026-12-27T23:57:47+08:00",
+   "epoch": 1798387067.9217243,
+   "stage": "paired",
+   "state": "physical",
+   "input_id": "6f492af709af7de034190713d481592391368a2f453d36596337cbd22eff58e9",
+   "seconds": 53.94493818283081,
+   "until": "2026-12-27T23:58:41+08:00",
+   "end_epoch": 1798387121.8703656,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "steady",
+    "upright",
+    "roll",
+    "side",
+    "slide",
+    "flight"
+   ]
+  },
+  "N17002_paired": {
+   "at": "2026-12-27T23:57:47+08:00",
+   "epoch": 1798387067.9230452,
+   "stage": "paired",
+   "state": "physical",
+   "input_id": "60b305c8257a9d4ca1ef23db5da762c8117675b303f8506cb8dff85bc3980372",
+   "seconds": 61.67623496055603,
+   "until": "2026-12-27T23:58:49+08:00",
+   "end_epoch": 1798387129.6037524,
+   "steps": 40000,
+   "failed": [
+    "side",
+    "slide"
+   ]
+  },
+  "B02_paired": {
+   "at": "2026-12-27T23:58:41+08:00",
+   "epoch": 1798387121.881412,
+   "stage": "paired",
+   "state": "physical",
+   "input_id": "d3a407744706bda8711888c643eb1e455b8ebd20ef5581a6aae79c1575747fbf",
+   "seconds": 76.82985043525696,
+   "until": "2026-12-27T23:59:58+08:00",
+   "end_epoch": 1798387198.7158442,
+   "steps": 40000,
+   "failed": [
+    "steady"
+   ]
+  },
+  "N17004_paired": {
+   "at": "2026-12-27T23:58:49+08:00",
+   "epoch": 1798387129.6156921,
+   "stage": "paired",
+   "state": "numerical",
+   "input_id": "062986785f920d117c570989b12c5366f30be13d6e05e4445264bce71ee30e74",
+   "seconds": 36.272151947021484,
+   "until": "2026-12-27T23:59:25+08:00",
+   "end_epoch": 1798387165.8920667,
+   "steps": 21250,
+   "failed": [
+    "determinant"
+   ]
+  },
+  "B03_paired": {
+   "at": "2026-12-27T23:59:25+08:00",
+   "epoch": 1798387165.902427,
+   "stage": "paired",
+   "state": "physical",
+   "input_id": "2d56c9d73eed65c01df4244bc01549e40388a66e89f567bfde6141a25c85f39f",
+   "seconds": 55.664658546447754,
+   "until": "2026-12-28T00:00:21+08:00",
+   "end_epoch": 1798387221.5713525,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "roll",
+    "flight"
+   ]
+  },
+  "N17005_paired": {
+   "at": "2026-12-27T23:59:58+08:00",
+   "epoch": 1798387198.7267506,
+   "stage": "paired",
+   "state": "numerical",
+   "input_id": "d25505cee759a70531c2308e8c00768c159ecf7a573426623319c11d26184dbc",
+   "seconds": 35.38522982597351,
+   "until": "2026-12-28T00:00:34+08:00",
+   "end_epoch": 1798387234.1163266,
+   "steps": 28625,
+   "failed": [
+    "determinant"
+   ]
+  },
+  "B04_paired": {
+   "at": "2026-12-28T00:00:21+08:00",
+   "epoch": 1798387221.581576,
+   "stage": "paired",
+   "state": "physical",
+   "input_id": "8020d38d7eb95bf3de5a0204cfb4f1dce12f1fd07803723d1bf9f1564cf1ec23",
+   "seconds": 56.43863558769226,
+   "until": "2026-12-28T00:01:18+08:00",
+   "end_epoch": 1798387278.0257025,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "steady"
+   ]
+  },
+  "N17007_paired": {
+   "at": "2026-12-28T00:00:34+08:00",
+   "epoch": 1798387234.1272404,
+   "stage": "paired",
+   "state": "physical",
+   "input_id": "e8e5c52a0b478b6ef6db53289528db9cbdae13afac0e187e4cf3673ebeb23ecb",
+   "seconds": 58.979968309402466,
+   "until": "2026-12-28T00:01:33+08:00",
+   "end_epoch": 1798387293.1120508,
+   "steps": 40000,
+   "failed": [
+    "advance"
+   ]
+  },
+  "B05_paired": {
+   "at": "2026-12-28T00:01:18+08:00",
+   "epoch": 1798387278.036509,
+   "stage": "paired",
+   "state": "pass",
+   "input_id": "08406710f76de26efde2985b1a0dcec3709f9272a193d2f0a22e72ec7caac695",
+   "seconds": 67.86803126335144,
+   "until": "2026-12-28T00:02:25+08:00",
+   "end_epoch": 1798387345.9084694,
+   "steps": 40000,
+   "failed": []
+  },
+  "N17009_paired": {
+   "at": "2026-12-28T00:01:33+08:00",
+   "epoch": 1798387293.1243513,
+   "stage": "paired",
+   "state": "physical",
+   "input_id": "af4e1863d6354795019b45d3aeb071c0b317426e6768f6f3d951126ac660db7d",
+   "seconds": 49.63249611854553,
+   "until": "2026-12-28T00:02:22+08:00",
+   "end_epoch": 1798387342.7617369,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "steady",
+    "upright",
+    "roll",
+    "side",
+    "slide",
+    "flight"
+   ]
+  },
+  "B06_paired": {
+   "at": "2026-12-28T00:02:22+08:00",
+   "epoch": 1798387342.7733457,
+   "stage": "paired",
+   "state": "physical",
+   "input_id": "82ca1505c707093b98b466fdc2eac4529dc6fd422cb72f04329ac7f6dc4d88f7",
+   "seconds": 46.413147926330566,
+   "until": "2026-12-28T00:03:09+08:00",
+   "end_epoch": 1798387389.1907597,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "steady",
+    "upright",
+    "roll",
+    "side",
+    "slide",
+    "flight"
+   ]
+  },
+  "N17004_paired_q4": {
+   "at": "2026-12-28T00:03:14+08:00",
+   "epoch": 1798387394.3825846,
+   "stage": "edge_recheck",
+   "state": "physical",
+   "input_id": "062986785f920d117c570989b12c5366f30be13d6e05e4445264bce71ee30e74",
+   "seconds": 48.115368366241455,
+   "until": "2026-12-28T00:04:02+08:00",
+   "end_epoch": 1798387442.5034318,
+   "steps": 40000,
+   "failed": [
+    "advance",
+    "steady",
+    "upright",
+    "roll",
+    "side",
+    "slide",
+    "flight"
+   ]
+  }
+ },
+ "elapsed_s": 1194.7115063667297,
+ "last_stage": "edge_recheck",
+ "last_stop": "2026-12-28T00:04:02+08:00",
+ "edge_tests": {
+  "N17001_common_q4": {
+   "base": "N17001_common",
+   "cut": 4,
+   "source_sha": "e088f8c974f5fa348d1bfefd34e90e36a166b9ce905e4a93cfd8b606eac0a87a",
+   "tool_sha": "733cb321d8e20c5cc76e4ed3197010ac47e5aa03d03e095db8ab51ed3b850439"
+  },
+  "N17001_paired_q4": {
+   "base": "N17001_paired",
+   "cut": 4,
+   "source_sha": "e088f8c974f5fa348d1bfefd34e90e36a166b9ce905e4a93cfd8b606eac0a87a",
+   "tool_sha": "733cb321d8e20c5cc76e4ed3197010ac47e5aa03d03e095db8ab51ed3b850439"
+  },
+  "N17004_paired_q4": {
+   "base": "N17004_paired",
+   "cut": 4,
+   "source_sha": "e088f8c974f5fa348d1bfefd34e90e36a166b9ce905e4a93cfd8b606eac0a87a",
+   "tool_sha": "733cb321d8e20c5cc76e4ed3197010ac47e5aa03d03e095db8ab51ed3b850439",
+   "scheduler_sha": "083ca63cca97d1cb8138f8ea69e9038f47c607229ebf48fbf0de5b28d3422fff"
+  }
+ }
+}

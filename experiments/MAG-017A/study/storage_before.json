@@ -1,0 +1,55 @@
+{
+ "scope": {
+  "12": {
+   "path": "D:/workplace/mag-012-morphology/experiments/MAG-012/local",
+   "files": 238,
+   "logical": 711934139,
+   "allocated": 712471840,
+   "head": "e1edf2f58e9c4a416fcf7d4d510c844bc9a47abe",
+   "status": ""
+  },
+  "13": {
+   "path": "D:/workplace/mag-013-gradient-guided/experiments/MAG-013/local",
+   "files": 68,
+   "logical": 371722417,
+   "allocated": 371851656,
+   "head": "c95e70d1b566f0f7c8f65a7567ec7f336b5f474a",
+   "status": ""
+  },
+  "14": {
+   "path": "D:/workplace/mag-014-motion-coordinates/experiments/MAG-014/local",
+   "files": 699,
+   "logical": 874373494,
+   "allocated": 875489680,
+   "head": "2b73e5b7231bf7b3b395f6b1d829be05c3f626e4",
+   "status": ""
+  },
+  "15": {
+   "path": "D:/workplace/mag-015-algorithm/experiments/MAG-015/local",
+   "files": 580,
+   "logical": 1150647371,
+   "allocated": 1151493800,
+   "head": "99b180f5b07ee9a45f12646557166ab4a54d5d62",
+   "status": ""
+  },
+  "16": {
+   "path": "D:/workplace/mag-016-adjoint/experiments/MAG-016/local",
+   "files": 307,
+   "logical": 107216466,
+   "allocated": 107635640,
+   "head": "97ebd08e7a7c98ead24f691b2c275689d0bbbca4",
+   "status": ""
+  },
+  "16C": {
+   "path": "%LOCALAPPDATA%/MAG016-99b180f",
+   "files": 130,
+   "logical": 1300362078,
+   "allocated": 1300514720
+  }
+ },
+ "free": {
+  "C": 1795407872,
+  "D": 17107976192
+ },
+ "plan_sha256": "06891e5c6b1f245f68411188a90ecb69ef7565d5b31b83bb4629a0ae792aeb73"
+}

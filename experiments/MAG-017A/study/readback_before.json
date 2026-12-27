@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-28T00:04:54+08:00",
+ "stage": "before",
+ "manifest_sha256": "0ef1b822a1f7f45a2e969916cf89069849bbd2dabebeea1f083e02e915157a0f",
+ "files": 119,
+ "designs": 17,
+ "records": 32,
+ "fingerprint": "307efb65ca5eeb699e83fe2ff40a56315c9456bd4bacae387d9e4a20ac61412d",
+ "selected": [
+  "B05_paired",
+  "B03_common",
+  "N17004_common",
+  "N17007_common",
+  "R2_corrected_native",
+  "H02_native"
+ ],
+ "passed": true
+}

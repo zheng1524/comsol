@@ -1,11 +1,11 @@
-*.csv -text
-*.tsv -text
+*.csv -text whitespace=cr-at-eol
+*.tsv -text whitespace=cr-at-eol
 *.npz -text
 *.png -text
 *.gif -text
 *.mp4 -text
 *.md -text
-*.py -text
+*.py -text whitespace=cr-at-eol
 *.json -text
 *.html -text
 *.txt -text
