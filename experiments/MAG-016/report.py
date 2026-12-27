@@ -95,6 +95,8 @@ def report(phase):
             ph=np.subtract(u['mean_phases'],v['mean_phases']);j=int(np.argmax(abs(ph)))
             body.append('%s正向相对反向，四个四分之一周期的平均前进差依次为 %s mm。差值绝对值最大的是第 %d 段。承载中心的参考 X 改变 %+.3f mm，周期内回退量改变 %+.4f mm，净横漂改变 %+.4f mm。这些是同时观测到的变化，不能单独确定因果。'%(NAMES[r['group']],'、'.join('%+.4f'%u for u in ph),j+1,u['load_x_reference_mm']-v['load_x_reference_mm'],u['backtrack_mm_per_cycle']-v['backtrack_mm_per_cycle'],u['Znet_mm']-v['Znet_mm']))
         body+=['[逐项检查](study/checks) · [运动数据](study/tracks) · [运动汇总](study/motion.csv)']
+    if any(e.get("archive_repair") for e in b["items"]):
+        body.append('归档说明　早期计时器的局部变量重名导致终端批处理成功退出后被误标为失败。按退出码 0、原始输入 SHA-256、完整前后步数和导出标志重读同一批输出，保存原墙钟区间。未重算或更改轨迹。')
     body+=short()+['## 复核范围',
         '隐式面网格 0.5 mm。动力学参考网格为 32 × 6 × 8，实际保留 1011 个 Q1 六面体，1429 个节点。每单元 6 × 8 × 6 子采样，8 个积分点，4 个 Y 向接触切片。1 ms 时间步，3 ms 输出。空间网格收敛、时间步收敛、连续全场梯度和实验实物性能均未验证。',
         '计时从 '+b['start']+' 开始，调试和重试计入 5 h 最长连续墙钟，最多两路并行。'+('最后一次求解结束时累计 %.1f min。'%((max(x['epoch']+x.get('seconds',0) for x in b['items'])-b['epoch'])/60) if phase=='final' else '此版本为阶段记录。'),

@@ -1,0 +1,3 @@
+group,plus,minus,predicted,projected,direct,history,status,supported,seconds
+shell,shell_plus,shell_minus,0.047849584743835605,0.05013732683766614,1.2487626537046122e-05,0.0501248392111291,pending,False,
+cores,cores_plus,cores_minus,0.022104652788179864,0.022135621070443257,-1.8458491411939092e-06,0.02213746691958445,pending,False,

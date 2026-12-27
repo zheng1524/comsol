@@ -66,7 +66,7 @@ def call(label,rec):
     for k,args in [('compile',['comsolcompile.exe','Robot16.java']),('batch',['comsolbatch.exe','-np','2','-inputfile','Robot16.class','-outputfile','run.mph'])]:
         clock_guard()
         with (w/(k+'.log')).open('wb') as stream:
-            t=time.time()
+            begun=time.time()
             p=subprocess.Popen([str(BIN/args[0]),*args[1:]],cwd=w,stdout=stream,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
             log(label,k,p.pid)
             put(w/'pid.json',dict(label=label,stage=k,pid=p.pid,start=now()))
@@ -81,8 +81,8 @@ def call(label,rec):
                     except subprocess.TimeoutExpired:
                         if time.time()>=until:raise
                         if k=='batch' and rec['kind']=='full':
-                            for t in reversed(raw(label)):
-                                f=t.replace(' out ',' ').split()
+                            for message in reversed(raw(label)):
+                                f=message.replace(' out ',' ').split()
                                 if len(f)==11 and f[0].isdigit() and f[8].isdigit():
                                     if int(f[0])!=last:
                                         last=int(f[0])
@@ -94,7 +94,7 @@ def call(label,rec):
                 p.kill();p.wait();raise
             finally:
                 put(w/'pid.json',dict(label=label,pid=p.pid,exit=now(),rc=p.returncode))
-            rec[k]=[rc,round(time.time()-t,2)]
+            rec[k]=[rc,round(time.time()-begun,2)]
             if rc:raise RuntimeError((k,rc))
             if k=='compile':assert (w/'Robot16.class').exists()
 def solve(label,name,end=.96,mode="forward",dt=.001):
@@ -113,6 +113,18 @@ def solve(label,name,end=.96,mode="forward",dt=.001):
     reserve(label,name,kind,sh);put(dest,r)
     try:
         write(w/'Robot16.java',code);call(label,r)
+        parse_completed(r,tb)
+    except Exception as ex:
+        lines=raw(label)
+        if not lines and (w/'compile.log').exists():lines=(w/'compile.log').read_bytes().decode('gb18030',errors='replace').splitlines()
+        msgs=[t[:180] for t in lines if t.strip() and not t.startswith(('M16 NODE','M16 DATA','M16 MAT','Memory:','-----')) and 'workplace' not in t and 'Users' not in t]
+        r.update(state='failed',reason=repr(ex)[:200],trace=summary(lines),messages=msgs[-22:])
+        traceback.print_exc()
+    r.update(finish=now());put(dest,r);settle(label,r['state'])
+    log('finished',label,r['state']);return read(dest)
+
+def parse_completed(r,tb):
+        label=r['label'];mode=r['mode'];w=WORK/label
         lines=raw(label)
         r.update(log_hash=filehash(w/'batch.log'),trace=summary(lines))
         imp=np.stack([np.fromstring(t[11:],sep=' ') for t in lines if t.startswith('M16 IMPORT ')])
@@ -125,14 +137,29 @@ def solve(label,name,end=.96,mode="forward",dt=.001):
             r.update(state='solved',field=[l for l in lines if l.startswith('M16 FIELD')])
         else:
             collect(lines,r)
-    except Exception as ex:
-        lines=raw(label)
-        if not lines and (w/'compile.log').exists():lines=(w/'compile.log').read_bytes().decode('gb18030',errors='replace').splitlines()
-        msgs=[t[:180] for t in lines if t.strip() and not t.startswith(('M16 NODE','M16 DATA','M16 MAT','Memory:','-----')) and 'workplace' not in t and 'Users' not in t]
-        r.update(state='failed',reason=repr(ex)[:200],trace=summary(lines),messages=msgs[-22:])
-        traceback.print_exc()
-    r.update(finish=now());put(dest,r);settle(label,r['state'])
-    log('finished',label,r['state']);return read(dest)
+
+def recover_timing(label):
+    """Re-read the completed exports hit by an early progress-timer shadowing bug. No solve."""
+    assert label in ('T4','T8')
+    dest=TRIAL/(label+'.json');w=WORK/label
+    r=read(dest)
+    if r['state']!='failed' or 'unsupported operand type(s) for -' not in r.get('reason',''):return
+    exitinfo=read(w/'pid.json')
+    assert exitinfo['rc']==0 and exitinfo['label']==label
+    b=ledger();q=next(e for e in b['items'] if e['label']==label)
+    assert q['code']==filehash(w/'Robot16.java')==r['code']
+    assert q['state']=='failed'
+    code,tb=generate(r['name'],r['end'],r['mode'],r['dt'])
+    assert hashlib.sha256(code.encode('ascii')).hexdigest()==r['code']
+    r['archive_repair']=dict(at=now(),original_error=r.pop('reason'),exit_code=0,
+       note='Original raw export read again. Wall interval retained. Batch seconds estimated from reservation minus compile.')
+    r.pop('messages')
+    r['batch']=[0,round(q['seconds']-r['compile'][1],2)]
+    parse_completed(r,tb)
+    assert r['state']=='solved'
+    q.update(state='solved',archive_repair=now())
+    put(dest,r);put(BOOK,b)
+    log('recovered',label,r['measure'])
 
 def collect(lines,r):
         name=r['name'];end=r['end'];label=r['label']

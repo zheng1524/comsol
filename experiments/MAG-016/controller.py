@@ -65,6 +65,7 @@ def close():
     reason='';predsha=None;failure=None
     try:
         status('audit_terminals')
+        for k in ('T4','T8'):recover_timing(k)
         ok=[qualifies(t) for t in ('T4','T8')]
         if not all(ok):
             reason='终端求解或稳定性检查未通过。详见 '+ '、'.join(t for t,q in zip(['T4','T8'],ok) if not q)+' 的运行记录。'

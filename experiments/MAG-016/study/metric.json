@@ -1,0 +1,44 @@
+[
+ {
+  "part": 0,
+  "active": 138679,
+  "total_samples": 20158,
+  "area_mm2": 4417.161484843169,
+  "normal_derivative": 3801.8416330900673,
+  "gradient_norm": 0.05135118645567726,
+  "old_projection_before": 0.1733168951034512,
+  "old_projection_after": -4.1242500494489637e-17,
+  "rms": 0.0001972479278177158,
+  "ascent": 0.0003081864190112133,
+  "raw_ascent": 0.0003162418978889804,
+  "linear_volume": 2.7755575615628914e-17
+ },
+ {
+  "part": 1,
+  "active": 48154,
+  "total_samples": 4880,
+  "area_mm2": 1037.053102948489,
+  "normal_derivative": 991.5492313691984,
+  "gradient_norm": 0.005592407680057681,
+  "old_projection_before": 0.0030002686272085606,
+  "old_projection_after": -1.4354555796294608e-17,
+  "rms": 0.00036759353066516837,
+  "ascent": 0.00017590192327192715,
+  "raw_ascent": 0.00017592767555873814,
+  "linear_volume": 0.0
+ },
+ {
+  "part": 2,
+  "active": 26876,
+  "total_samples": 3034,
+  "area_mm2": 630.6408000608385,
+  "normal_derivative": 633.7587158437259,
+  "gradient_norm": 0.0025688334296975934,
+  "old_projection_before": 0.04515137063715961,
+  "old_projection_after": -1.729329551296053e-17,
+  "rms": 0.0001786255473084265,
+  "ascent": 2.9395227330269523e-05,
+  "raw_ascent": 3.320467695787845e-05,
+  "linear_volume": 0.0
+ }
+]

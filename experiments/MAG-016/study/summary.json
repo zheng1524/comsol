@@ -1,6 +1,71 @@
 {
- "phase": "front",
+ "phase": "prediction",
  "reason": "",
- "results": [],
- "motion": []
+ "results": [
+  {
+   "group": "shell",
+   "plus": "shell_plus",
+   "minus": "shell_minus",
+   "predicted": 0.047849584743835605,
+   "projected": 0.05013732683766614,
+   "direct": 1.2487626537046122e-05,
+   "history": 0.0501248392111291,
+   "status": "pending",
+   "supported": false,
+   "seconds": null
+  },
+  {
+   "group": "cores",
+   "plus": "cores_plus",
+   "minus": "cores_minus",
+   "predicted": 0.022104652788179864,
+   "projected": 0.022135621070443257,
+   "direct": -1.8458491411939092e-06,
+   "history": 0.02213746691958445,
+   "status": "pending",
+   "supported": false,
+   "seconds": null
+  }
+ ],
+ "motion": [
+  {
+   "run": "T8",
+   "D": 1.4124344418442227,
+   "cycles": [
+    1.5376736245706724,
+    1.3368168819068416,
+    1.4001555706455946,
+    1.3750916902537824
+   ],
+   "mean_phases": [
+    1.3366168054455905,
+    -0.1401828392880624,
+    0.29585759447008897,
+    -0.0798571187833943
+   ],
+   "roll_deg": 0.2451610514346055,
+   "Znet_mm": 0.0895570619734994,
+   "peak_side_mm": 0.12489075153876424,
+   "min_J": 0.5772894019255389,
+   "dense_J": [
+    0.9671480473697949,
+    1.0184987493193585
+   ],
+   "millis_min_J": 402,
+   "mean_support": 0.9880877345156129,
+   "peak_support": 5.1206535256268,
+   "low_x_fraction": 0.32438949155410957,
+   "load_x_reference_mm": 65.09199657742732,
+   "backtrack_mm_per_cycle": 0.4257258658002385,
+   "slip_mm_per_cycle": 0.2177456029053602,
+   "weak": 0,
+   "rigid_max_mm": [
+    0.022403084286985012,
+    0.038258558553758946
+   ],
+   "valid": true,
+   "failed": [],
+   "sec": 4469.301933765411
+  }
+ ]
 }

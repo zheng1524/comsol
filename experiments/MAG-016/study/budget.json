@@ -114,19 +114,25 @@
    "label": "T8",
    "name": "S00",
    "kind": "full",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-27T15:33:07+08:00",
    "epoch": 1798356787.922261,
-   "code": "22a28bbd1121168c6a55f181de8491ce87a87f4473d8fe112d95a87758fb9aa1"
+   "code": "22a28bbd1121168c6a55f181de8491ce87a87f4473d8fe112d95a87758fb9aa1",
+   "end": "2026-12-27T16:47:37+08:00",
+   "seconds": 4469.301933765411,
+   "archive_repair": "2026-12-27T16:48:02+08:00"
   },
   {
    "label": "T4",
    "name": "S00",
    "kind": "full",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-27T15:33:07+08:00",
    "epoch": 1798356787.926538,
-   "code": "640dd944ddc242bd91085f088ef5c587722abdcd30f80246f5f9c06d92194e7f"
+   "code": "640dd944ddc242bd91085f088ef5c587722abdcd30f80246f5f9c06d92194e7f",
+   "end": "2026-12-27T16:07:17+08:00",
+   "seconds": 2049.6940534114838,
+   "archive_repair": "2026-12-27T16:09:17+08:00"
   }
  ],
  "epoch": 1798355823.8439262,
