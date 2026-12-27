@@ -1,0 +1,9 @@
+{
+ "at": "2026-12-27T18:23:48+08:00",
+ "case": "cores_plus",
+ "design": "d4f6c6a4ef84a66e5c2532b56fa7ee3d7e08bce7ed7244281bba380d797fc2c9",
+ "original": "9775d7043e3b50d759c51c8a2fa48fdf6e17042e1a0ca0d15ffbdebd6356da20",
+ "extended": "af7a2420681a338a4882a4fdcee9b80de341ef26d37fd4b0d2c9713c9841ace8",
+ "reason": "Step 523 reached 522.25 ms after a nonlinear retry. Check the size of this numerical effect.",
+ "rule": "Same zero start, shape, time scheme, contact, tolerances and equations. Only increase the nonlinear iteration ceiling 16 to 48. Keep the original main result. Require agreement in sign and signal > 2 times score change, in addition to the frozen screen. If the mesh in time still differs, flag unresolved."
+}

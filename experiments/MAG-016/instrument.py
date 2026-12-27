@@ -77,6 +77,10 @@ def generate(name,end,mode,dt):
             solver=STUDY.replace('// PARAM',PARAM)
             export=FIELDOUT.replace('new String[]{objective}', 'new String[]{objective,"fsens(ctrl16)"}').replace('    m.result().numerical().create("grad16"','    out("SCALAR "+Arrays.toString(m.result().numerical("crit").getReal()[1])); m.result().numerical().create("grad16"')
     elif mode=='look':s=s.split('// PROBE_TABLE')[0]+LOOK+'}}'
+    elif mode=='extended':
+        assert name=='cores_plus' and end==.96
+        assert s.count('set("maxiter",16)')==1
+        s=s.replace('set("maxiter",16)','set("maxiter",48)')
     else:assert mode=='forward'
     s=s.replace('// PROBE_TABLE',table).replace('// PROBE_SOLVER',solver).replace('// EXPORT',export)
     words=[str(len(x)),str(len(e)),str(len(tb)),str(dt),str(end)]

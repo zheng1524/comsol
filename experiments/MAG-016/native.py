@@ -110,6 +110,8 @@ def solve(label,name,end=.96,mode="forward",dt=.001):
     sh=hashlib.sha256(code.encode('ascii')).hexdigest()
     r=dict(label=label,name=name,kind=kind,key=restore(name)[2]['key'],model=P['model'],source='COMSOL',clock=time.time(),start=now(),end=end,code=sh,
            mesh=filehash(FIXED),state='reserved',mode=mode,dt=dt,settings=digest([S,P,dt,mode.split('-')[0],filehash(ROOT/'first.py'),filehash(ROOT/'Robot16.java'),filehash(FIXED)]))
+    if mode=='mixed-extended':
+        r.update(maxiter=48,base_settings=r['settings'],settings=digest([r['settings'],'maxiter',48]))
     reserve(label,name,kind,sh);put(dest,r)
     try:
         write(w/'Robot16.java',code);call(label,r)

@@ -17,9 +17,16 @@ $paths=@(git diff --cached --name-only)
 if ($LASTEXITCODE -or $paths.Count) {throw 'Unexpected pre-existing index changes'}
 $tracked=@(git diff --name-only "$base..HEAD")
 if ($LASTEXITCODE -or @($tracked | Where-Object {$_ -notlike "$dir/*"}).Count) { throw 'Unrelated branch changes' }
+# Generate the last README with the same on-disk source that is being archived.
+if($Phase -eq 'final' -and (Test-Path -LiteralPath "$dir/study/material_change.json")){
+    $env:PYTHONUTF8='1'
+    $env:PYTHONPATH='D:\workplace\crawl005-deps'
+    & 'D:\workplace\crawl002-env\Scripts\python.exe' -B "$dir/report.py" final
+    if($LASTEXITCODE){throw 'Unable to regenerate material and motion report'}
+}
 $files=@(git ls-files --cached --others --exclude-standard -- $dir)
 if ($LASTEXITCODE) {throw 'Could not list new files'}
-$tops=@('.gitignore','METHOD.md','README.md','Robot16.java','TASK_MAG_016.md','common.py','config.json','controller.py','figures.py','geometry.py','judge.py','mapping.py','native.py','preflight.py','protocol.json','publish.ps1','report.py','solid.py','start.ps1','status.ps1','surface.py','verify.py','control.py','instrument.py','first.py','gauss.py','diagnose.py','pullback.py','shape.py','update.py','evidence.py','smoke.py','reproduce.py')
+$tops=@('.gitignore','METHOD.md','README.md','Robot16.java','TASK_MAG_016.md','common.py','config.json','controller.py','figures.py','geometry.py','judge.py','mapping.py','native.py','preflight.py','protocol.json','publish.ps1','report.py','solid.py','start.ps1','status.ps1','surface.py','verify.py','control.py','instrument.py','first.py','gauss.py','diagnose.py','pullback.py','shape.py','update.py','evidence.py','smoke.py','material_change.py','grid_check.py')
 foreach($f in $files) {
     $relative=$f.Substring($dir.Length+1)
     if ($relative -notin $tops -and $relative -notmatch '^(figures|study)/'){throw "Out of scope $relative"}
@@ -42,11 +49,15 @@ if(Test-Path -LiteralPath 'D:\workplace\.codex\Publish-ComsolRun.ps1'){
 } else {git push --no-follow-tags --set-upstream origin ("refs/heads/"+$ref+":refs/heads/"+$ref)}
 if ($LASTEXITCODE) {throw 'Publication failed'}
 $sha=git rev-parse HEAD
-$remote=git ls-remote --exit-code --heads origin "refs/heads/$ref"
+for($trial=0; $trial -lt 4; $trial++) {
+    $remote=git ls-remote --exit-code --heads origin "refs/heads/$ref"
+    if(-not $LASTEXITCODE){break}
+    Start-Sleep -Seconds (6+3*$trial)
+}
 if ($LASTEXITCODE -or ($remote -split '\s+')[0] -ne $sha) {throw 'Remote mismatch'}
 
 $required=@('README.md','TASK_MAG_016.md','Robot16.java','protocol.json','study/checks/d09.json','study/runs/d08.json','study/diagnostics/d09.json','study/diagnostics/d07.json','study/preflight.json','study/budget.json','control.py','shape.py','pullback.py','first.py')
-foreach($f in 'study/summary.json','study/end.json','study/outcomes.csv','study/prediction.json','study/adjoint/T4.npz','study/adjoint/T8.npz','study/checks/T8.json','study/gradient.npz','figures/surfaces.png','figures/motion.png','study/checks/shell_plus.json','study/checks/shell_minus.json','study/checks/cores_plus.json','study/checks/cores_minus.json','study/checks/joint_plus.json','study/checks/joint_minus.json'){
+foreach($f in 'study/summary.json','study/step_check.json','study/checks/cores_grid.json','study/step_protocol.json','study/material_change.csv','study/table_contributions.csv','study/end.json','study/outcomes.csv','study/prediction.json','study/adjoint/T4.npz','study/adjoint/T8.npz','study/checks/T8.json','study/gradient.npz','figures/surfaces.png','figures/motion.png','study/checks/shell_plus.json','study/checks/shell_minus.json','study/checks/cores_plus.json','study/checks/cores_minus.json','study/checks/joint_plus.json','study/checks/joint_minus.json'){
     if("$dir/$f" -in $files){$required+=$f}
 }
 # Fresh object store, request only this commit's trees, then download the key blobs.
@@ -58,7 +69,11 @@ if (-not (Test-Path -LiteralPath $tmp)) {
     git -C $tmp config remote.origin.promisor true
     git -C $tmp config remote.origin.partialclonefilter blob:none
 }
-git -C $tmp fetch -q --no-tags --depth=1 --filter=blob:none origin "refs/heads/$ref"
+for($trial=0; $trial -lt 5; $trial++) {
+    git -C $tmp fetch -q --no-tags --depth=1 --filter=blob:none origin "refs/heads/$ref"
+    if(-not $LASTEXITCODE){break}
+    Start-Sleep -Seconds (6+3*$trial)
+}
 if($LASTEXITCODE -or (git -C $tmp rev-parse FETCH_HEAD) -ne $sha) {throw 'Fetch mismatch'}
 $tree=git rev-parse "HEAD:$dir"
 if((git -C $tmp rev-parse "FETCH_HEAD:$dir") -ne $tree){throw 'Tree readback failed'}
@@ -67,6 +82,13 @@ foreach($file in $required) {
     $blob=git -C $tmp rev-parse ("FETCH_HEAD:$dir/$file")
     if($LASTEXITCODE -or $blob -ne (git rev-parse "HEAD:$dir/$file")) {throw "Readback failed $file"}
     $checked[$file]=$blob
+}
+# Prefetch all named blobs in a single protocol exchange on a partial-clone remote.
+for($retry=0; $retry -lt 4; $retry++) {
+    $want=@($checked.Values)
+    git -C $tmp -c fetch.negotiationAlgorithm=noop -c protocol.version=2 fetch --refetch --filter=blob:none --quiet --no-write-fetch-head --no-tags --no-recurse-submodules origin @want
+    if(-not $LASTEXITCODE){break}
+    Start-Sleep -Seconds (4+3*$retry)
 }
 $payload=@($checked.Values | git -C $tmp cat-file --batch-check)
 if($LASTEXITCODE -or $payload.Count -ne $required.Count -or @($payload | Where-Object {$_ -notmatch ' blob [1-9]'}).Count) {throw 'Missing remote contents'}

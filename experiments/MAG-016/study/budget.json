@@ -133,6 +133,50 @@
    "end": "2026-12-27T16:07:17+08:00",
    "seconds": 2049.6940534114838,
    "archive_repair": "2026-12-27T16:09:17+08:00"
+  },
+  {
+   "label": "shell_plus",
+   "name": "shell_plus",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T16:51:06+08:00",
+   "epoch": 1798361466.5379744,
+   "code": "45e901e9a24dbcf482c2a3ad8c89739f238d413eb1db90a3b3ed67098da7dc9a",
+   "end": "2026-12-27T17:38:35+08:00",
+   "seconds": 2848.5809020996094
+  },
+  {
+   "label": "shell_minus",
+   "name": "shell_minus",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T16:51:06+08:00",
+   "epoch": 1798361466.5440958,
+   "code": "e7249180b4d087d2e451628d15fad6988c79e662f275aa50cd45d39cfb094324",
+   "end": "2026-12-27T17:38:58+08:00",
+   "seconds": 2871.6635127067566
+  },
+  {
+   "label": "cores_plus",
+   "name": "cores_plus",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T17:39:08+08:00",
+   "epoch": 1798364348.5118268,
+   "code": "9775d7043e3b50d759c51c8a2fa48fdf6e17042e1a0ca0d15ffbdebd6356da20",
+   "end": "2026-12-27T18:28:43+08:00",
+   "seconds": 2974.5880377292633
+  },
+  {
+   "label": "cores_minus",
+   "name": "cores_minus",
+   "kind": "full",
+   "state": "solved",
+   "at": "2026-12-27T17:39:08+08:00",
+   "epoch": 1798364348.5167017,
+   "code": "c140ba5f94aea1780d5fde11b17caaf1fef19aeb28e052fe73205fe63474fe8e",
+   "end": "2026-12-27T18:27:47+08:00",
+   "seconds": 2919.1277894973755
   }
  ],
  "epoch": 1798355823.8439262,

@@ -589,3 +589,103 @@ T4,物理内存: 843 MB
 T4,M16 SOLVED 2012.7002626
 T4,M16 DONE 2022.7146513
 T4,总时间: 2025 s.
+shell_plus,M16 LICENSE true
+shell_plus,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+shell_plus,M16 MESH 1429 1011
+shell_plus,M16 IMPORT 0 2409.4117647199987 0.0
+shell_plus,M16 IMPORT 1 464.539973902575 0.0
+shell_plus,M16 IMPORT 2 184.14780888875066 0.0
+shell_plus,M16 IMPORT 3 45.48912439587379 0.0
+shell_plus,M16 IMPORT 4 216.84705882353052 0.0
+shell_plus,M16 IMPORT 5 3089.395327111898 0.0
+shell_plus,M16 IMPORT 6 3027.427990554323 0.0
+shell_plus,M16 IMPORT 7 3032.3659286107586 0.0
+shell_plus,M16 IMPORT 8 3083.208943768246 0.0
+shell_plus,M16 IMPORT 9 2720.0 0.0
+shell_plus,M16 START 0.001 0.96
+shell_plus,物理内存: 583 MB
+shell_plus,求解时间：0 s。
+shell_plus,物理内存: 585 MB
+shell_plus,瞬态求解器 (BDF)
+shell_plus,求解的自由度数：9585。
+shell_plus,时间步进已完成。
+shell_plus,求解时间：2790 s。 （46 分钟，30 秒）
+shell_plus,物理内存: 765 MB
+shell_plus,M16 SOLVED 2811.1735318
+shell_plus,M16 DONE 2820.4450188
+shell_plus,总时间: 2822 s.
+shell_minus,M16 LICENSE true
+shell_minus,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+shell_minus,M16 MESH 1429 1011
+shell_minus,M16 IMPORT 0 2409.411764720056 0.0
+shell_minus,M16 IMPORT 1 464.5399739025146 0.0
+shell_minus,M16 IMPORT 2 184.14780888874742 0.0
+shell_minus,M16 IMPORT 3 45.489124395873844 0.0
+shell_minus,M16 IMPORT 4 216.84705882352947 0.0
+shell_minus,M16 IMPORT 5 3086.190077512115 0.0
+shell_minus,M16 IMPORT 6 3029.2798271037263 0.0
+shell_minus,M16 IMPORT 7 3034.6337419386873 0.0
+shell_minus,M16 IMPORT 8 3082.2945434907147 0.0
+shell_minus,M16 IMPORT 9 2720.0 0.0
+shell_minus,M16 START 0.001 0.96
+shell_minus,物理内存: 647 MB
+shell_minus,求解时间：0 s。
+shell_minus,物理内存: 648 MB
+shell_minus,瞬态求解器 (BDF)
+shell_minus,求解的自由度数：9585。
+shell_minus,时间步进已完成。
+shell_minus,求解时间：2812 s。 （46 分钟，52 秒）
+shell_minus,物理内存: 829 MB
+shell_minus,M16 SOLVED 2833.5748157000003
+shell_minus,M16 DONE 2842.6708178000003
+shell_minus,总时间: 2844 s.
+cores_plus,M16 LICENSE true
+cores_plus,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+cores_plus,M16 MESH 1429 1011
+cores_plus,M16 IMPORT 0 2409.411764720011 0.0
+cores_plus,M16 IMPORT 1 464.53997390254244 0.0
+cores_plus,M16 IMPORT 2 184.14780888874446 0.0
+cores_plus,M16 IMPORT 3 45.48912439587379 0.0
+cores_plus,M16 IMPORT 4 216.8470588235301 0.0
+cores_plus,M16 IMPORT 5 3088.0071176464858 0.0
+cores_plus,M16 IMPORT 6 3028.035970940892 0.0
+cores_plus,M16 IMPORT 7 3033.405161427793 0.0
+cores_plus,M16 IMPORT 8 3082.9499400300724 0.0
+cores_plus,M16 IMPORT 9 2720.0 0.0
+cores_plus,M16 START 0.001 0.96
+cores_plus,物理内存: 639 MB
+cores_plus,求解时间：0 s。
+cores_plus,物理内存: 641 MB
+cores_plus,瞬态求解器 (BDF)
+cores_plus,求解的自由度数：9585。
+cores_plus,时间步进已完成。
+cores_plus,求解时间：2914 s。 （48 分钟，34 秒）
+cores_plus,物理内存: 819 MB
+cores_plus,M16 SOLVED 2935.3465865000003
+cores_plus,M16 DONE 2945.2353543000004
+cores_plus,总时间: 2947 s.
+cores_minus,M16 LICENSE true
+cores_minus,M16 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)
+cores_minus,M16 MESH 1429 1011
+cores_minus,M16 IMPORT 0 2409.4117647200087 0.0
+cores_minus,M16 IMPORT 1 464.5399739025463 0.0
+cores_minus,M16 IMPORT 2 184.14780888874125 0.0
+cores_minus,M16 IMPORT 3 45.48912439587379 0.0
+cores_minus,M16 IMPORT 4 216.8470588235301 0.0
+cores_minus,M16 IMPORT 5 3088.0071176464858 0.0
+cores_minus,M16 IMPORT 6 3028.035970940892 0.0
+cores_minus,M16 IMPORT 7 3033.405161427793 0.0
+cores_minus,M16 IMPORT 8 3082.9499400300724 0.0
+cores_minus,M16 IMPORT 9 2720.0 0.0
+cores_minus,M16 START 0.001 0.96
+cores_minus,物理内存: 663 MB
+cores_minus,求解时间：0 s。
+cores_minus,物理内存: 665 MB
+cores_minus,瞬态求解器 (BDF)
+cores_minus,求解的自由度数：9585。
+cores_minus,时间步进已完成。
+cores_minus,求解时间：2860 s。 （47 分钟，40 秒）
+cores_minus,物理内存: 859 MB
+cores_minus,M16 SOLVED 2881.0493492
+cores_minus,M16 DONE 2891.0784839000003
+cores_minus,总时间: 2892 s.
