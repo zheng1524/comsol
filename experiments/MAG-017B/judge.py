@@ -28,11 +28,12 @@ def phase_gap(u,m,R,lag):
     return dict(pairs=len(a),rms_mm=np.sqrt(np.mean(rms[:-1]**2)),peak_mm=max(rms),pcb_deg=angle[:-1].mean(),
                 peak_pcb_deg=angle.max(),at_zero_mm=rms[::40],at_zero_pcb_deg=angle[::40]),rms,angle
 
-def analyze(rec):
-    label=rec['label'];name=rec['name'];out=AUD/(label+'.json')
+def analyze(rec,diagnostic=False):
+    label=rec['label'];name=rec['name'];out=(OUT/'diagnostic' if diagnostic else AUD)/(label+'.json')
     if out.exists():
         q=read(out);assert q['code']==rec['code'];return q
-    if rec['state']!='solved':raise ValueError('not solved '+label)
+    if diagnostic:assert rec['end']==.48 and rec['batch'][0]==0 and rec['frames']==161
+    if rec['state']!='solved' and not diagnostic:raise ValueError('not solved '+label)
     g=mesh(name);d,a,design=restore(name)
     imp=read(OUT/'imports'/(name+'.json'))
     raw=load(LOC/label/'native.npz')
@@ -77,6 +78,7 @@ def analyze(rec):
         material=J[:,2].min()>hard['sampled_J'][0] and J[:,3].max()<hard['sampled_J'][1],
         device_volume=dil.max()<hard['volume_drift'],device_shape=max(rigid_rms)<hard['shape_rms_mm'] and max(rigid_max)<hard['shape_peak_mm'])
     if not full:tests['impact_margin']=J[:,0].min()>.15 and J[:,1].max()<4
+    if diagnostic:tests['excluded_grid']=False
     valid=all(tests.values())
     r=dict(label=label,name=name,source='COMSOL',model=P['model'],key=rec['key'],code=rec['code'],settings=rec['settings'],frames=n,through_ms=t[-1,0]*1000,
         mass_error_mg=mass_error,cm_error_mm=cmerr,moment_error=moment_error,J_min=J[:,0].min(),J_max=J[:,1].max(),min_material=J[:,2].min(),max_material=J[:,3].max(),

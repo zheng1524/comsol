@@ -1,0 +1,6 @@
+{
+ "why": "COMSOL setup refused useratelimit for the selected feature. No time step executed.",
+ "at": "2026-12-28T02:13:32+08:00",
+ "next": "N0a4y",
+ "changed": "Omit unavailable property. Prescribe 0.5 ms for N all endpoints and validations. Keep 3 ms outputs, BDF2, loads, tolerances, mesh and material."
+}

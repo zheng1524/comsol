@@ -22,9 +22,9 @@ Get-Content -LiteralPath .\study\progress.csv -Encoding UTF8
 ~~~
 
 - 首次运行需要 MAG-017A/preserved 和 MAG-017A/study/results.csv，读取路径相对于本目录。env.ps1 指定实验解释器和依赖。原机为 COMSOL 6.1.0.252，含 Optimization Module。新工作区先运行 preflight.py 构建输入、掩膜和静态差分。dry_test.py 仅用隔离临时目录与合成权重测试提案和重建，不启动 COMSOL。
-- start.ps1 支持 first、two、all、resume。前两种只跟踪 B、N 到指定尝试数，all 接续到全部轮次，resume 也复核先前异常暂停项。状态见 local/status.json、local/owner.json，标准输出与错误在 local 下按时间戳分开。第一对 4T 使用 local/start4.log。原生日志为 local/batch/编号/batch.log，采用 GB18030 读取。
+- start.ps1 支持 first、two、all、resume。前两种只跟踪 B、N 到指定尝试数，all 接续到全部轮次，resume 也复核先前异常暂停项，已达到任务书修正上限的 N 标为 persistent，仍保持暂停。状态见 local/status.json、local/owner.json，标准输出与错误在 local 下按时间戳分开。第一对 4T 使用 local/start4.log。原生日志为 local/batch/编号/batch.log，采用 GB18030 读取。
 - soft pause 用 New-Item -ItemType File -Path .\local\PAUSE 请求。已发出的任务保留到退出，后续命令 resume 会清除此标志。进程脱离终端运行，需要主机保持开机唤醒。控制器用排他锁，两路各 2 个核。首次 COMSOL 批处理发出时记时。编译不计，预约的求解即使失败也计入，20 小时或 40 次先到停止派发。每个主例最多四次联合提案，拒步计一次。先完成跟踪组，再轮转并优先补齐较少轮次。两个单次对照及一次消融排在主例之后。
-- 若手动网格缩步或前向中断，保留原记录，定向重试仅把非线性迭代上限从 48 提至 80。未通过数值检查者单列。解析故障先检查原始导出，禁止改动账本以重复派发。异常暂停仅隔离受影响的案例。详见 study/blocked 和 study/retries。
+- 若手动网格缩步或前向中断，保留原记录，非线性迭代上限可从 48 提至 80，自动牛顿阻尼下限设为 10⁻⁷。N0 在 389.25 ms 等处减步，480 ms 落在步内。N0a4x 设置阶段因 useratelimit 属性不可用终止，计入启动。N0a4y 删除此属性，采用 0.5 ms 指定步长，仍每 3 ms 输出。两份 4T 均未通过全域 J 余量和终步检查。N 触发修正上限，diagnose.py 单独重建 2T 至 4T 诊断图与回放。物理、容差不变。跨案例的差距存在时间离散差异，不能当作同一步长下的精确差距。未通过数值检查者单列。解析故障先检查原始导出，禁止改动账本以重复派发。异常暂停仅隔离受影响的案例。详见 study/blocked 和 study/retries。
 - 自动复核、提交和普通推送记录在 local/publish.log，最近核验的远端 SHA 见 local/verified.txt。网络故障保留本地提交，恢复后运行下列命令补推。已有任务在运行时先查看状态，避免并发发布。
 
 ~~~powershell

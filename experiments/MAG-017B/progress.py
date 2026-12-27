@@ -119,6 +119,7 @@ def report(state,blocked):
     for tag in 'BN':
         if not seq[tag]:continue
         lines+=['',f"### {P['seeds'][tag]}",'']
+        lines+=[f'[同尺度构型图](figures/{tag}_history.png) · [推进与风险](figures/{tag}_risk.png) · [同相位回放](figures/{tag}_replay.mp4)','']
         for row in seq[tag]:
             p=pred(row['name']);a=audit(row['baseline']);r=row['name']
             if row['numerical']:lines+=[f"- {r} 数值异常，不能计入改进。"];continue
@@ -127,6 +128,18 @@ def report(state,blocked):
                     f"末 90° 从 {f0[-1]:+.3f} 到 {f1[-1]:+.3f} mm，峰值横漂从 {a['peak_side']:.3f} 到 {v['peak_side']:.3f} mm。"
                     f"同相位 1T / 2T 差为 {v['phase_gaps']['1T']['rms_mm']:.3f} / {v['phase_gaps']['2T']['rms_mm']:.3f} mm。"
                     f"下一亲本为 {row['next_parent']}。"]
+    if (OUT/'diagnostic/N_grid_difference.json').exists():
+        labels=['N0a4','N0a4y']
+        diag=[read(OUT/'diagnostic'/(k+'_grid.json')) for k in labels]
+        lines+=['','## N17004 的 4T 数值诊断','',
+            '两种指定步长均在约 390 ms 回退。中间一次 N0a4x 因求解器属性不可用在积分前终止，已计入启动。两次完整导出均保留为诊断，排除出提案构造和 8T 排名。','',
+            '| 指定步长 ms | 终步 ms | 最低 J | 材料区最低 J | 3T 至 4T 四段推进 mm | 角度链最大差 mm/rad |',
+            '|---:|---:|---:|---:|---|---:|']
+        for d in diag:
+            lines+=[f"| {d['dt_ms']:g} | {d['solver_ended_ms']:g} | {d['min_J']:.4f} | {d['min_dense_J']:.4f} | {listing(d['transient_3T_4T'])} | {d['probe_max_error']:.2e} |"]
+        lines+=['','表中推进发生在计分窗口之前。4T 伴随要求全域 J 大于 0.15 且小于 4，所有实质材料积分点还需介于 0.5 和 1.6。'
+                '时间缩步和局部低 J 不在同一时刻，不能直接判为同一原因。未得到合格 8T 基线，无法判断计分期回退和横漂改善或 B05 与 N17004 的差距。','',
+                '[初形](figures/N_history.png) · [诊断曲线](figures/N_diagnostic.png) · [2T–4T 同相位回放](figures/N_diagnostic.mp4)']
     lines+=['','## 形状与角度的配对验证','']
     if (OUT/'shape_only.json').exists():
         c=read(OUT/'shape_only.json')

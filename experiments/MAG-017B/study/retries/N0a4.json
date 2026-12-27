@@ -1,0 +1,62 @@
+{
+ "label": "N0a4",
+ "next": "N0a4x",
+ "why": "nonuniform grid or interpolated endpoint",
+ "changed": "Newton ceiling 48 to 80, auto damping minimum 1e-7 and rate cutoff off. No tolerance or physics change.",
+ "at": "2026-12-28T02:11:41+08:00",
+ "template_diff": [
+  [
+   "    sf.feature(\"fc\").set(\"dtech\",\"auto\");sf.feature(\"fc\").set(\"initstep\",1.);sf.feature(\"fc\").set(\"maxiter\",48);",
+   "    sf.feature(\"fc\").set(\"dtech\",\"auto\");sf.feature(\"fc\").set(\"initstep\",1.);sf.feature(\"fc\").set(\"maxiter\",80);sf.feature(\"fc\").set(\"minstep\",1.e-7);sf.feature(\"fc\").set(\"useratelimit\",\"off\");"
+  ]
+ ],
+ "original_end_ms": 480.75,
+ "output_ms": 480,
+ "original_forward_reduced_ms": [
+  389.25,
+  390.5,
+  391.75
+ ],
+ "original_batch_status": 0,
+ "classification": "The batch completed. The actual last forward step was not the requested endpoint. Excluded from gradient construction.",
+ "excluded_diagnostic": {
+  "J_all_min": 0.08553211954879683,
+  "J_dense_min": 0.7961165318041328,
+  "max_fill_below_margin": 9.687663787984167e-09,
+  "below_margin_ms": [
+   348,
+   351,
+   459,
+   462,
+   465,
+   468,
+   471,
+   474
+  ],
+  "weak_cells": [
+   727,
+   728
+  ],
+  "weak_centers": [
+   [
+    70.71875,
+    18.53333333333333,
+    1.625
+   ],
+   [
+    70.71875,
+    18.53333333333333,
+    4.875
+   ]
+  ],
+  "early_min": 0.6912837542138781,
+  "load_381_396": [
+   0.8484916181493083,
+   3.771811516292659,
+   3.0421423546970074,
+   0.9146344245509714,
+   0.329399821346189,
+   0.4754224686201598
+  ]
+ }
+}

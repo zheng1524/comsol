@@ -1,0 +1,66 @@
+{
+ "label": "N0a4x",
+ "name": "N0",
+ "key": "1c0cff69b9f0c19705bb58e1fe3176a882298130ffb19859edf99ba14c960f83",
+ "model": "MAG017B-Q1-UV-A2",
+ "source": "COMSOL",
+ "start": "2026-12-28T02:11:42+08:00",
+ "end": 0.48,
+ "code": "1eee10946e81cd441975b11641f4099d84cdf62d698b723b5092aa4ce17c5900",
+ "table": "b8ecefefa9e69c81bf3307c61deaec31f65009222bf169a8bf3b293cd7ad7c28",
+ "mesh": "5e8d633f9cbe94abe371b60bd07ca8752a30e96461b1e7af87e632ebd176ebd9",
+ "state": "failed",
+ "mode": "adjoint",
+ "dt": 0.001,
+ "maxiter": 80,
+ "guard": "auto damping floor 1e-7, rate cutoff off",
+ "settings": "54ec6964bd5ba973b59ef907b2d89216e2fd68a34267b8f0601009c096539257",
+ "compile": [
+  0,
+  13.24
+ ],
+ "batch": [
+  0,
+  32.78
+ ],
+ "log_hash": "fa4b6d54db56170d31c7fde7b43cde254d18a14389e8d6ea79eee4d9e437fd10",
+ "trace": {
+  "last": [],
+  "backward_last": null,
+  "retimed": [],
+  "accepted": 0,
+  "consecutive": true,
+  "version": [
+   "M17 LICENSE true",
+   "M17 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M17 SENS MATERIAL 9"
+  ]
+ },
+ "table_max_error": 0.0,
+ "reason": "ValueError('no completion marker')",
+ "messages": [
+  "M17 INPUTM 1 0.7713998603957346 75278.22480848762 73199.65074836629",
+  "M17 INPUTM 2 -2.6601434233043153 -93064.1005542775 -48621.73575699788",
+  "           当前进度:   0 % - 形成联合体",
+  "M17 MESH 1492 1018",
+  "M17 IMPORT 0 2409.411761134494 0.0",
+  "M17 IMPORT 1 363.32215088232226 0.0",
+  "M17 IMPORT 2 285.3656354943297 0.0",
+  "M17 IMPORT 3 45.48912439587229 0.0",
+  "M17 IMPORT 4 216.84705882350343 0.0",
+  "M17 IMPORT 5 3071.341521369404 0.0",
+  "M17 IMPORT 6 3012.7109360728637 0.0",
+  "M17 IMPORT 7 3050.192607041713 0.0",
+  "M17 IMPORT 8 3098.1531255606196 0.0",
+  "M17 IMPORT 9 2304.0 0.0",
+  "M17 SENS MATERIAL 9",
+  "/***************/",
+  "/*****错误********/",
+  "/***************/",
+  "未知属性。",
+  " - 属性: useratelimit",
+  "保存时间: 1 s.",
+  "总时间: 20 s."
+ ],
+ "finish": "2026-12-28T02:12:28+08:00"
+}

@@ -97,7 +97,7 @@ def surfaces_view(rows,tag):
         p=pred(name) if b is not None else None
         d.line((24,y,w-24,y),fill='#d0dfe4',width=2)
         text(d,26,y+24,name+'   '+s.desc,21,INK,True)
-        ds='待测' if not u else f"{u['signal_D_mm']:.4f} mm/周期"+('' if u['ok'] else '  未通过')
+        ds=('未取得 8T 结果' if (OUT/'blocked'/(tag+'.json')).exists() else '待测') if not u else f"{u['signal_D_mm']:.4f} mm/周期"+('' if u['ok'] else '  未通过')
         text(d,534,y+24,ds,18,TEAL if u and u['ok'] else NOTE,True,'rm')
         pts,boxes=s.points()
         def pixel(v):return np.array([26,y+168])+np.asarray(v)[...,:2]*[5.,-5.]
@@ -211,7 +211,7 @@ def legend(d,y,still):
         text(d,620,y,'白箭头为参考磁向     十字为全质量质心     体积按芯号排列     坐标单位 mm',17,NOTE)
         return
     text(d,620,y,'白箭头随芯体变形     十字为全质量质心     橙色三角为合力作用点投影     坐标单位 mm',17,NOTE)
-def render(scenes,k,title,still=False):
+def render(scenes,k,title,still=False,diagnostic=False):
     W=1664;step=202;top=112;Hh=top+step*len(scenes)+62
     im=Image.new('RGB',(W,Hh),'white');d=ImageDraw.Draw(im)
     d.rectangle((0,0,W,65),fill=INK)
@@ -224,8 +224,8 @@ def render(scenes,k,title,still=False):
         o=np.array([W-66.,32.])
         d.ellipse((*tuple(o-24),*tuple(o+24)),outline='#9fc1cd',width=1)
         arrow(d,o,o+22*np.clip(k/40-2,0,1)*np.array([np.cos(angle),-np.sin(angle)]),'#ffce7b',3)
-        d.rectangle((0,63,int(W*k/320),66),fill='#18b4a3')
-    text(d,26,90,'编号   /   接受情况',17,NOTE,True)
+        d.rectangle((0,63,int(W*((k-80)/80 if diagnostic else k/320)),66),fill='#18b4a3')
+    text(d,26,90,'编号   /   指定步长' if diagnostic else '编号   /   接受情况',17,NOTE,True)
     text(d,240,90,'侧视     X – Y',17,NOTE,True);text(d,957,90,'俯视     X – Z',17,NOTE,True)
     text(d,1636,90,'固定地面坐标    ·    无形变放大',16,NOTE,False,'rm')
     scale=5.8 if still else 4.72
@@ -247,7 +247,7 @@ def render(scenes,k,title,still=False):
             a,b=sc.pos['angles'];p,q=sc.geo['cores']
             labels=[f'芯 1   {a:+.2f}°',f'芯 2   {b:+.2f}°',f'{p:.0f} / {q:.0f} mm³',f"最窄间距  {sc.geo['min_gap']:.2f} mm"]
         else:
-            cm0=sc.y['cm'][160 if k>=160 else 0];u=cm-cm0
+            cm0=sc.y['cm'][160 if k>=160 and not diagnostic else 0];u=cm-cm0
             labels=[f'ΔX   {u[0]:+.3f} mm',f'ΔZ   {u[2]:+.3f} mm',f'侧倾  {sc.roll[k]:+.2f}°',f"{'段均' if sc.partial else '承载'}  {sc.y['load'][k]:.2f} 倍重"]
         for j,v in enumerate(labels):text(d,23,y+86+j*28,v,17,[COL[1],COL[2],NOTE,NOTE][j] if still else NOTE)
         p,boxes=sc.points(k)

@@ -48,7 +48,9 @@ def raw(label):
     f=WORK/label/'batch.log'
     if not f.exists():return []
     return f.read_bytes().decode('gb18030',errors='replace').splitlines()
+def dt_case(name):return .0005 if name[0]=='N' else P['dt_s']
 def summary(lines):
+    dt=next((float(v.split()[2])*1.e3 for v in lines if v.startswith('M17 START ')),1.)
     steps=[]
     for line in lines:
         fields=line.replace(' out ',' ').split()
@@ -56,7 +58,7 @@ def summary(lines):
             steps.append([int(fields[0]),float(fields[1])*1000,float(fields[2])*1000,int(fields[8])])
     head=int(np.argmax([s[1] for s in steps]))+1 if steps else 0
     return dict(last=steps[head-1] if steps else [],backward_last=steps[-1] if len(steps)>head else None,
-                retimed=[s for s in steps if s[2]<.99999][:50],accepted=len(steps),
+                retimed=[s for s in steps if s[2]<dt*.99999][:50],accepted=len(steps),
                 consecutive=all(i+1==s[0] for i,s in enumerate(steps)),version=[u for u in lines if u.startswith(('M17 VERSION','M17 LICENSE','M17 SENS','M17 START','M17 SOLVED','M17 DONE'))])
 def progress(label):
     for line in reversed(raw(label)):
@@ -137,7 +139,7 @@ def alive(pid):
     finally:lib.CloseHandle(ctypes.c_void_p(handle))
 
 def solve(label,name,end=.96,mode='forward',dt=.001,maxiter=48):
-    assert re.fullmatch('[A-Za-z0-9_]+',label) and dt==P['dt_s']
+    assert re.fullmatch('[A-Za-z0-9_]+',label) and dt==dt_case(name)
     dest=TRIAL/(label+'.json');w=WORK/label
     key=restore(name)[2]['key']
     if dest.exists():
@@ -149,12 +151,12 @@ def solve(label,name,end=.96,mode='forward',dt=.001,maxiter=48):
     code,tb=generate(name,end,mode,dt)
     if maxiter!=48:
         assert maxiter==80 and code.count('set("maxiter",48)')==1
-        code=code.replace('set("maxiter",48)','set("maxiter",80)')
+        code=code.replace('set("maxiter",48);','set("maxiter",80);sf.feature("fc").set("minstep",1.e-7);')
     sh=hashlib.sha256(code.encode('ascii')).hexdigest()
     assert code.endswith('\n')
     fixed=filehash(lattice(name))
     r=dict(label=label,name=name,key=key,model=P['model'],source='COMSOL',start=now(),end=end,code=sh,table=sha(tb),
-           mesh=fixed,state='preparing',mode=mode,dt=dt,maxiter=maxiter,settings=digest([S,P,dt,filehash(ROOT/'first.py'),filehash(ROOT/'Robot17.java'),fixed]))
+           mesh=fixed,state='preparing',mode=mode,dt=dt,maxiter=maxiter,guard='auto damping floor 1e-7' if maxiter==80 else 'standard',settings=digest([S,P,dt,filehash(ROOT/'first.py'),filehash(ROOT/'Robot17.java'),fixed]))
     try:execute(r,tb,code)
     except Budget:raise
     except Exception as ex:
@@ -227,7 +229,7 @@ if __name__=='__main__':
     from concurrent.futures import ThreadPoolExecutor
     def run(spec):
         assert spec in ('B0a4','N0a4','B0a8','N0a8')
-        return solve(spec,spec[:2],int(spec[-1])*.12,'adjoint')
+        return solve(spec,spec[:2],int(spec[-1])*.12,'adjoint',dt_case(spec),80 if spec.startswith('N') else 48)
     with exclusive(),ThreadPoolExecutor(2) as pool:
         recover()
         for rec in pool.map(run,sys.argv[1:]):print(rec['label'],rec['state'],rec.get('reason','ok'))

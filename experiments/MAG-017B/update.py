@@ -36,7 +36,7 @@ def combine(parent,a4,a8):
     assert a4['end']==.48 and a8['end']==.96
     for r in [a4,a8]:
         assert r['key']==key and r['name']==parent and r['state']=='solved'
-        assert r['mode']=='adjoint' and r['dt']==P['dt_s']
+        assert r['mode']=='adjoint' and r['dt']==dt_case(parent)
         assert r['measure']['contact_norm']>0 and r['measure']['history_norm']>0
         assert r['trace']['backward_last'][1]==0
         assert audit(r['label'])['valid']

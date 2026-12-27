@@ -6,18 +6,30 @@ def paths(folder):return sorted((OUT/folder).glob('*.json'))
 
 def call_job(key,name,cycles,mode):
     # One targeted retry only on an interrupted solve or a forward grid reduction.
-    for step,label in enumerate([key,key+'x']):
-        r=solve(label,name,cycles*.12,mode,maxiter=(48,80)[step])
+    if name[0]=='N':
+        # The original 1 ms N0a4 ended at 480.75 ms and N0a4x failed at setup.
+        label='N0a4y' if key=='N0a4' else key
+        r=solve(label,name,cycles*.12,mode,dt_case(name),80)
+        if r['state']=='solved':analyze(r)
+        return r
+    # Keep the same successful nonlinear policy through a parent chain.
+    guarded=any(q['name'][0]==name[0] and q['label'].endswith('x') and (TRIAL/(q['label']+'.json')).exists()
+                and rec(q['label'])['state']=='solved' and not rec(q['label'])['trace']['retimed'] for q in ledger()['items'])
+    if (TRIAL/(key+'.json')).exists():guarded=rec(key)['maxiter']==80
+    for step,label in enumerate([key] if guarded else [key,key+'x']):
+        r=solve(label,name,cycles*.12,mode,maxiter=80 if guarded or step else 48)
         tr=r['trace']
         if r['state']=='solved':
             chk=analyze(r)
             if not tr['retimed']:return r
             cause='manual grid reduced'
+        elif tr['retimed']:
+            cause='nonuniform grid or interpolated endpoint'
         elif not tr['last'] or tr['last'][1]>=cycles*120-1.e-5:
             return r
         else:cause='interrupted in forward solve'
-        if not step:
-            put(OUT/'retries'/(key+'.json'),dict(label=key,next=key+'x',why=cause,changed='Newton iteration ceiling 48 to 80 only',at=now()))
+        if not step and not guarded and not (OUT/'retries'/(key+'.json')).exists():
+            put(OUT/'retries'/(key+'.json'),dict(label=key,next=key+'x',why=cause,changed='Newton ceiling 48 to 80, auto damping minimum 1e-7. No tolerance or physics change.',at=now()))
     return r
 
 def endpoint(name,cycles):
@@ -121,7 +133,8 @@ def main(mode):
     from progress import verify_inputs
     recover();verify_inputs()
     blocked={p.stem for p in paths('blocked') if len(p.stem)==1}
-    if mode=='resume':blocked.clear()
+    if mode=='resume':
+        blocked={tag for tag in blocked if read(OUT/'blocked'/(tag+'.json')).get('persistent',False)}
     checkpoint('monitoring',blocked)
     stop=False
     with ThreadPoolExecutor(2) as pool:
@@ -145,7 +158,7 @@ def main(mode):
                 for tag in choices:
                     if len(running)<2:issue(tag)
                 if mode not in ('first','two') and len(running)<2 and 'R' not in set(running.values())|blocked:
-                    if item_count('R')<level and all(tag in blocked or item_count(tag)>=1 for tag in 'BN'):issue('R')
+                    if item_count('R')<level and (bool(blocked & set('BN')) or all(item_count(tag)>=1 for tag in 'BN')):issue('R')
             if not running:break
             collect()
         if mode not in ('first','two') and not stop:

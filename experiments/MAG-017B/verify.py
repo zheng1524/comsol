@@ -66,6 +66,15 @@ def check(require_local=False):
                 assert d['next_parent']==name
             else:assert d['next_parent']==p['parent']
         log('verified route',tag,len(seq),parent)
+    for path in (OUT/'diagnostic').glob('*_grid.json'):
+        diag=read(path);lab=diag['label']
+        r=rec(lab);v=load(OUT/'evidence'/(lab+'.npz'))
+        assert diag['excluded'] and diag['forward_reduced'] and r['trace']['backward_last'][1]==0
+        assert not (AUD/(lab+'.json')).exists()
+        np.testing.assert_allclose(v['J'][:,0].min(),diag['min_J'])
+        np.testing.assert_allclose(v['J'][:,2].min(),diag['min_dense_J'])
+        np.testing.assert_allclose(np.diff(v['cm'][120::10,0]),diag['transient_3T_4T'])
+        np.testing.assert_allclose(diag['terminal_gradient_per_rad'],diag['stress_probe'],rtol=1e-6,atol=1e-8)
     if (OUT/'shape_only.json').exists():
         a=read(OUT/'shape_only.json')
         np.testing.assert_allclose(a['shape_change']+a['angle_on_new_shape'],a['joint_change'])

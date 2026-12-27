@@ -1,0 +1,19 @@
+{
+ "tag": "N",
+ "stage": "4T numerical checks",
+ "at": "2026-12-28T03:17:14+08:00",
+ "error": "Both completed 4T exports show reductions near 390 ms and minimum J below 0.15 in dilute cells 727 and 728. No usable baseline.",
+ "prior": {
+  "tag": "N",
+  "at": "2026-12-28T02:12:28+08:00",
+  "error": "adjoint incomplete N0a4x ValueError('no completion marker')",
+  "stage": "attempt"
+ },
+ "persistent": true,
+ "labels": [
+  "N0a4",
+  "N0a4x",
+  "N0a4y"
+ ],
+ "action": "Paused at correction limit. Do not dispatch any N trajectory without a revised numerical study."
+}

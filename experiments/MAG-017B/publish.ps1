@@ -15,7 +15,7 @@ if($LASTEXITCODE -ne 0){throw 'Unexpected ancestry'}
 $prefix='experiments/MAG-017B'
 $outside=@(git diff --cached --name-only | Where-Object {$_ -notlike "$prefix/*"})
 if($LASTEXITCODE -ne 0 -or $outside.Count -gt 0){throw 'Unrelated changes staged. Preserved locally.'}
-$files=@('common.py','config.json','control.py','controller.py','dry_test.py','first.py','gauss.py','geometry.py','instrument.py','judge.py','mapping.py','material_change.py','native.py','preflight.py','progress.py','protocol.json','pullback.py','read_seeds.py','Robot17.java','shape.py','solid.py','surface.py','update.py','verify.py','views.py','env.ps1','publish.ps1','start.ps1','status.ps1','README.md','REPORT.md','TASK_MAG_017B.md','.gitattributes','.gitignore','study','figures')
+$files=@('common.py','config.json','control.py','controller.py','dry_test.py','diagnose.py','first.py','gauss.py','geometry.py','instrument.py','judge.py','mapping.py','material_change.py','native.py','preflight.py','progress.py','protocol.json','pullback.py','read_seeds.py','Robot17.java','shape.py','solid.py','surface.py','update.py','verify.py','views.py','env.ps1','publish.ps1','start.ps1','status.ps1','README.md','REPORT.md','TASK_MAG_017B.md','.gitattributes','.gitignore','study','figures')
 $files=@($files | ForEach-Object {"$prefix/$_"} | Where-Object {Test-Path -LiteralPath $_})
 git add -- $files
 if($LASTEXITCODE -ne 0){throw 'Staging failed'}
