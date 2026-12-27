@@ -1,0 +1,4 @@
+source_json,family,evidence,reason
+MAG-015/study/design/R1_free.json,3163_019,MAG-015/study/outcomes.csv + tracks/R1_free.npz | COMSOL generalized-alpha 321 frames D=1.504818 roll=0.232 side=0.07346 support=0.98262 no slide,第一轮联合中间件四周期均前进。去掉同轮微扰及紧贴末版的 R2_cores 留一处中间进度
+MAG-015/study/design/S03.json,3163_037,MAG-015/study/screening.csv + screen/S03.npz | self Q1 321 frames D=0.757166 roll=0.362 side=0.05075 no slide load not archived,037 三件中推进最高且四周期稳定。电池与 PCB 前后次序反转。承载本轮实测
+MAG-015/study/design/S02.json,3163_019,MAG-015/study/screening.csv + screen/S02.npz | self Q1 321 frames D=0.949892 roll=0.292 side=0.30355 no slide load not archived,旧自研次高且四周期均前进。电池抬高 1.5 mm 改变倾角且偏置翻侧。横漂风险须重测。与同源件共享一席

@@ -1,0 +1,11 @@
+*.csv -text
+*.tsv -text
+*.npz -text
+*.png -text
+*.gif -text
+*.mp4 -text
+*.md -text
+*.py -text
+*.json -text
+*.html -text
+*.txt -text

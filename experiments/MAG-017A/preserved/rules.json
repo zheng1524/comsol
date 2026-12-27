@@ -1,0 +1,14 @@
+{
+ "experiment": "MAG-017A V3 Q1, conservative volume quadrature, 0 to 8T from rest",
+ "parallel": 2, "seconds": 3600, "charges": 32,
+ "front": ["N17005_common", "B03_common"],
+ "schedule": "Two monitored common cases. Finish other native/history and common before paired. Charge each start. Do not duplicate a success.",
+ "numerical": "Missing input, incomplete 40000 steps, determinant outside (0.15,4) at integrated cells, non-finite, failed mass or impulse audit or timeout are unscored. Keep the step and partial evidence separately.",
+ "measurement": "All mass, X(8T)-X(4T) divided by 4. Last four cycles, inclusive endpoints for position, left samples every 3 ms for pressure and sliding. Roll from initially horizontal PCB over 0..8T.",
+ "advance": "All four dx positive. Decay if last two mean below 75 percent of first two and drop >0.08 mm or two successive final declines to <70 percent of max with drop >0.08 mm.",
+ "roll_deg": 12, "peak_z_mm": 2, "slide_z_mm": 0.35, "slide_v_integral_mm": 0.5,
+ "slide": "Two consecutive cycles with same sign of dz, both over both limits. Integral of load weighted abs(vz) only when load >0.01 weight.",
+ "bearing": "Normal impulse divided by weight and duration in (0.8,1.2). Report 3 ms weak samples (<0.1 weight), flag isolated zero (<1e-8), reject adjacent zeros or continuous air >=6 ms by stepwise impulse.",
+ "admission": "Require upright, roll, drift, support, flight, no slide, positive progress and no decay. Failed physical gates retain measured D only for diagnosis.",
+ "selection": "Rank highest valid D per layout. B two highest. N highest plus one distinct sustained layout, preferring higher valid D and different core position / separation. History one per family, up to two. Underfilled groups identify diagnostic fallbacks without reclassifying failed cases."
+}
