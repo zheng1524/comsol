@@ -1,6 +1,6 @@
 # MAG-017B · 外壳、双芯和两整芯磁向联合更新
 
-[简报](REPORT.md) · [逐次启动](study/progress.csv) · [等尝试数比较](study/matched.csv) · [任务书](TASK_MAG_017B.md)
+[简报](REPORT.md) · [前台交接](HANDOFF.md) · [逐次启动](study/progress.csv) · [等尝试数比较](study/matched.csv) · [任务书](TASK_MAG_017B.md)
 
 固定起点为 [0dace8d](https://github.com/zheng1524/comsol/commit/0dace8d7a00e2d487ff9b66e26b19e4137c51191)。MAG-017A 的初筛数据只作参照。只有本分支原生求解且通过检查的结果进入有效比较。编号首字母 B、N、R 分别为 B05_paired、N17004_common、R2_corrected_native，C、D 为 B05_common、B03_common。0 为起点，1 至 4 为尝试序号，a4、a8、v 表示两个终端伴随与独立正算，x 表示有记录的重试，s 为新形状配原角度。
 
