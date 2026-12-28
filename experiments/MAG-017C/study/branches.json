@@ -1,6 +1,6 @@
 {
  "JOINT": {
-  "status": "FROZEN",
+  "status": "STOPPED",
   "events": [
    {
     "at": "2026-12-29T01:52:50+08:00",
@@ -14,8 +14,35 @@
      1.0,
      1
     ]
+   },
+   {
+    "at": "2026-12-29T01:53:30+08:00",
+    "status": "RETEST",
+    "correction": "保持 1 ms、容差与物理不变。仅将牛顿上限 48 调至 80，阻尼下限设为 1e-7。"
+   },
+   {
+    "at": "2026-12-29T02:18:59+08:00",
+    "status": "FROZEN",
+    "affected": "JXA",
+    "reason": "retiming",
+    "log_hash": "b1cc514f1a3b9e62a65a3d5898e5d0855fd75f6ea1137f27bb4eebdc8a83ac8b",
+    "step": [
+     961,
+     960.25,
+     1.0,
+     1
+    ]
+   },
+   {
+    "at": "2026-12-29T02:18:59+08:00",
+    "status": "STOPPED",
+    "reason": "复验仍失败",
+    "affected": "JXA",
+    "issues": [
+     "retiming"
+    ]
    }
   ],
-  "used": 0
+  "used": 1
  }
 }

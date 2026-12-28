@@ -1,0 +1,26 @@
+{
+ "group": "J",
+ "kind": "candidate",
+ "branch": "JOINT",
+ "labels": [
+  "JA"
+ ],
+ "cores": [
+  8
+ ],
+ "epoch": 1798478880.581387,
+ "end": 1798480370.1989672,
+ "elapsed": 1489.6175801753998,
+ "count": 1,
+ "valid": 0,
+ "ok": false,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [
+  "retiming"
+ ],
+ "rate": 0.0
+}

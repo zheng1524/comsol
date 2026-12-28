@@ -1,0 +1,73 @@
+{
+ "label": "JXA",
+ "name": "B2",
+ "mode": "forward",
+ "branch": "JOINT",
+ "group": "JX",
+ "end": 0.96,
+ "dt": 0.001,
+ "np": 8,
+ "model": "MAG017C-Q1-UV-6",
+ "retest": true,
+ "maxiter": 80,
+ "start": "2026-12-29T01:53:31+08:00",
+ "epoch": 1798480411.8339572,
+ "state": "failed",
+ "source": "COMSOL",
+ "mesh": "6eac0cd4e9150d438d7aeb11f1cfc7910f556f77421cbf075add99c28ad33f51",
+ "key": "16a67e280bdf61e6701b8351b708fe1e3364aeed9e960baaeabba8957330b9ab",
+ "table": "d46e5d16e2eb410b8998011468007165c5e4be929ff0501187d169d8dea8d563",
+ "code": "b629d318e467ad94106551ce83afcfcd3889b2abb424821faaacef9a28c5a41e",
+ "M": "4e752039849e8adcaca9df34c3eb3a07f06ca07d1f394e4cf07a171176ea816b",
+ "settings": "ae511f28ee85c94051eb479226982d4a3f39708b6c106fe63bc29d1267d1188f",
+ "compile_s": 9.539191961288452,
+ "batch_epoch": 1798480421.8119938,
+ "checkout_seen": 12.37468695640564,
+ "solve_start": 1798480452.7285435,
+ "solve_end": 1798481925.6400287,
+ "peak_mib": 895.41015625,
+ "cpu_s": 11591.21875,
+ "cpu_avg": 7.657324315368792,
+ "tree_processes": 4,
+ "wall_s": 1513.742695569992,
+ "rc": 0,
+ "trace": {
+  "cores": [
+   8
+  ],
+  "step_sha": "8487bd3a2b3b883db86836bc3fa7faa1c86b870dd9bed96df220915e19aae457",
+  "uniform": false,
+  "last": [
+   961,
+   960.25,
+   1.0,
+   1
+  ],
+  "backward_last": null,
+  "retimed": [
+   [
+    551,
+    550.25,
+    0.25,
+    1
+   ]
+  ],
+  "accepted": 961,
+  "consecutive": true,
+  "version": [
+   "M17 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M17 START 0.001 0.96",
+   "M17 SOLVED 1490.8498755",
+   "M17 DONE 1499.3058917"
+  ]
+ },
+ "opt_available": true,
+ "license_wait_flag": false,
+ "log_hash": "b1cc514f1a3b9e62a65a3d5898e5d0855fd75f6ea1137f27bb4eebdc8a83ac8b",
+ "solve_s": 1472.7971532000001,
+ "product_check_s": 0.0068925,
+ "issue": "retiming",
+ "finish": "2026-12-29T02:18:59+08:00",
+ "finished_epoch": 1798481939.0504858,
+ "e2e_s": 1527.2165286540985
+}
