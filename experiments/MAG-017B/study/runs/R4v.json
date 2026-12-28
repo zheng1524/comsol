@@ -1,0 +1,22 @@
+{
+ "label": "R4v",
+ "name": "R4",
+ "key": "5b53a85c78e68082256b17e52164b75d3370c9d57db48b910b203453ebdf15bd",
+ "model": "MAG017B-Q1-UV-A2",
+ "source": "COMSOL",
+ "start": "2026-12-28T13:15:39+08:00",
+ "end": 0.96,
+ "code": "afa11019aa0af7df59e6890a499bcb2ee2bef372e8fd7df32216f9026e2211b1",
+ "table": "75550b3264dae1a52738637e5ce9609ee0e4d6e0df79f0f20a7de36e0b0e53e0",
+ "mesh": "7d5fd7ee1089017eda7416edef0d3acae203bbdf1abd380de013b2b004480e15",
+ "state": "reserved",
+ "mode": "forward",
+ "dt": 0.001,
+ "maxiter": 48,
+ "guard": "standard",
+ "settings": "164839bd080a61ab863e47aa9f838059be6f625417ec4ce74b4754e9696c379b",
+ "compile": [
+  0,
+  10.41
+ ]
+}
