@@ -1,0 +1,14 @@
+{
+ "label": "A2A",
+ "code": "b37ba3dff9819d108cb23c25926a5de124ba811c9122cdb5158e67299dc2c236",
+ "ok": true,
+ "valid": true,
+ "motion": true,
+ "D6": null,
+ "S6": null,
+ "reference": "F2A",
+ "cm_max_mm": 7.105427357601002e-15,
+ "issue": "",
+ "checked": "2026-12-29T00:50:26+08:00",
+ "checked_epoch": 1798476626.4872205
+}

@@ -1,0 +1,24 @@
+{
+ "group": "A8",
+ "kind": "adjoint",
+ "branch": "OPT",
+ "labels": [
+  "A8A"
+ ],
+ "cores": [
+  8
+ ],
+ "epoch": 1798476627.524689,
+ "end": 1798478871.2390006,
+ "elapsed": 2243.7143115997314,
+ "count": 1,
+ "valid": 1,
+ "ok": true,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [],
+ "rate": 1.604482344917281
+}

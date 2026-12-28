@@ -1,0 +1,24 @@
+{
+ "group": "A2",
+ "kind": "adjoint",
+ "branch": "OPT",
+ "labels": [
+  "A2A"
+ ],
+ "cores": [
+  8
+ ],
+ "epoch": 1798476194.255695,
+ "end": 1798476626.4872205,
+ "elapsed": 432.2315254211426,
+ "count": 1,
+ "valid": 1,
+ "ok": true,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [],
+ "rate": 8.328869571677721
+}

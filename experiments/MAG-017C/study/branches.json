@@ -1,0 +1,21 @@
+{
+ "JOINT": {
+  "status": "FROZEN",
+  "events": [
+   {
+    "at": "2026-12-29T01:52:50+08:00",
+    "status": "FROZEN",
+    "affected": "JA",
+    "reason": "retiming",
+    "log_hash": "f2d928db0d5caafecb80d337ce0700b44d534e1a46db03f2b3ba3bfcd6b8b77d",
+    "step": [
+     961,
+     960.25,
+     1.0,
+     1
+    ]
+   }
+  ],
+  "used": 0
+ }
+}

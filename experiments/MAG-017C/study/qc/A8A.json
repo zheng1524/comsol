@@ -1,0 +1,22 @@
+{
+ "label": "A8A",
+ "code": "c92c034beca7788fae3749e6df19c9372fd08de79adbb295d517657f0fa70db7",
+ "ok": true,
+ "valid": true,
+ "motion": true,
+ "D6": 2.652295190002809,
+ "S6": 15.913771140016856,
+ "reference": "F2A",
+ "cm_max_mm": 3.552713678800501e-14,
+ "D6_error": 0.0,
+ "gradient_relative": {
+  "table": 2.640576411358366e-12,
+  "angle": 1.899342616403702e-12,
+  "direct": 0.0,
+  "probe": 1.9008866140019876e-12
+ },
+ "gradient_reference": "REF8A",
+ "issue": "",
+ "checked": "2026-12-29T01:27:51+08:00",
+ "checked_epoch": 1798478871.2390006
+}
