@@ -1,0 +1,79 @@
+{
+ "label": "D0v",
+ "name": "D0",
+ "key": "49e5261b3fa18d063e812102b6c878a3a894f408c555ccc175516ab92899f2b7",
+ "model": "MAG017B-Q1-UV-A2",
+ "source": "COMSOL",
+ "start": "2026-12-28T13:59:25+08:00",
+ "end": 0.96,
+ "code": "aa5d6884c72120d286ca1c49d23d20de2183eb7aafc7acdc8ba1425c8ae753c3",
+ "table": "f2a56b46402aac7380d51a3bfbde1f19f7bbef43456f31994bb0cfe01f219e68",
+ "mesh": "0c75fdb51197d66135c4d1ef098ecc83eace3e0433f01cb02a63fe2ff2e42c81",
+ "state": "solved",
+ "mode": "forward",
+ "dt": 0.001,
+ "maxiter": 48,
+ "guard": "standard",
+ "settings": "a79baa8c73134502712d5d7189492293bda9a261b4f3b2e0922646174640888e",
+ "compile": [
+  0,
+  12.78
+ ],
+ "batch": [
+  0,
+  2661.84
+ ],
+ "log_hash": "c1009028e1a68fcd6f0b564e6b0b037b7cc99f485559f5161204d0f73594a0bb",
+ "trace": {
+  "last": [
+   960,
+   960.0,
+   1.0,
+   0
+  ],
+  "backward_last": null,
+  "retimed": [],
+  "accepted": 960,
+  "consecutive": true,
+  "version": [
+   "M17 LICENSE true",
+   "M17 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M17 START 0.001 0.96",
+   "M17 SOLVED 2638.0235476000003",
+   "M17 DONE 2648.1633723"
+  ]
+ },
+ "table_max_error": 0.0,
+ "export": [],
+ "frames": 321,
+ "core_volume_mm3": [
+  1400.0000034734055,
+  1399.9998881782901
+ ],
+ "M_A_m": [
+  [
+   75278.2248084877,
+   73199.65074836645
+  ],
+  [
+   -93064.1005542772,
+   -48621.73575699772
+  ]
+ ],
+ "M_abs_error": 2.9103830456733704e-10,
+ "input_rows": [
+  [
+   1.0,
+   0.7713998603957346,
+   75278.22480848762,
+   73199.65074836629
+  ],
+  [
+   2.0,
+   -2.6601434233043153,
+   -93064.1005542775,
+   -48621.73575699788
+  ]
+ ],
+ "finish": "2026-12-28T14:44:01+08:00"
+}
