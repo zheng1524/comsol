@@ -1,0 +1,146 @@
+{
+ "B": {
+  "id": "B0",
+  "row": {
+   "run_id": "B05_paired",
+   "id": "B05",
+   "group": "B",
+   "pair": "5",
+   "mode": "paired",
+   "angle_source": "N17007",
+   "angle1_deg": "153.42841792465111",
+   "angle2_deg": "-22.774715241270883",
+   "low_X_core": "1",
+   "native": "False",
+   "geometry_key": "eb3bd748990a4d5b1acdf8009908ce8aa007ab479ecef245b05e1a7c2add861e",
+   "input_id": "08406710f76de26efde2985b1a0dcec3709f9272a193d2f0a22e72ec7caac695",
+   "source_json": "",
+   "family": "B05",
+   "evidence": "",
+   "reason": ""
+  },
+  "pose": {
+   "Q": [
+    [
+     40,
+     6.1,
+     0.0
+    ],
+    [
+     74,
+     5.0,
+     0.0
+    ]
+   ],
+   "tilt_deg": [
+    0.0,
+    0.0
+   ],
+   "angles": [
+    153.42841792465111,
+    -22.774715241270883
+   ],
+   "seed": 17105,
+   "parent": "independent_B05",
+   "symmetric": true
+  },
+  "original_geometry_angles": [
+   44.19795631765649,
+   -152.41499105482006
+  ],
+  "hashes": [
+   "e559872f848ebdb146c68b13f6d08e654c6056ca9da4b4cf4ca0e59dae84421f",
+   "2e3fb1dc36d2079b4c28357385f87794e43fdd4a39be669d2627081c253ca07b",
+   "29c9c9f513f84aa2bb35ade421b8edd18d95aaf03ebc575ae8efdbb4cc0c11dd"
+  ],
+  "geometry": {
+   "ok": true,
+   "gel": 10400.000049993749,
+   "cores": [
+    1619.9999507979926,
+    1180.0000093299006
+   ],
+   "mg": 17682.799978693238,
+   "spans": [
+    76.02201099999999,
+    12.180442289839299,
+    18.480920254623825
+   ],
+   "lower": [
+    11.977989,
+    1.5,
+    -9.240460127311914
+   ],
+   "upper": [
+    88.0,
+    13.680442289839299,
+    9.240460127311913
+   ],
+   "thickness": [
+    [
+     6.0,
+     1,
+     0
+    ],
+    [
+     4.0,
+     1,
+     0
+    ],
+    [
+     3.5,
+     1,
+     0
+    ]
+   ],
+   "lead": true,
+   "clearances_mm": [
+    20.0,
+    2.719550687824496,
+    1.5,
+    15.5,
+    2.0825390000000006,
+    2.5,
+    32.5,
+    2.1831580000000006,
+    3.0,
+    3.0
+   ],
+   "min_gap": 1.5,
+   "trial_margin_mm": 0.5,
+   "mean_z": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asymmetry": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cover_min_field": 0.0,
+   "reason": "ok"
+  },
+  "center": [
+   [
+    24.0,
+    7.5,
+    0.0
+   ],
+   [
+    55.0,
+    7.5,
+    0.0
+   ]
+  ],
+  "key": "f3d0b6ff3be34aeb279a5380936658e55f44d1f14e7bd7e506e8737d14393ccf",
+  "initial_id": "08406710f76de26efde2985b1a0dcec3709f9272a193d2f0a22e72ec7caac695",
+  "files": {
+   "plan_all.csv": "740ecb10e895a960770e2b1064cf38a50f53d6b303e597ae144910d338a9cc0e",
+   "bind17.py": "58268f2c259c4bbf71d9135e3c3e505892e38dc9648edfb1e5ebe4e4f5f76c3c",
+   "config.json": "750b5833ac2c514d2afd1023b4c6175838c4a85cf966992944e2cbca5507aaac",
+   "inputs/B05.npz": "c5cde0ed2e4b28c6ee0869d76c3a1eaf5ab58cf481165f2f131e2c346722aa11",
+   "inputs/B05.json": "ed1dfac8903f41f8deafd3a6da1f22de9c8952cc057b7019f0f443d79296a9ed"
+  }
+ }
+}

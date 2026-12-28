@@ -1,0 +1,9 @@
+local/
+__pycache__/
+*.pyc
+*.nb[ci]
+*.part
+*.class
+*.mph*
+*.err
+*.log

@@ -1,0 +1,19 @@
+{
+ "cpu": "AMD Ryzen 7 6800H with Radeon Graphics",
+ "installed_gib": 16.0,
+ "physical": 8,
+ "logical": 16,
+ "affinity": 16,
+ "available_cores": 8,
+ "efficiency_classes": [
+  0
+ ],
+ "parked": 8,
+ "at": "2026-12-28T20:23:31+08:00",
+ "cpu_pct": 12.2,
+ "visible_gib": 15.192100524902344,
+ "free_gib": 2.9296913146972656,
+ "disk_work_gib": 11.079719543457031,
+ "disk_system_gib": 13.763648986816406,
+ "other_solvers": 0
+}

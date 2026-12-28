@@ -1,0 +1,17 @@
+{
+ "items": [
+  {
+   "label": "F2A",
+   "branch": "F2",
+   "group": "F2",
+   "np": 2,
+   "state": "reserved",
+   "epoch": 1798460769.3006635,
+   "at": "2026-12-28T20:26:09+08:00",
+   "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a"
+  }
+ ],
+ "epoch": 1798460769.3006635,
+ "start": "2026-12-28T20:26:09+08:00",
+ "limit": 28800
+}

@@ -1,0 +1,10 @@
+{
+ "binary_version": "6.1.0.252",
+ "license_tool": "lmutil v11.18.3.0",
+ "uncounted_indicator": true,
+ "server_directive": false,
+ "optimization_indicator": true,
+ "family": "unknown",
+ "school_third_party_cloud": "unknown",
+ "source": "Read-only check of binary file version, lmver and local license directives. No raw license data stored."
+}

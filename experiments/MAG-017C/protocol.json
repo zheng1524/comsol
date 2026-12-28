@@ -1,0 +1,96 @@
+{
+ "deadline_s": 28800,
+ "parallel": 4,
+ "dt_s": 0.001,
+ "output_ms": 3,
+ "hard": {
+  "sampled_J": [
+   0.5,
+   1.6
+  ],
+  "all_J_positive": true,
+  "dense": 0.01,
+  "max_penetration_mm": 0.25,
+  "volume_drift": 0.1,
+  "shape_rms_mm": 0.15,
+  "shape_peak_mm": 0.5,
+  "roll_deg": 12,
+  "side_mm": 2,
+  "mean_support": [
+   0.8,
+   1.2
+  ],
+  "flight": "no two adjacent unloaded 3 ms samples. Finer duration unknown",
+  "sustained": "two adjacent same-direction |dZ|>0.35 with integrated abs(vz) load-weighted >0.50 in each",
+  "slow": "late<0.75 early and drop>0.08 or last two successive drops, last<0.70 maximum and decline>0.08",
+  "net": "4T-8T only, 4 positive cycles. 2T-8T all six: tilt, slip, side, flight",
+  "self_contact": "sampled hard shell at 1 mm voxel resolution, distance <0.52 for reference separation >3 mm",
+  "static": "1.045 mm sampled minimum bridge; 0.5 percent volumes; Z interval and 1.5 mm neck erosion",
+  "mean_support_rule": "both 3 ms sampled and vertical momentum balance"
+ },
+ "base": "fed366451c24ecc12d64df9e680eca1bf9031b54",
+ "scheme": "BDF2",
+ "model": "MAG017C-Q1-UV-6",
+ "integrator": "BDF manual 2, 1ms, output each 3ms, adjoint fromforward",
+ "form": "mixed",
+ "endpoints": [
+  0.24,
+  0.96
+ ],
+ "mask": "one fixed per initial design",
+ "pitch_mm": 0.5,
+ "blur_mm": 2,
+ "peak_mm": 0.13,
+ "allow_joint": true,
+ "max_launches": 18,
+ "max_rounds": 1,
+ "seeds": {
+  "B": "B05_paired"
+ },
+ "angle_limit_deg": 2.0,
+ "maxiter": 48,
+ "objective": "S6 mm; gradient and resolution D6 mm/T, frames 80..320",
+ "baseline": "F2",
+ "forward": {
+  "F2": [
+   2,
+   1
+  ],
+  "P22": [
+   2,
+   2
+  ],
+  "F4": [
+   4,
+   1
+  ],
+  "F8": [
+   8,
+   1
+  ],
+  "P42": [
+   4,
+   2
+  ],
+  "P24": [
+   2,
+   4
+  ]
+ },
+ "trust": {
+  "delta": 1.0,
+  "rms": 0.01,
+  "deg": 0.2,
+  "min_gain": 0.003,
+  "low": 0.1,
+  "shrink_below": 0.4,
+  "grow_above": 0.75,
+  "edge": 0.8,
+  "shrink": 0.5,
+  "grow": 1.5,
+  "ceiling": 2.0,
+  "risk": 0.75
+ },
+ "fallback_maxiter": 80,
+ "physical": 8
+}
