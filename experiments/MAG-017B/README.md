@@ -4,6 +4,15 @@
 
 固定起点为 [0dace8d](https://github.com/zheng1524/comsol/commit/0dace8d7a00e2d487ff9b66e26b19e4137c51191)。MAG-017A 的初筛数据只作参照。只有本分支原生求解且通过检查的结果进入有效比较。编号首字母 B、N、R 分别为 B05_paired、N17004_common、R2_corrected_native，C、D 为 B05_common、B03_common。0 为起点，1 至 4 为尝试序号，a4、a8、v 表示两个终端伴随与独立正算，x 表示有记录的重试，s 为新形状配原角度。
 
+## 四轮构型与运动
+
+| 案例 | 真实改形 | 推进与风险 | 同相位回放 |
+|---|---|---|---|
+| B05 配对磁向 | [初形与四次提案](figures/B_history.png) | [曲线](figures/B_risk.png) | [4T–8T](figures/B_replay.mp4) |
+| R2 修正原向 | [初形与四次提案](figures/R_history.png) | [曲线](figures/R_risk.png) | [4T–8T](figures/R_replay.mp4) |
+
+B3、B4 均为 B1 的缩步提案。两次验证及各自的数值复核均出现非线性缩步，图中标为仅诊断。R0 代表 R2_corrected_native 的初形，R1 至 R4 分别代表它的四次提案。用原机本地完整场重建 R 系列图像及回放时，可调用 views.draw_case('R')。
+
 ## 查进度与续跑
 
 在原机 PowerShell 的本实验目录执行。状态命令不会启动计算。正常完成和命中预算后无需续跑。
