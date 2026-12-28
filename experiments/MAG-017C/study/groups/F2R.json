@@ -1,0 +1,24 @@
+{
+ "group": "F2R",
+ "kind": "forward",
+ "branch": "F2",
+ "labels": [
+  "F2RA"
+ ],
+ "cores": [
+  2
+ ],
+ "epoch": 1798468924.203988,
+ "end": 1798471171.6854408,
+ "elapsed": 2247.481452703476,
+ "count": 1,
+ "valid": 1,
+ "ok": true,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [],
+ "rate": 1.601792973939603
+}
