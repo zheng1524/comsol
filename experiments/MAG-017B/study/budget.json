@@ -268,10 +268,12 @@
    "label": "R4v",
    "name": "R4",
    "kind": "forward",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-28T13:15:49+08:00",
    "epoch": 1798434949.5523603,
-   "code": "afa11019aa0af7df59e6890a499bcb2ee2bef372e8fd7df32216f9026e2211b1"
+   "code": "afa11019aa0af7df59e6890a499bcb2ee2bef372e8fd7df32216f9026e2211b1",
+   "end": "2026-12-28T13:58:59+08:00",
+   "seconds": 2589.630465745926
   }
  ],
  "epoch": 1798392963.6669614,
