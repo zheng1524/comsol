@@ -301,10 +301,12 @@
    "label": "R4sv",
    "name": "R4s",
    "kind": "forward",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-28T14:48:18+08:00",
    "epoch": 1798440498.0665998,
-   "code": "0e51e4b2eb6bfee2ce36db0181153a7ef7073fcc784928bf2cbd48c16c0e9670"
+   "code": "0e51e4b2eb6bfee2ce36db0181153a7ef7073fcc784928bf2cbd48c16c0e9670",
+   "end": "2026-12-28T15:33:08+08:00",
+   "seconds": 2690.6323716640472
   }
  ],
  "epoch": 1798392963.6669614,

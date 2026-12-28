@@ -1,0 +1,17 @@
+{
+ "parent": "R3",
+ "joint": "R4",
+ "control": "R4s",
+ "validation": "R4sv",
+ "ok": true,
+ "failed": [],
+ "D_parent": 1.9508030833355612,
+ "D_shape": 1.9836357594108058,
+ "D_joint": 2.107582471115169,
+ "shape_change": 0.03283267607524465,
+ "angle_on_new_shape": 0.12394671170436311,
+ "joint_change": 0.15677938777960776,
+ "resolution": 0.003,
+ "qualified": true,
+ "at": "2026-12-28T15:33:13+08:00"
+}
