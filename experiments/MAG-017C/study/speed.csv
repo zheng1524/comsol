@@ -1,0 +1,2 @@
+config,cores,count,n,qualified,seconds,wall,success,rate,low,high,single_speed,throughput_factor
+2×1,2,1,1,1,2318.111328601837,2318.111328601837,1,1.5529883986078143,2318.111328601837,2318.111328601837,1.0,

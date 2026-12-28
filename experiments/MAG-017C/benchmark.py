@@ -95,7 +95,8 @@ def check_run(r):
         # Supervised baseline was audited before controller attachment.
         q.update(checked_epoch=(AUD/'F2A.json').stat().st_mtime,checked=audit(lab)['checked'])
     put(path,q)
-    if issue:gates.freeze(r['branch'],lab,issue,log_hash=r.get('log_hash'),step=(r.get('trace') or {}).get('last'))
+    if issue and not stopped(r['branch']):
+        gates.freeze(r['branch'],lab,issue,log_hash=r.get('log_hash'),step=(r.get('trace') or {}).get('last'))
     log('checked',lab,q['ok'],issue)
     return q
 
@@ -104,7 +105,7 @@ def summarize(group,kind,rs):
     t0,t1,elapsed=timing(rs);cross=overlap(rs)
     ok=all(q['ok'] for q in qs) and cross['ok']
     branch=rs[0]['branch'];issues=[q['issue'] for q in qs if not q['ok']]
-    if not issues and not cross['ok']:
+    if not issues and not cross['ok'] and not stopped(branch):
         gates.freeze(branch,group,'no_overlap');issues=['no_overlap']
     q=dict(group=group,kind=kind,branch=branch,labels=[r['label'] for r in rs],cores=[r['np'] for r in rs],
            epoch=t0,end=t1,elapsed=elapsed,count=len(rs),valid=sum(int(q['ok']) for q in qs),ok=ok,checks=cross,issues=issues)
@@ -123,6 +124,15 @@ def series(branch,group,kind,specs,checkpoint,reserve=0):
         name=group+('X' if retry else '')
         got=group_record(name)
         if not got:
+            def on_result(r):
+                q=check_run(r)
+                if q['ok'] or stopped(branch):return
+                if retry or gates.info(branch)['used'] or q['issue']!='retiming':
+                    gates.stop(branch,'复验仍失败' if retry else '无可确认的针对性修正，隔离该分支',
+                               affected=r['label'],issues=[q['issue']])
+                    checkpoint('stopped-'+r['label'])
+                else:
+                    checkpoint('frozen-'+r['label'])
             if retry and gates.info(branch)['status']=='FROZEN':
                 gates.amend(branch,'保持 1 ms、容差与物理不变。仅将牛顿上限 48 调至 80，阻尼下限设为 1e-7。')
             if not (branch=='F2' and not retry and runfile('F2A').exists() and gates.info(branch)['status']=='FROZEN'):
@@ -132,24 +142,23 @@ def series(branch,group,kind,specs,checkpoint,reserve=0):
             if seen:
                 if len(seen)!=len(jobs) or any(rec(j[0])['state']=='reserved' for j in seen):raise Halt('unfinished group '+name)
                 rs=[rec(j[0]) for j in jobs]
-                for r in rs:check_run(r)
+                for r in rs:on_result(r)
             else:
                 snap=resources(1)
                 put(OUT/'resources'/(name+'.json'),snap)
                 if snap['disk_work_gib']<2.5 or snap['disk_system_gib']<1:raise Budget('disk')
                 if snap['free_gib']<.65 or snap['other_solvers']>0:raise Budget('external load')
                 write_event(name,labels=[j[0] for j in jobs])
-                rs=group_run(jobs,check_run)
+                rs=group_run(jobs,on_result)
             got=summarize(name,kind,sorted(rs,key=lambda r:r['label']))
+        if stopped(branch):return None
         if got['ok']:
             if retry and gates.info(branch)['status']=='RETEST':gates.restored(branch,name)
             return got
         # The full batch is the minimum test for a claim about simultaneous solves.
         correction=(not retry and not gates.info(branch)['used'] and set(got['issues'])=={'retiming'}
                     and remain()>max(120,got['elapsed']*.9)+reserve and len(ledger()['items'])+len(specs)<=P['max_launches'])
-        if correction:
-            checkpoint('frozen-'+name)
-            continue
+        if correction:continue
         gates.stop(branch,'复验仍失败' if retry else '无有据且预算内的修正',affected=got['labels'],issues=got['issues'])
         checkpoint('stopped-'+name)
         return None

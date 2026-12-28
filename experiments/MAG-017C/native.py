@@ -141,8 +141,13 @@ def launch(spec,barrier):
     gates.guard(branch,retest)
     assert name in ['B1','B2','B2s'] and (mode=='adjoint' or end==.96)
     assert 1<=cores<=P['physical']
-    w=WORK/label;w.mkdir(exist_ok=False)
-    tmp=LOC/'tmp'/label;tmp.mkdir(exist_ok=False,parents=True)
+    w=WORK/label
+    if w.exists():
+        # A soft pause during compilation leaves no solver reservation or output.
+        assert not any(q['label']==label for q in ledger()['items'])
+        assert not (w/'batch.log').exists() and not (w/'pid.json').exists() and not list(w.glob('*.mph'))
+    w.mkdir(exist_ok=True)
+    tmp=LOC/'tmp'/label;tmp.mkdir(exist_ok=True,parents=True)
     r=dict(label=label,name=name,mode=mode,branch=branch,group=group,end=end,dt=.001,np=cores,model=P['model'],retest=retest,
            maxiter=P['fallback_maxiter'] if repair=='newton' else P['maxiter'],start=now(),epoch=time.time(),state='preparing',source='COMSOL')
     try:
@@ -184,6 +189,9 @@ def launch(spec,barrier):
         extract(r,tb)
     except (Budget,Halt):
         barrier.abort();raise
+    except threading.BrokenBarrierError:
+        if (LOC/'PAUSE').exists() or remain()<=0:raise Budget('soft pause')
+        r.update(state='failed',issue='compile_barrier')
     except Exception as ex:
         barrier.abort()
         (w/'error.log').write_text(traceback.format_exc(),encoding='utf8')

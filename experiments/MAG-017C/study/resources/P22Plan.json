@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-28T21:04:59+08:00",
+ "cpu_pct": 24.8,
+ "visible_gib": 15.192100524902344,
+ "free_gib": 2.662811279296875,
+ "disk_work_gib": 10.984893798828125,
+ "disk_system_gib": 13.752372741699219,
+ "other_solvers": 0,
+ "need_gib": 2.12,
+ "cores": [
+  2,
+  2
+ ],
+ "available": 8
+}
