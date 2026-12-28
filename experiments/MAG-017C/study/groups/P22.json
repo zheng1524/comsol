@@ -1,0 +1,27 @@
+{
+ "group": "P22",
+ "kind": "forward",
+ "branch": "P22",
+ "labels": [
+  "P22A",
+  "P22B"
+ ],
+ "cores": [
+  2,
+  2
+ ],
+ "epoch": 1798463121.9108157,
+ "end": 1798465613.8998542,
+ "elapsed": 2491.989038467407,
+ "count": 2,
+ "valid": 2,
+ "ok": true,
+ "checks": {
+  "ok": true,
+  "overlap_s": 2398.131948709488,
+  "launch_span_s": 0.006824970245361328,
+  "concurrent_samples": 379
+ },
+ "issues": [],
+ "rate": 2.8892582948230205
+}

@@ -12,7 +12,7 @@
  "maxiter": 48,
  "start": "2026-12-28T21:05:21+08:00",
  "epoch": 1798463121.9108157,
- "state": "reserved",
+ "state": "solved",
  "source": "COMSOL",
  "mesh": "6eac0cd4e9150d438d7aeb11f1cfc7910f556f77421cbf075add99c28ad33f51",
  "key": "fab22e7edba4d1e93e41bf79a659550a905460a40d2a59e03ba42574c0eb9645",
@@ -21,5 +21,77 @@
  "M": "7b343dbf72f390a237c89f62745c403486b6b4d343ed2592c2b71bbe7886f313",
  "settings": "ae511f28ee85c94051eb479226982d4a3f39708b6c106fe63bc29d1267d1188f",
  "compile_s": 12.18360424041748,
- "batch_epoch": 1798463134.6221752
+ "batch_epoch": 1798463134.6221752,
+ "checkout_seen": 12.652804136276245,
+ "solve_start": 1798463163.0691113,
+ "solve_end": 1798465561.20106,
+ "peak_mib": 990.484375,
+ "cpu_s": 4778.59375,
+ "cpu_avg": 1.9580546251057702,
+ "tree_processes": 2,
+ "wall_s": 2440.480305671692,
+ "rc": 0,
+ "trace": {
+  "cores": [
+   2
+  ],
+  "step_sha": "fe8c135ce33f4460340a1a00939810159b1a77d879fa935e5d3984f0e7869b7e",
+  "uniform": true,
+  "last": [
+   960,
+   960.0,
+   1.0,
+   0
+  ],
+  "backward_last": null,
+  "retimed": [],
+  "accepted": 960,
+  "consecutive": true,
+  "version": [
+   "M17 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M17 START 0.001 0.96",
+   "M17 SOLVED 2416.3168134000002",
+   "M17 DONE 2424.8010362"
+  ]
+ },
+ "opt_available": true,
+ "license_wait_flag": false,
+ "log_hash": "c4bde460747a4db8d23e5dbf06eec9f97efba05c6568f37a752357d353e147d6",
+ "solve_s": 2399.9872179000004,
+ "product_check_s": 0.0050969000000000006,
+ "table_max_error": 0.0,
+ "export": [],
+ "frames": 321,
+ "core_volume_mm3": [
+  1619.9999508049254,
+  1180.0000093300127
+ ],
+ "M_A_m": [
+  [
+   -92213.13066561682,
+   50216.91480811938
+  ],
+  [
+   96692.87551140584,
+   -40932.72316051988
+  ]
+ ],
+ "M_abs_error": 1.4551915228366852e-10,
+ "input_rows": [
+  [
+   1.0,
+   2.6429244738711604,
+   -92213.13066561667,
+   50216.914808119254
+  ],
+  [
+   2.0,
+   -0.40045290846086534,
+   96692.87551140587,
+   -40932.72316051996
+  ]
+ ],
+ "finish": "2026-12-28T21:46:24+08:00",
+ "finished_epoch": 1798465584.202651,
+ "e2e_s": 2462.291835308075
 }

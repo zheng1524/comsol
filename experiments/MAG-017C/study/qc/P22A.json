@@ -1,0 +1,15 @@
+{
+ "label": "P22A",
+ "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a",
+ "ok": true,
+ "valid": true,
+ "motion": true,
+ "D6": 2.652295190002802,
+ "S6": 15.913771140016813,
+ "reference": "F2A",
+ "cm_max_mm": 6.394884621840902e-14,
+ "D6_error": 7.105427357601002e-15,
+ "issue": "",
+ "checked": "2026-12-28T21:46:29+08:00",
+ "checked_epoch": 1798465589.1684616
+}

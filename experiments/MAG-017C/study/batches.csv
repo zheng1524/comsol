@@ -1,2 +1,3 @@
 group,kind,branch,labels,cores,epoch,end,elapsed,count,valid,ok,checks,issues,rate
 F2,forward,F2,"[""F2A""]",[2],1798460758.2498896,1798463076.3612182,2318.111328601837,1,1,True,"{""ok"": true, ""overlap_s"": 0, ""concurrent_samples"": 0}",[],1.5529883986078143
+P22,forward,P22,"[""P22A"", ""P22B""]","[2, 2]",1798463121.9108157,1798465613.8998542,2491.989038467407,2,2,True,"{""ok"": true, ""overlap_s"": 2398.131948709488, ""launch_span_s"": 0.006824970245361328, ""concurrent_samples"": 379}",[],2.8892582948230205

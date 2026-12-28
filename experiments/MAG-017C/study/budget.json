@@ -17,20 +17,24 @@
    "branch": "P22",
    "group": "P22",
    "np": 2,
-   "state": "reserved",
+   "state": "solved",
    "epoch": 1798463134.6221752,
    "at": "2026-12-28T21:05:34+08:00",
-   "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a"
+   "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a",
+   "exit": 1798465584.202651,
+   "end": "2026-12-28T21:46:24+08:00"
   },
   {
    "label": "P22B",
    "branch": "P22",
    "group": "P22",
    "np": 2,
-   "state": "reserved",
+   "state": "solved",
    "epoch": 1798463134.6290002,
    "at": "2026-12-28T21:05:34+08:00",
-   "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a"
+   "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a",
+   "exit": 1798465609.693184,
+   "end": "2026-12-28T21:46:49+08:00"
   }
  ],
  "epoch": 1798460769.3006635,
