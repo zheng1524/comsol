@@ -147,10 +147,23 @@
    "label": "R1a8",
    "name": "R1",
    "kind": "adjoint",
-   "state": "reserved",
+   "state": "solved",
    "at": "2026-12-28T06:47:36+08:00",
    "epoch": 1798411656.120525,
-   "code": "3b6942a7bf3b3af10c5ae3264b422e91107404bcbfe552d2acfbbb55ea675f00"
+   "code": "3b6942a7bf3b3af10c5ae3264b422e91107404bcbfe552d2acfbbb55ea675f00",
+   "end": "2026-12-28T08:00:07+08:00",
+   "seconds": 4351.730615377426
+  },
+  {
+   "label": "R2v",
+   "name": "R2",
+   "kind": "forward",
+   "state": "solved",
+   "at": "2026-12-28T08:00:33+08:00",
+   "epoch": 1798416033.056713,
+   "code": "e3f4c5731c4272f50c7496e32c123fd35fc3512db98f0a47e8124932ccca38a7",
+   "end": "2026-12-28T08:45:21+08:00",
+   "seconds": 2688.522941350937
   }
  ],
  "epoch": 1798392963.6669614,
