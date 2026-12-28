@@ -1,0 +1,15 @@
+{
+ "label": "REF8A",
+ "code": "c92c034beca7788fae3749e6df19c9372fd08de79adbb295d517657f0fa70db7",
+ "ok": true,
+ "valid": true,
+ "motion": true,
+ "D6": 2.652295190002802,
+ "S6": 15.913771140016813,
+ "reference": "F2A",
+ "cm_max_mm": 7.105427357601002e-14,
+ "D6_error": 7.105427357601002e-15,
+ "issue": "",
+ "checked": "2026-12-29T00:42:39+08:00",
+ "checked_epoch": 1798476159.0383902
+}

@@ -1,0 +1,24 @@
+{
+ "group": "REF8",
+ "kind": "adjoint",
+ "branch": "OPT",
+ "labels": [
+  "REF8A"
+ ],
+ "cores": [
+  2
+ ],
+ "epoch": 1798472752.1021984,
+ "end": 1798476159.0383902,
+ "elapsed": 3406.9361917972565,
+ "count": 1,
+ "valid": 1,
+ "ok": true,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [],
+ "rate": 1.0566678673547147
+}
