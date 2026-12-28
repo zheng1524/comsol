@@ -12,12 +12,16 @@ from matplotlib.colors import LinearSegmentedColormap
 PALETTE=LinearSegmentedColormap.from_list('signed',['#135b9c','#70b4db','#edefea','#f4a366','#bd331c'])
 FIG=ROOT/'figures'
 FIG.mkdir(exist_ok=True)
-NAMES={'B':'B05   配对磁向','N':'N17004   共同磁向'}
+NAMES={'B':'B05   配对磁向','N':'N17004   共同磁向','R':'R2   修正原向'}
 def records(tag):
     a=base_audit(tag)
     seq=route(tag)[2]
     seed=dict(name=tag+'0',parent=None,accepted=bool(a and a['ok']),validation=a['label'] if a else None,reason='initial')
     return [seed]+seq
+def verdict(row):
+    if row['parent'] is None:return '初形'
+    if row.get('numerical'):return '仅诊断'
+    return '接受' if row['accepted'] else '拒步'
 def detail(row):
     label=row.get('validation')
     return audit(label) if label and (AUD/(label+'.json')).exists() else None
@@ -46,7 +50,7 @@ class Scene:
     def __init__(self,row,still=False):
         self.name=name=row['name']
         self.r=detail(row)
-        self.desc='初始' if row['parent'] is None else ('接受' if row['accepted'] else '拒步')+'  ←  '+row['parent']
+        self.desc=verdict(row)+('  ←  '+row['parent'] if row['parent'] else '')
         self.pos,a,record=restore(name)
         self.geo=record['geometry']
         self.partial=False
@@ -98,7 +102,7 @@ def surfaces_view(rows,tag):
         d.line((24,y,w-24,y),fill='#d0dfe4',width=2)
         text(d,26,y+24,name+'   '+s.desc,21,INK,True)
         ds=('未取得 8T 结果' if (OUT/'blocked'/(tag+'.json')).exists() else '待测') if not u else f"{u['signal_D_mm']:.4f} mm/周期"+('' if u['ok'] else '  未通过')
-        text(d,534,y+24,ds,18,TEAL if u and u['ok'] else NOTE,True,'rm')
+        text(d,534,y+24,ds,18,TEAL if u and u['ok'] and not row.get('numerical') else NOTE,True,'rm')
         pts,boxes=s.points()
         def pixel(v):return np.array([26,y+168])+np.asarray(v)[...,:2]*[5.,-5.]
         screen=pixel(pts)
@@ -295,7 +299,7 @@ def curves(data,tag):
     colors=['#455f77','#068474','#d4623b','#6168b3','#ae7e1b']
     for i,row in enumerate(data):
         s=detail(row);m=load(OUT/'evidence'/(row['validation']+'.npz'))
-        style=dict(label=row['name']+(' 初形' if i==0 else (' 接受' if row['accepted'] else ' 拒步')),color=colors[i],ls='-' if i==0 or row['accepted'] else '--')
+        style=dict(label=row['name']+' '+verdict(row),color=colors[i],ls='-' if i==0 or row['accepted'] else '--')
         ax[0,0].plot(range(5,9),s['cycles'],marker='o',**style)
         ax[0,1].plot([90,180,270,360],s['phases'],marker='o',**style)
         ax[0,2].plot([1,2],[s['phase_gaps'][k]['rms_mm'] for k in ['1T','2T']],marker='o',**style)
