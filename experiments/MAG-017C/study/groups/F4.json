@@ -1,0 +1,24 @@
+{
+ "group": "F4",
+ "kind": "forward",
+ "branch": "F4",
+ "labels": [
+  "F4A"
+ ],
+ "cores": [
+  4
+ ],
+ "epoch": 1798465634.2423804,
+ "end": 1798467392.4811902,
+ "elapsed": 1758.2388098239899,
+ "count": 1,
+ "valid": 1,
+ "ok": true,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [],
+ "rate": 2.047503433484318
+}

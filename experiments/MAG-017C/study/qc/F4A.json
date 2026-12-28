@@ -1,0 +1,15 @@
+{
+ "label": "F4A",
+ "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a",
+ "ok": true,
+ "valid": true,
+ "motion": true,
+ "D6": 2.6522951900028104,
+ "S6": 15.913771140016863,
+ "reference": "F2A",
+ "cm_max_mm": 4.973799150320701e-14,
+ "D6_error": 1.3322676295501878e-15,
+ "issue": "",
+ "checked": "2026-12-28T22:16:32+08:00",
+ "checked_epoch": 1798467392.4811902
+}
