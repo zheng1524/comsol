@@ -1,0 +1,26 @@
+{
+ "group": "JX",
+ "kind": "candidate",
+ "branch": "JOINT",
+ "labels": [
+  "JXA"
+ ],
+ "cores": [
+  8
+ ],
+ "epoch": 1798480411.8339572,
+ "end": 1798481939.06889,
+ "elapsed": 1527.234932899475,
+ "count": 1,
+ "valid": 0,
+ "ok": false,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [
+  "retiming"
+ ],
+ "rate": 0.0
+}

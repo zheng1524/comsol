@@ -2,7 +2,7 @@
 
 [操作及口径](README.md) · [启动账本](study/budget.json) · [逐次记录](study/runs.csv)
 
-北京时间 2026-12-29 02:19:30。进度快照 stopped-JXA。
+北京时间 2026-12-29 02:20:10。队列已退出，状态 partial。
 
 - 已验收批次 F2、P22、F4、F8、F2R、F8R、REF8、A2、A8。
 - 运行中 当前无已发出的求解。
