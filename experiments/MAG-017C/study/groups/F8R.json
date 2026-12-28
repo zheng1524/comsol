@@ -1,0 +1,24 @@
+{
+ "group": "F8R",
+ "kind": "forward",
+ "branch": "F8",
+ "labels": [
+  "F8RA"
+ ],
+ "cores": [
+  8
+ ],
+ "epoch": 1798471200.0232337,
+ "end": 1798472684.9575114,
+ "elapsed": 1484.9342777729034,
+ "count": 1,
+ "valid": 1,
+ "ok": true,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [],
+ "rate": 2.4243497196382733
+}

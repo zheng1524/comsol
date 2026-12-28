@@ -1,0 +1,97 @@
+{
+ "label": "F8RA",
+ "name": "B1",
+ "mode": "forward",
+ "branch": "F8",
+ "group": "F8R",
+ "end": 0.96,
+ "dt": 0.001,
+ "np": 8,
+ "model": "MAG017C-Q1-UV-6",
+ "retest": false,
+ "maxiter": 48,
+ "start": "2026-12-28T23:20:00+08:00",
+ "epoch": 1798471200.0232337,
+ "state": "solved",
+ "source": "COMSOL",
+ "mesh": "6eac0cd4e9150d438d7aeb11f1cfc7910f556f77421cbf075add99c28ad33f51",
+ "key": "fab22e7edba4d1e93e41bf79a659550a905460a40d2a59e03ba42574c0eb9645",
+ "table": "a87f919d684dcf9eb07ca806514bfa3e94f22e760bebbfa90e3e6bdc4303aad5",
+ "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a",
+ "M": "7b343dbf72f390a237c89f62745c403486b6b4d343ed2592c2b71bbe7886f313",
+ "settings": "ae511f28ee85c94051eb479226982d4a3f39708b6c106fe63bc29d1267d1188f",
+ "compile_s": 9.39744234085083,
+ "batch_epoch": 1798471209.8037353,
+ "checkout_seen": 12.383065700531006,
+ "solve_start": 1798471237.6696289,
+ "solve_end": 1798472660.8040588,
+ "peak_mib": 928.18359375,
+ "cpu_s": 11300.359375,
+ "cpu_avg": 7.720617769009984,
+ "tree_processes": 2,
+ "wall_s": 1463.6599962711334,
+ "rc": 0,
+ "trace": {
+  "cores": [
+   8
+  ],
+  "step_sha": "fe8c135ce33f4460340a1a00939810159b1a77d879fa935e5d3984f0e7869b7e",
+  "uniform": true,
+  "last": [
+   960,
+   960.0,
+   1.0,
+   0
+  ],
+  "backward_last": null,
+  "retimed": [],
+  "accepted": 960,
+  "consecutive": true,
+  "version": [
+   "M17 VERSION COMSOL Multiphysics 6.1 (开发版本: 252)",
+   "M17 START 0.001 0.96",
+   "M17 SOLVED 1440.844002",
+   "M17 DONE 1449.2691662000002"
+  ]
+ },
+ "opt_available": true,
+ "license_wait_flag": false,
+ "log_hash": "0592ce0be00907c3285f81d837831a7689a7ec40862069a83adf6d92c0f22f8b",
+ "solve_s": 1423.9034181000002,
+ "product_check_s": 0.0061684,
+ "table_max_error": 0.0,
+ "export": [],
+ "frames": 321,
+ "core_volume_mm3": [
+  1619.9999508049254,
+  1180.0000093300127
+ ],
+ "M_A_m": [
+  [
+   -92213.13066561682,
+   50216.91480811938
+  ],
+  [
+   96692.87551140584,
+   -40932.72316051988
+  ]
+ ],
+ "M_abs_error": 1.4551915228366852e-10,
+ "input_rows": [
+  [
+   1.0,
+   2.6429244738711604,
+   -92213.13066561667,
+   50216.914808119254
+  ],
+  [
+   2.0,
+   -0.40045290846086534,
+   96692.87551140587,
+   -40932.72316051996
+  ]
+ ],
+ "finish": "2026-12-28T23:44:40+08:00",
+ "finished_epoch": 1798472680.736137,
+ "e2e_s": 1480.7129032611847
+}
