@@ -1,0 +1,24 @@
+{
+ "group": "F8",
+ "kind": "forward",
+ "branch": "F8",
+ "labels": [
+  "F8A"
+ ],
+ "cores": [
+  8
+ ],
+ "epoch": 1798467415.1108568,
+ "end": 1798468896.8453076,
+ "elapsed": 1481.7344508171082,
+ "count": 1,
+ "valid": 1,
+ "ok": true,
+ "checks": {
+  "ok": true,
+  "overlap_s": 0,
+  "concurrent_samples": 0
+ },
+ "issues": [],
+ "rate": 2.4295851378867286
+}

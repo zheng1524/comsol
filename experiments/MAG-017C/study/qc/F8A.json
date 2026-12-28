@@ -1,0 +1,15 @@
+{
+ "label": "F8A",
+ "code": "cadf5d9624ee18d8ef879e9ed02bb96f887c18a2d59d9652e08ab4e19dcbf49a",
+ "ok": true,
+ "valid": true,
+ "motion": true,
+ "D6": 2.652295190002809,
+ "S6": 15.913771140016856,
+ "reference": "F2A",
+ "cm_max_mm": 3.552713678800501e-14,
+ "D6_error": 0.0,
+ "issue": "",
+ "checked": "2026-12-28T22:41:36+08:00",
+ "checked_epoch": 1798468896.8453076
+}
