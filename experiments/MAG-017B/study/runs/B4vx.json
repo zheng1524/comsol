@@ -1,0 +1,22 @@
+{
+ "label": "B4vx",
+ "name": "B4",
+ "key": "dc7d88606f1397677b9e3335a9025a7438c9ec42b233e2a61e72bd43212a8f7a",
+ "model": "MAG017B-Q1-UV-A2",
+ "source": "COMSOL",
+ "start": "2026-12-28T11:22:13+08:00",
+ "end": 0.96,
+ "code": "1aba7f42826499879839f31ec77c91c5d730a5574ac31e4eb3a3393d848ed49e",
+ "table": "d1ec923a5c50f477d7977649b7d93180ef6a5e922c40079367a83218e8082b9c",
+ "mesh": "6eac0cd4e9150d438d7aeb11f1cfc7910f556f77421cbf075add99c28ad33f51",
+ "state": "reserved",
+ "mode": "forward",
+ "dt": 0.001,
+ "maxiter": 80,
+ "guard": "auto damping floor 1e-7",
+ "settings": "cc139f703d75485dce596fc69b78029ebd109cc5998684ae1dc4e110926a3d72",
+ "compile": [
+  0,
+  11.35
+ ]
+}

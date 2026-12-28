@@ -164,6 +164,81 @@
    "code": "e3f4c5731c4272f50c7496e32c123fd35fc3512db98f0a47e8124932ccca38a7",
    "end": "2026-12-28T08:45:21+08:00",
    "seconds": 2688.522941350937
+  },
+  {
+   "label": "R2a4",
+   "name": "R2",
+   "kind": "adjoint",
+   "state": "solved",
+   "at": "2026-12-28T08:45:53+08:00",
+   "epoch": 1798418753.3561997,
+   "code": "fbded0a84d083ed41b44c901dbbe6ef8e7eacac7046a25985865f986fb13becc",
+   "end": "2026-12-28T09:20:50+08:00",
+   "seconds": 2097.257401227951
+  },
+  {
+   "label": "B3v",
+   "name": "B3",
+   "kind": "forward",
+   "state": "solved",
+   "at": "2026-12-28T08:45:59+08:00",
+   "epoch": 1798418759.8763,
+   "code": "a436e91fedd25c58c2f07b9b1df753a73b5993bea7234fe844add297dcd8fe39",
+   "end": "2026-12-28T09:37:54+08:00",
+   "seconds": 3114.9925010204315
+  },
+  {
+   "label": "R2a8",
+   "name": "R2",
+   "kind": "adjoint",
+   "state": "solved",
+   "at": "2026-12-28T09:21:05+08:00",
+   "epoch": 1798420865.7233708,
+   "code": "c457c44fe1e036722a3542008fe59a5f10db94eba8add94aed4db1fe89697359",
+   "end": "2026-12-28T10:39:13+08:00",
+   "seconds": 4688.213886022568
+  },
+  {
+   "label": "B3vx",
+   "name": "B3",
+   "kind": "forward",
+   "state": "solved",
+   "at": "2026-12-28T09:38:11+08:00",
+   "epoch": 1798421891.923718,
+   "code": "c7d7b0ec546c4ed565c4cee1e4bffbbf2765d332b0b3f8df2d5a602becb5ba7c",
+   "end": "2026-12-28T10:29:43+08:00",
+   "seconds": 3091.900950908661
+  },
+  {
+   "label": "B4v",
+   "name": "B4",
+   "kind": "forward",
+   "state": "solved",
+   "at": "2026-12-28T10:30:09+08:00",
+   "epoch": 1798425009.5012658,
+   "code": "2a3c404663d6d77cc37e9a56cf00d290186440ced33844f18de499da4ffa77bb",
+   "end": "2026-12-28T11:22:07+08:00",
+   "seconds": 3117.966282606125
+  },
+  {
+   "label": "R3v",
+   "name": "R3",
+   "kind": "forward",
+   "state": "solved",
+   "at": "2026-12-28T10:39:44+08:00",
+   "epoch": 1798425584.1846488,
+   "code": "254c7d000187b152aac27e9a074b1306b6bebf89d6aeca2767e0eba8ede6d759",
+   "end": "2026-12-28T11:28:19+08:00",
+   "seconds": 2915.6289806365967
+  },
+  {
+   "label": "B4vx",
+   "name": "B4",
+   "kind": "forward",
+   "state": "reserved",
+   "at": "2026-12-28T11:22:24+08:00",
+   "epoch": 1798428144.6812673,
+   "code": "1aba7f42826499879839f31ec77c91c5d730a5574ac31e4eb3a3393d848ed49e"
   }
  ],
  "epoch": 1798392963.6669614,

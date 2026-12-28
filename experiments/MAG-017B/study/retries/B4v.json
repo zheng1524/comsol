@@ -1,0 +1,7 @@
+{
+ "label": "B4v",
+ "next": "B4vx",
+ "why": "manual grid reduced",
+ "changed": "Newton ceiling 48 to 80, auto damping minimum 1e-7. No tolerance or physics change.",
+ "at": "2026-12-28T11:22:12+08:00"
+}

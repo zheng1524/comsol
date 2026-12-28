@@ -1,0 +1,7 @@
+{
+ "label": "B3v",
+ "next": "B3vx",
+ "why": "manual grid reduced",
+ "changed": "Newton ceiling 48 to 80, auto damping minimum 1e-7. No tolerance or physics change.",
+ "at": "2026-12-28T09:38:00+08:00"
+}
