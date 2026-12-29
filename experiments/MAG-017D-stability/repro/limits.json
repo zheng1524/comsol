@@ -1,0 +1,15 @@
+{
+  "revision": "screen-1ms-v1",
+  "meaning": "Provisional screening choices. No certified load or injury thresholds.",
+  "peak_bw": 3.0,
+  "rise_bw": 2.0,
+  "window_ms": 6,
+  "cop_jump_mm": 40.0,
+  "cop_min_bw": 0.10,
+  "cop_high_bw": 2.0,
+  "weak_bw": 0.05,
+  "weak_span_ms": 6,
+  "zero_bw": 1e-8,
+  "balance_error_bw": 0.05,
+  "preload_tail_ms": 30
+}

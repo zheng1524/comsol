@@ -1,0 +1,52 @@
+{
+  "ok": false,
+  "reason": "needs_offline_review",
+  "first_issue": {
+    "kind": "incomplete_or_extra_step_count",
+    "line": null,
+    "observed": 1201,
+    "expected": 1200
+  },
+  "first_tfail": null,
+  "first_nlfail": null,
+  "first_retiming": null,
+  "needs_offline_review": true,
+  "evidence": {
+    "expected": 1200,
+    "expected_dt_ms": 1,
+    "headers": 1,
+    "records": 1201,
+    "first_header": {
+      "line": 69,
+      "columns": {
+        "step": 0,
+        "time": 1,
+        "stepsize": 2,
+        "res": 3,
+        "jac": 4,
+        "sol": 5,
+        "order": 6,
+        "tfail": 7,
+        "nlfail": 8
+      }
+    },
+    "last": {
+      "line": 18517,
+      "step": 1201,
+      "t_ms": 1201.0,
+      "dt_ms": 1.0,
+      "res": 8485,
+      "jac": 7284,
+      "sol": 14567,
+      "order": 2,
+      "tfail": 0,
+      "nlfail": 0
+    },
+    "missing_or_ambiguous": {
+      "kind": "incomplete_or_extra_step_count",
+      "line": null,
+      "observed": 1201,
+      "expected": 1200
+    }
+  }
+}

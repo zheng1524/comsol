@@ -1,0 +1,137 @@
+{
+  "newton": "hnlin",
+  "reason": "both_nlfail_at_550_25_ms_without_tfail",
+  "prior_commit": "7e694d5e3583e71ef666d156ff59681f548efe56",
+  "runs": {
+    "JA": {
+      "verified": true,
+      "expected_sha256": "f2d928db0d5caafecb80d337ce0700b44d534e1a46db03f2b3ba3bfcd6b8b77d",
+      "actual_sha256": "f2d928db0d5caafecb80d337ce0700b44d534e1a46db03f2b3ba3bfcd6b8b77d",
+      "reason": "verified_nlfail_at_first_retiming",
+      "first_retiming": {
+        "line": 4224,
+        "step": 551,
+        "t_ms": 550.25,
+        "dt_ms": 0.25,
+        "res": 2293,
+        "jac": 1625,
+        "sol": 3363,
+        "order": 2,
+        "tfail": 0,
+        "nlfail": 1
+      },
+      "first_nlfail": {
+        "line": 4224,
+        "step": 551,
+        "t_ms": 550.25,
+        "dt_ms": 0.25,
+        "res": 2293,
+        "jac": 1625,
+        "sol": 3363,
+        "order": 2,
+        "tfail": 0,
+        "nlfail": 1,
+        "previous_count": 0
+      },
+      "first_tfail": null,
+      "evidence": {
+        "expected": 960,
+        "expected_dt_ms": 1,
+        "headers": 1,
+        "records": 961,
+        "first_header": {
+          "line": 67,
+          "columns": {
+            "step": 0,
+            "time": 1,
+            "stepsize": 2,
+            "res": 3,
+            "jac": 4,
+            "sol": 5,
+            "order": 6,
+            "tfail": 7,
+            "nlfail": 8
+          }
+        },
+        "last": {
+          "line": 9506,
+          "step": 961,
+          "t_ms": 960.25,
+          "dt_ms": 1.0,
+          "res": 5224,
+          "jac": 3766,
+          "sol": 8022,
+          "order": 2,
+          "tfail": 0,
+          "nlfail": 1
+        },
+        "missing_or_ambiguous": null
+      }
+    },
+    "JXA": {
+      "verified": true,
+      "expected_sha256": "b1cc514f1a3b9e62a65a3d5898e5d0855fd75f6ea1137f27bb4eebdc8a83ac8b",
+      "actual_sha256": "b1cc514f1a3b9e62a65a3d5898e5d0855fd75f6ea1137f27bb4eebdc8a83ac8b",
+      "reason": "verified_nlfail_at_first_retiming",
+      "first_retiming": {
+        "line": 4321,
+        "step": 551,
+        "t_ms": 550.25,
+        "dt_ms": 0.25,
+        "res": 2296,
+        "jac": 1626,
+        "sol": 3367,
+        "order": 2,
+        "tfail": 0,
+        "nlfail": 1
+      },
+      "first_nlfail": {
+        "line": 4321,
+        "step": 551,
+        "t_ms": 550.25,
+        "dt_ms": 0.25,
+        "res": 2296,
+        "jac": 1626,
+        "sol": 3367,
+        "order": 2,
+        "tfail": 0,
+        "nlfail": 1,
+        "previous_count": 0
+      },
+      "first_tfail": null,
+      "evidence": {
+        "expected": 960,
+        "expected_dt_ms": 1,
+        "headers": 1,
+        "records": 961,
+        "first_header": {
+          "line": 67,
+          "columns": {
+            "step": 0,
+            "time": 1,
+            "stepsize": 2,
+            "res": 3,
+            "jac": 4,
+            "sol": 5,
+            "order": 6,
+            "tfail": 7,
+            "nlfail": 8
+          }
+        },
+        "last": {
+          "line": 9875,
+          "step": 961,
+          "t_ms": 960.25,
+          "dt_ms": 1.0,
+          "res": 5227,
+          "jac": 3767,
+          "sol": 8026,
+          "order": 2,
+          "tfail": 0,
+          "nlfail": 1
+        },
+        "missing_or_ambiguous": null
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "bf9a6f4298a1797851f4d9a8dbd2838defb54635428bc9e42f03c66cd26f158f",
+  "fixture_id": "4f631d843a8f5877a2aedc9c37a529db4589117c2968ee31afdc7fb44bff83b9",
+  "sha": "ac138c18c9aa640b0a4cfb04a3d68915c6b8d24c15a463642b21841baf8d2816",
+  "limits": {
+    "revision": "screen-1ms-v1",
+    "meaning": "Provisional screening choices. No certified load or injury thresholds.",
+    "peak_bw": 3.0,
+    "rise_bw": 2.0,
+    "window_ms": 6,
+    "cop_jump_mm": 40.0,
+    "cop_min_bw": 0.1,
+    "cop_high_bw": 2.0,
+    "weak_bw": 0.05,
+    "weak_span_ms": 6,
+    "zero_bw": 1e-08,
+    "balance_error_bw": 0.05,
+    "preload_tail_ms": 30
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "package_sha256": "aa2570eeb03d09150fe0e7fcbe22d3e9c8b43c9a741a10dec12f206635b7846b",
+  "verified_files": 54,
+  "critical": {
+    "timing.py": {
+      "original": "61ebc97256fe935fe20a26347e069ff0bb88532f76551b881c886c78ea61f295",
+      "published": "61ebc97256fe935fe20a26347e069ff0bb88532f76551b881c886c78ea61f295"
+    },
+    "build.py": {
+      "original": "af84b22cc581d763760fb548ec737f5b123d4d69292cf4be2eb552c98312fea4",
+      "published": "af84b22cc581d763760fb548ec737f5b123d4d69292cf4be2eb552c98312fea4"
+    },
+    "sphere.py": {
+      "original": "1b7e159ab66cb97bf05e37cab3b812818882be08fd8194f229c6249ae04ac05d",
+      "published": "1b7e159ab66cb97bf05e37cab3b812818882be08fd8194f229c6249ae04ac05d"
+    },
+    "first.py": {
+      "original": "bb59080ada928dec2b7546b4b6f8cd3887ac104412341281206905b7ad2020b3",
+      "published": "bb59080ada928dec2b7546b4b6f8cd3887ac104412341281206905b7ad2020b3"
+    },
+    "source/Robot17.java.in": {
+      "original": "8a976169c3a4f2b162b455636e60476429e3852319f7ab3fdb5dc7d447f2dc15",
+      "published": "8a976169c3a4f2b162b455636e60476429e3852319f7ab3fdb5dc7d447f2dc15"
+    },
+    "roster.json": {
+      "original": "56a1f1874d8598c3591c78e78349bfc75927ea60862db2bb50f26b138887bf0a",
+      "published": "56a1f1874d8598c3591c78e78349bfc75927ea60862db2bb50f26b138887bf0a"
+    },
+    "mapper_sha.json": {
+      "original": "8aa28c4ff6737af9e4a2280a019132cd6b0e548532b6213f8da6db4d36b2cef1",
+      "published": "8aa28c4ff6737af9e4a2280a019132cd6b0e548532b6213f8da6db4d36b2cef1"
+    },
+    "prepare.py": {
+      "original": "c4d64a25fee94fcc502740eeb23d65b3006f26cefb868f218b9a870b4dc40df8",
+      "published": "c4d64a25fee94fcc502740eeb23d65b3006f26cefb868f218b9a870b4dc40df8"
+    },
+    "history.py": {
+      "original": "60b64522bd53b71ddaaf04a939fcbc891444da32940cd3b7ce90a2d8013a83d4",
+      "published": "60b64522bd53b71ddaaf04a939fcbc891444da32940cd3b7ce90a2d8013a83d4"
+    },
+    "screen_batch.py": {
+      "original": "579464365d28a1736daa5edcefa1d0166239b9c344547489103f97e6d76ccaee",
+      "published": "af3522c392e7f1ee4685c969dbde4c0ce815aca685605c06d5f1bf8a066cf142"
+    },
+    "motion_screen.py": {
+      "original": "aa8727c936f9402b5eeda685a6f0e3dfec29ec2ec3d68e5042370fa7e8ee47f7",
+      "published": "aa8727c936f9402b5eeda685a6f0e3dfec29ec2ec3d68e5042370fa7e8ee47f7"
+    },
+    "stability.py": {
+      "original": "3ae9378f78df21af6c76597b3e717865eb62159f3d1740f202e912ad045d6519",
+      "published": "3ae9378f78df21af6c76597b3e717865eb62159f3d1740f202e912ad045d6519"
+    },
+    "limits.json": {
+      "original": "ac138c18c9aa640b0a4cfb04a3d68915c6b8d24c15a463642b21841baf8d2816",
+      "published": "ac138c18c9aa640b0a4cfb04a3d68915c6b8d24c15a463642b21841baf8d2816"
+    },
+    "verify_points.py": {
+      "original": "3fa0adfacebe983276565fdad2cc710fc24f4c8f6b94eaf5632acb75846e2b10",
+      "published": "3fa0adfacebe983276565fdad2cc710fc24f4c8f6b94eaf5632acb75846e2b10"
+    },
+    "magnetic_work.py": {
+      "original": "5a1bee2f88d52bd35de2bc437ab3be219920bdfc46ee2ba1340ab77a3282ec1e",
+      "published": "5a1bee2f88d52bd35de2bc437ab3be219920bdfc46ee2ba1340ab77a3282ec1e"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+﻿code,state,launches,cause,began,ended,compiler_observed,actual_cores,batch_returncode,audit_returncode,until_reservation_s,batch_s,solver_call_s,internal_setup_s,internal_export_s,total_observed_s,peak_batch_mib,peak_tree_mib,before_free_gib,monitor_cpu_s,estimated_remaining_s
+B0,STOPPED,1,extra_internal_step,2026-12-29T16:26:43+08:00,2026-12-29T17:15:48+08:00,True,[8],0,1,11.507514238357544,2932.548835992813,2857.2208841,18.197602499999903,43.11105700000007,2944.8176267147064,981.578125,1034.76953125,2.713848114013672,22723.84375,
+C0,UNSTARTED,0,shared_time_settings_frozen,,,,,,,,,,,,,,,,,
+D0,UNSTARTED,0,shared_time_settings_frozen,,,,,,,,,,,,,,,,,
+N0,UNSTARTED,0,shared_time_settings_frozen,,,,,,,,,,,,,,,,,
+G0,UNSTARTED,0,shared_time_settings_frozen,,,,,,,,,,,,,,,,,
+R0,UNSTARTED,0,shared_time_settings_frozen,,,,,,,,,,,,,,,,,
+H0,UNSTARTED,0,shared_time_settings_frozen,,,,,,,,,,,,,,,,,

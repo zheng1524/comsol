@@ -1,0 +1,1 @@
+﻿code,newton,cycle,from_ms,to_ms,dx_mm,dz_mm,slip_mm,backtrack_mm,peak_roll_deg,peak_N_mg,peak_N_ms,mean_N_mg,left_sample_mean_N_mg,unloaded_samples,cop_ref_min_mm,cop_ref_max_mm,share_low_x_impulse,friction_x_impulse_mNs,magnetic_x_impulse_mNs,magnetic_y_impulse_mNs,max_rise_bw,max_loaded_shift_mm,min_support_bw,flags

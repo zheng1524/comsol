@@ -1,0 +1,19 @@
+{
+  "compiler_observed": true,
+  "actual_cores": [
+    8
+  ],
+  "batch_returncode": 0,
+  "audit_returncode": 1,
+  "until_reservation_s": 11.507514238357544,
+  "batch_s": 2932.548835992813,
+  "solver_call_s": 2857.2208841,
+  "internal_setup_s": 18.197602499999903,
+  "internal_export_s": 43.11105700000007,
+  "total_observed_s": 2944.8176267147064,
+  "peak_batch_mib": 981.578125,
+  "peak_tree_mib": 1034.76953125,
+  "before_free_gib": 2.713848114013672,
+  "monitor_cpu_s": 22723.84375,
+  "estimated_remaining_s": null
+}

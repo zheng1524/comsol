@@ -1,0 +1,172 @@
+{
+  "signature": {
+    "source": {
+      "timing.py": "61ebc97256fe935fe20a26347e069ff0bb88532f76551b881c886c78ea61f295",
+      "build.py": "af84b22cc581d763760fb548ec737f5b123d4d69292cf4be2eb552c98312fea4",
+      "sphere.py": "1b7e159ab66cb97bf05e37cab3b812818882be08fd8194f229c6249ae04ac05d",
+      "first.py": "bb59080ada928dec2b7546b4b6f8cd3887ac104412341281206905b7ad2020b3",
+      "source/Robot17.java.in": "8a976169c3a4f2b162b455636e60476429e3852319f7ab3fdb5dc7d447f2dc15",
+      "roster.json": "56a1f1874d8598c3591c78e78349bfc75927ea60862db2bb50f26b138887bf0a",
+      "mapper_sha.json": "8aa28c4ff6737af9e4a2280a019132cd6b0e548532b6213f8da6db4d36b2cef1",
+      "prepare.py": "c4d64a25fee94fcc502740eeb23d65b3006f26cefb868f218b9a870b4dc40df8",
+      "history.py": "60b64522bd53b71ddaaf04a939fcbc891444da32940cd3b7ce90a2d8013a83d4",
+      "screen_batch.py": "579464365d28a1736daa5edcefa1d0166239b9c344547489103f97e6d76ccaee",
+      "motion_screen.py": "aa8727c936f9402b5eeda685a6f0e3dfec29ec2ec3d68e5042370fa7e8ee47f7",
+      "stability.py": "3ae9378f78df21af6c76597b3e717865eb62159f3d1740f202e912ad045d6519",
+      "limits.json": "ac138c18c9aa640b0a4cfb04a3d68915c6b8d24c15a463642b21841baf8d2816",
+      "verify_points.py": "3fa0adfacebe983276565fdad2cc710fc24f4c8f6b94eaf5632acb75846e2b10",
+      "magnetic_work.py": "5a1bee2f88d52bd35de2bc437ab3be219920bdfc46ee2ba1340ab77a3282ec1e"
+    },
+    "fixture_id": "4f631d843a8f5877a2aedc9c37a529db4589117c2968ee31afdc7fb44bff83b9",
+    "inputs": "099e92f49fc7470a99ca8f9d6c6d7eea4b0f72421b649cd9cbe3851b9ad61173"
+  },
+  "cores": 8,
+  "newton": "hnlin",
+  "history": {
+    "newton": "hnlin",
+    "reason": "both_nlfail_at_550_25_ms_without_tfail",
+    "prior_commit": "7e694d5e3583e71ef666d156ff59681f548efe56",
+    "runs": {
+      "JA": {
+        "verified": true,
+        "expected_sha256": "f2d928db0d5caafecb80d337ce0700b44d534e1a46db03f2b3ba3bfcd6b8b77d",
+        "actual_sha256": "f2d928db0d5caafecb80d337ce0700b44d534e1a46db03f2b3ba3bfcd6b8b77d",
+        "reason": "verified_nlfail_at_first_retiming",
+        "first_retiming": {
+          "line": 4224,
+          "step": 551,
+          "t_ms": 550.25,
+          "dt_ms": 0.25,
+          "res": 2293,
+          "jac": 1625,
+          "sol": 3363,
+          "order": 2,
+          "tfail": 0,
+          "nlfail": 1
+        },
+        "first_nlfail": {
+          "line": 4224,
+          "step": 551,
+          "t_ms": 550.25,
+          "dt_ms": 0.25,
+          "res": 2293,
+          "jac": 1625,
+          "sol": 3363,
+          "order": 2,
+          "tfail": 0,
+          "nlfail": 1,
+          "previous_count": 0
+        },
+        "first_tfail": null,
+        "evidence": {
+          "expected": 960,
+          "expected_dt_ms": 1,
+          "headers": 1,
+          "records": 961,
+          "first_header": {
+            "line": 67,
+            "columns": {
+              "step": 0,
+              "time": 1,
+              "stepsize": 2,
+              "res": 3,
+              "jac": 4,
+              "sol": 5,
+              "order": 6,
+              "tfail": 7,
+              "nlfail": 8
+            }
+          },
+          "last": {
+            "line": 9506,
+            "step": 961,
+            "t_ms": 960.25,
+            "dt_ms": 1.0,
+            "res": 5224,
+            "jac": 3766,
+            "sol": 8022,
+            "order": 2,
+            "tfail": 0,
+            "nlfail": 1
+          },
+          "missing_or_ambiguous": null
+        }
+      },
+      "JXA": {
+        "verified": true,
+        "expected_sha256": "b1cc514f1a3b9e62a65a3d5898e5d0855fd75f6ea1137f27bb4eebdc8a83ac8b",
+        "actual_sha256": "b1cc514f1a3b9e62a65a3d5898e5d0855fd75f6ea1137f27bb4eebdc8a83ac8b",
+        "reason": "verified_nlfail_at_first_retiming",
+        "first_retiming": {
+          "line": 4321,
+          "step": 551,
+          "t_ms": 550.25,
+          "dt_ms": 0.25,
+          "res": 2296,
+          "jac": 1626,
+          "sol": 3367,
+          "order": 2,
+          "tfail": 0,
+          "nlfail": 1
+        },
+        "first_nlfail": {
+          "line": 4321,
+          "step": 551,
+          "t_ms": 550.25,
+          "dt_ms": 0.25,
+          "res": 2296,
+          "jac": 1626,
+          "sol": 3367,
+          "order": 2,
+          "tfail": 0,
+          "nlfail": 1,
+          "previous_count": 0
+        },
+        "first_tfail": null,
+        "evidence": {
+          "expected": 960,
+          "expected_dt_ms": 1,
+          "headers": 1,
+          "records": 961,
+          "first_header": {
+            "line": 67,
+            "columns": {
+              "step": 0,
+              "time": 1,
+              "stepsize": 2,
+              "res": 3,
+              "jac": 4,
+              "sol": 5,
+              "order": 6,
+              "tfail": 7,
+              "nlfail": 8
+            }
+          },
+          "last": {
+            "line": 9875,
+            "step": 961,
+            "t_ms": 960.25,
+            "dt_ms": 1.0,
+            "res": 5227,
+            "jac": 3767,
+            "sol": 8026,
+            "order": 2,
+            "tfail": 0,
+            "nlfail": 1
+          },
+          "missing_or_ambiguous": null
+        }
+      }
+    }
+  },
+  "order": [
+    "B0",
+    "C0",
+    "D0",
+    "N0",
+    "G0",
+    "R0",
+    "H0"
+  ],
+  "frozen_at": 1798532792.5835612
+}

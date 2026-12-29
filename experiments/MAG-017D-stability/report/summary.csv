@@ -1,0 +1,8 @@
+﻿route,policy_id,code,run_id,state,issue,newton,fixture_id,key,sha_table,status,eligible,failed,pending,first_dx_mm,peak_bw,peak_ms,rise_bw,rise_start_ms,rise_end_ms,loaded_shift_mm,max_abs_dvy_mm_s,min_bw,longest_weak_ms,event_count,preload_peak_bw,excess_2bw_ms,preload_dx_mm,last_preload_30ms_dx_mm,preload_vx_last3ms_mm_s,preload_end_N_mg,preload_end_Fx_mN,preload_end_Fy_mN,peak_abs_magnetic_Fy_N,S6_mm,last2_mean_mm,peak_roll_deg,peak_side_mm,slip_mm,steady_support_mg,momentum_support_mg,support_residual_mg,rotate_net_uJ,stretch_net_uJ,gradient_net_uJ,gradient_trapezoid_net_uJ,source_net_uJ,delta_mB_net_uJ,rotate_activity_uJ,stretch_activity_uJ,gradient_activity_uJ,gradient_trapezoid_abs_diff_uJ,direct_rms_mNm,gradient_rms_mNm
+,,B0,B05_paired,STOPPED,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,C0,B05_common,MISSING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,D0,B03_common,MISSING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,N0,N17004_common,MISSING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,G0,N17007_common,MISSING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,R0,R2_corrected_native,MISSING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,H0,H02_native,MISSING,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
