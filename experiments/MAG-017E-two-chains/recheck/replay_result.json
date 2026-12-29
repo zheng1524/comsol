@@ -1,0 +1,27 @@
+{
+  "source": "zheng1524/comsol@594f972ab70ba9add8d24db02f9e68dd8d5e8a52",
+  "case": "B0",
+  "scope": "published time and index evidence only",
+  "solver_launches_by_this_tool": 0,
+  "previous_verdict": "incomplete_or_extra_step_count",
+  "new_time_verdict": "ok_with_notice",
+  "notice": "EXTRA_INTERNAL_STEP_AFTER_WINDOW",
+  "internal_steps": 1201,
+  "internal_end_ms": 1201.0,
+  "tfail": 0,
+  "nlfail": 0,
+  "max_displayed_step_time_error_ms": 1.1368683772161603e-13,
+  "separate_out_count": 171,
+  "first_score_s": 0.3000000000000002,
+  "frame_count": 1201,
+  "score_frames": [
+    300,
+    1200
+  ],
+  "last_output_s": 1.2,
+  "max_abs_export_time_error_s": 2.4424906541753444e-15,
+  "motion_audited_here": false,
+  "S6_mm": null,
+  "peak_bw": null,
+  "policy_route": null
+}

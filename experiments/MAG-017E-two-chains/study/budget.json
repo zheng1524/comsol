@@ -1,0 +1,47 @@
+{
+ "started": "2026-12-30T03:20:23+08:00",
+ "start_epoch": 1798572023.717241,
+ "stop_epoch": 1798680023.717241,
+ "upper_hours": 30.0,
+ "max_launches": 24,
+ "cores": 8,
+ "solver_processes": 1,
+ "min_remaining_s": 3225,
+ "screen_wall_s": [
+  2944.8176267147064,
+  3224.6368787288666,
+  2969.170585155487,
+  3233.3334980010986,
+  2652.761948823929,
+  3296.4222922325134,
+  3369.809628725052
+ ],
+ "screen_launched": 7,
+ "screen_new": 6,
+ "screen_recovery": 0,
+ "plan": {
+  "P_probes": 5,
+  "S_probes": 5,
+  "new_design_repeats": 2,
+  "scale_checks": 2,
+  "P_trials": 3,
+  "S_trials": 3,
+  "P_cross": 2,
+  "S_control": 1,
+  "contingent": 1
+ },
+ "guards": {
+  "minimum_D": 0.003,
+  "start_radius": 1.0,
+  "max_radius": 2.0,
+  "min_rho": 0.1,
+  "release": 0.75,
+  "shrink": 0.4,
+  "shape_unit_mm": 0.01,
+  "angle_unit_deg": 0.2,
+  "peak_limit_mm": 0.13,
+  "blur_mm": 2.0,
+  "prevent_floor_ratio": 0.9
+ },
+ "available_work_gib": 7.217552185058594
+}

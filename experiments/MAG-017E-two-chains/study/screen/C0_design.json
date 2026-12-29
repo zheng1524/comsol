@@ -1,0 +1,45 @@
+{
+ "first": "B0",
+ "name": "C0",
+ "changes": [
+  {
+   "k": 0,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  },
+  {
+   "k": 1,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  },
+  {
+   "k": 2,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  }
+ ],
+ "initial": [
+  153.42841792465111,
+  -22.774715241270883
+ ],
+ "final": [
+  44.19795631765649,
+  -152.41499105482006
+ ],
+ "delta_deg": [
+  -109.23046160699462,
+  -129.64027581354918
+ ]
+}

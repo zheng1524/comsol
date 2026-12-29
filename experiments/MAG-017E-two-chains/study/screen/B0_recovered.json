@@ -1,0 +1,40 @@
+{
+ "code": "B0",
+ "run_id": "B05_paired",
+ "solver_launches_during_recovery": 0,
+ "notice": "EXTRA_INTERNAL_STEP_AFTER_WINDOW",
+ "log_sha": "d5823107d9a9a66b729cd958f7e8cb624c5cb625b5ca5da10ff8fb8a27fd86ba",
+ "window_rule_sha": "5d0985772010d5aea93fbd9b2de0c305a10a64e2194db707bcad8936169f4505",
+ "internal_steps": 1201,
+ "output_frames": 1201,
+ "X300_mm": 47.781471587525054,
+ "X1200_mm": 45.73964106265197,
+ "S6_mm": -2.0418305248730846,
+ "cycles_mm": [
+  -0.32506516760997783,
+  -0.3464021653083762,
+  -0.34485466043870616,
+  -0.3433503031221008,
+  -0.3418386831398763,
+  -0.3403195452540473
+ ],
+ "route": "PERFORMANCE_ONLY",
+ "eligible": false,
+ "failed": [
+  "net"
+ ],
+ "peak_roll_deg": 0.034577099245960585,
+ "peak_side_mm": 0.0014125208574823074,
+ "peak_bw": 1.4650497551663995,
+ "peak_ms": 402,
+ "rise_bw": 0.40730827325424457,
+ "rise_start_ms": 395,
+ "rise_end_ms": 401,
+ "loaded_shift_mm": 0.0,
+ "max_abs_dvy_mm_s": 22.51497269475653,
+ "min_bw": 0.6923910625610357,
+ "longest_weak_ms": 0,
+ "event_count": 0,
+ "preload_peak_bw": 3.438277925786177,
+ "excess_2bw_ms": 0.0
+}

@@ -1,0 +1,104 @@
+{
+  "fixture": {
+    "source": {
+      "h": 95.0,
+      "x": 50.0,
+      "z": 0.0,
+      "phase": 90.0,
+      "direction": "matched",
+      "profile": "parked"
+    },
+    "source_radius_mm": 25.0,
+    "Br_T": 1.22,
+    "box_mm": [
+      100,
+      18,
+      24
+    ],
+    "ground_y_mm": 0,
+    "mu": 0.52,
+    "gravity_ramp_ms": 60,
+    "mesh_y_offset_mm": 1.2,
+    "registration": "mold_datum_no_recentering",
+    "rpm": 400,
+    "period_ms": 150,
+    "sense": "CW_viewed_from_positive_Z",
+    "dt_ms": 1,
+    "sample_ms": 1,
+    "static_cycles": 2,
+    "drive_cycles": 6,
+    "score_frames": [
+      300,
+      1200
+    ],
+    "solver": "mixed_Q1_BDF2",
+    "rtol": 1e-06,
+    "atol": 1e-09
+  },
+  "fixture_id": "4f631d843a8f5877a2aedc9c37a529db4589117c2968ee31afdc7fb44bff83b9",
+  "cases": {
+    "B0": {
+      "run_id": "B05_paired",
+      "key": "f3d0b6ff3be34aeb279a5380936658e55f44d1f14e7bd7e506e8737d14393ccf",
+      "input_id": "08406710f76de26efde2985b1a0dcec3709f9272a193d2f0a22e72ec7caac695",
+      "mesh": "b12e4d1662722bb1449cb254ec8c5482eb9ca18bedf9221cc93bab14edbbf225",
+      "record": "0fa9ddc7709332ea07330d5735b0645f86174bea6013eca343986223a089033e",
+      "table": "edba4c3a5446f435d2b8886f7f0bc4efee4162cfb347b6bb33507839f44f99f0",
+      "matches_prior_table": true
+    },
+    "C0": {
+      "run_id": "B05_common",
+      "key": "eb3bd748990a4d5b1acdf8009908ce8aa007ab479ecef245b05e1a7c2add861e",
+      "input_id": "395636652f6b1ce77c9d9ee9e7b847cd7f56ecde450cb57b3500f213668780d6",
+      "mesh": "207492973ef6491717b06637d89beba18ee81f8e02d83d52ec322eb9118448a2",
+      "record": "39db11b81ee279d72ae5e0a3f18229ea06674ce1633be576fe0bd77b094f6fd7",
+      "table": "edba4c3a5446f435d2b8886f7f0bc4efee4162cfb347b6bb33507839f44f99f0",
+      "matches_prior_table": true
+    },
+    "D0": {
+      "run_id": "B03_common",
+      "key": "49e5261b3fa18d063e812102b6c878a3a894f408c555ccc175516ab92899f2b7",
+      "input_id": "3fb089649602634013d2d18a08e59bc6f34a3de696dbe608f1623a1ea8403811",
+      "mesh": "47aa8e7b1739b4692edd8e8514c862960e31c648da18baecaf04f7ee5e71c9a0",
+      "record": "e23aea125c763fa5c591074620fac8d1f3c03c258ba0c1ffe4aa051b9e891369",
+      "table": "f2a56b46402aac7380d51a3bfbde1f19f7bbef43456f31994bb0cfe01f219e68",
+      "matches_prior_table": true
+    },
+    "N0": {
+      "run_id": "N17004_common",
+      "key": "1c0cff69b9f0c19705bb58e1fe3176a882298130ffb19859edf99ba14c960f83",
+      "input_id": "f7b502cedfa91190f4cca4e222292538b2e66649e58a9121e7e0f2782a84894f",
+      "mesh": "f4f86d9ddba3473143653f6afc3513cb9f1072ca1a4ac8c6fb56afb3c594bbb4",
+      "record": "410f40668e6bf2ecabe941e0eb01df3b5ec62177fdad6c18e4987560b0ee0134",
+      "table": "b8ecefefa9e69c81bf3307c61deaec31f65009222bf169a8bf3b293cd7ad7c28",
+      "matches_prior_table": true
+    },
+    "G0": {
+      "run_id": "N17007_common",
+      "key": "e33f23a843d1262560ee57f6cd2562e28bcf30178aae34551af9079619637623",
+      "input_id": "d3052d58b7128c5712d7ab1687a81a053dec40fa89582aa2d2e06ee9a68bae80",
+      "mesh": "bdc29807919f573732571b2ea485f1d98cc5ea219507a5edf96e2a32eccb3192",
+      "record": "e2d2fbf2381823d8c8ac6cd09d05907729117ad1ab5adb33703603a0d734c3c9",
+      "table": "0266d3033ddb6265d2fd6f737ed864fa904094b963c1fd02dffe1430ba833776",
+      "matches_prior_table": null
+    },
+    "R0": {
+      "run_id": "R2_corrected_native",
+      "key": "868ed502ff2413a69330cd555df6368717b2c21bf449927259e409567b1ef7c5",
+      "input_id": "01b702f9c30414a3ac739829edc195034ad3854c3371bbc5988ca3466a551ac7",
+      "mesh": "eae402683463e2750cb18c9f5c82831ca8eacbfedaad981c413b5f94f920d6e9",
+      "record": "f13978af0aba8a627db2449f2f91232a48525b0bb785cd61e4262cc3a66a2206",
+      "table": "8750ad4cc9a243287e0cb5897d8a23c040bbb06c3736c395fcbcd2c3c05316f0",
+      "matches_prior_table": true
+    },
+    "H0": {
+      "run_id": "H02_native",
+      "key": "992f3a547755f2d8f8e7ab34aff32021a02853627386edf3852fd1cd0d0b70d3",
+      "input_id": "21b045ca886715322a12baac783c2eb8ea1608d3a13c0751d4ed8eaf8cef451b",
+      "mesh": "7894365d5228da0ab1ab3d72e8062217facf79a1d9526e0fddf0637659e9bda4",
+      "record": "333fcf4bcd40d8c24690e0b80271b4b6eea64ea6a2add4a84f39d00d40318ef2",
+      "table": "ef51b105d339cb73b26c8daf81f58111d76b207989bc5b5b9317555e1edc78b6",
+      "matches_prior_table": null
+    }
+  }
+}
