@@ -1,0 +1,38 @@
+{
+  "recorded": "2026-12-30T15:10:26+08:00",
+  "context": "C_S_007 in progress. H0 selected, not yet probed. No change to the 017E scoring window, hard constraints, apparatus or launch budget.",
+  "selection": "Match the relaxed longitudinal dimension first, then a magnetically actuated compliant two-ended body with onboard electronics on a hard planar substrate. Check the choice against one size match and one drive match.",
+  "comparison": "Engineering goal of matching published speed. No inferential test. Report both signed speed and target minus observed. Do not count a failed eligibility screen as a usable result.",
+  "main": {
+    "name": "Javadi, Wadds & Chhabra",
+    "doi": "10.1016/j.mechatronics.2026.103625",
+    "full": "https://arxiv.org/pdf/2510.03660",
+    "where": "§2, §4.1, Fig. 8 and Table 1",
+    "v_mm_s": 37.4,
+    "f_Hz": 4,
+    "rest_foot_span_mm": 81.53,
+    "mass_g": 102.63,
+    "reported_BL_s": 0.5,
+    "condition": "plastic table, onboard coils and bristled shoes, no extra cargo, maximum over conditions"
+  },
+  "size": {
+    "name": "Conn, Hinitt & Wang",
+    "doi": "10.1117/12.2044573",
+    "full": "https://research-information.bris.ac.uk/en/publications/soft-segmented-inchworm-robot-with-dielectric-elastomer-muscles/",
+    "where": "Abstract",
+    "v_mm_s": 4.1,
+    "f_Hz": 1.5,
+    "passive_length_mm": 80,
+    "condition": "two soft segments, anisotropic setae, pneumatically coupled dielectric elastomer membranes, reported maximum"
+  },
+  "drive": {
+    "name": "Shen et al.",
+    "doi": "10.1007/s42235-022-00296-9",
+    "where": "§2 and §4.4, Fig. 7a",
+    "v_mm_s": 4.2,
+    "f_Hz": 5,
+    "load_g": 0.3,
+    "field_mT": 12,
+    "condition": "external rotating field, PDMS, opposed NdFeB magnets, approximate towing speed. §4.3 uses L=41 mm for a separate incline test. No imported length for the loaded run."
+  }
+}

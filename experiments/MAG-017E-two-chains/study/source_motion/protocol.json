@@ -1,0 +1,44 @@
+{
+ "at": "2026-12-30T15:16:10+08:00",
+ "max_low_launches": 1,
+ "high_launches": 0,
+ "name": "G0",
+ "end_ms": 2400,
+ "dt_ms": 1,
+ "block_ms": 300,
+ "preload_ms": 300,
+ "source_velocity_mm_s": [
+  0.0,
+  4.1,
+  0.0,
+  15.0,
+  0.0,
+  37.4,
+  0.0
+ ],
+ "source_boundaries_x_mm": [
+  50.0,
+  50.0,
+  51.23,
+  51.23,
+  55.730000000000004,
+  55.730000000000004,
+  66.95,
+  66.95
+ ],
+ "source_expression_m": "0.050000000000000003+0.004100000*min(0.3,max(0,t/1[s]-0.600))+0.015000000*min(0.3,max(0,t/1[s]-1.200))+0.037400000*min(0.3,max(0,t/1[s]-1.800))",
+ "source_yz_mm": [
+  -95,
+  0
+ ],
+ "rpm": 400,
+ "cores": 8,
+ "mesh_sha": "ab2896d6eb5dd9feee9af3d1b6e1aa73971ea1988ed91b2deb8a599e32b55c06",
+ "parent_key": "e33f23a843d1262560ee57f6cd2562e28bcf30178aae34551af9079619637623",
+ "base_java_sha": "b27fdd95d7700ea58a0809e608293fd9a30c9563fd51776661cdba6d328e34e8",
+ "java_sha": "abdce87126d9c86ec7df07730d062ef9d56bd64f68f61899472360d16419158d",
+ "canonical": false,
+ "note": "One continuous exploratory path. No trial ranking, no changes to 017E. Moving-field work is not computed.",
+ "diagnostics": "Compare signed robot velocity and source to robot gap drift. For each moving block report dx/dt, dx/source_dx, change vs adjacent holds, both complete turns, plus third-quarter retreat. Full following needs forward motion with no secular gap growth, not just a less negative velocity.",
+ "reference": "Reproduce first 600 ms against the G0 coarse fixed run. Check a posteriori COM and source motion from exported weighted coordinate."
+}
