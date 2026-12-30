@@ -1,0 +1,15 @@
+{
+ "name": "L13",
+ "root": "F",
+ "role": "field",
+ "rig": {
+  "h": 78,
+  "x": 60,
+  "z": 14,
+  "T": 150,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ }
+}
