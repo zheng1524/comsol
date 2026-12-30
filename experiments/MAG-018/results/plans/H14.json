@@ -1,0 +1,16 @@
+{
+ "name": "H14",
+ "role": "parent",
+ "match": "L14",
+ "rig": {
+  "h": 78,
+  "x": 50,
+  "z": 0,
+  "T": 120,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ },
+ "root": "A"
+}
