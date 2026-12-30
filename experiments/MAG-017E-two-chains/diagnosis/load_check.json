@@ -1,0 +1,13 @@
+{
+ "physics": "06c279beb04e10cfd18ac2dfb47e2ff3f9002a2d66c3f9e0cc44956e41ed074c",
+ "frame_count": 18,
+ "nodes_checked": 288,
+ "magnetic_work_max_relative": 9.023150902021456e-10,
+ "B_error_T": 8.771195575407731e-17,
+ "G_error_T_m": 2.609024107869118e-15,
+ "sphere_source": "1b7e159ab66cb97bf05e37cab3b812818882be08fd8194f229c6249ae04ac05d",
+ "timing_source": "61ebc97256fe935fe20a26347e069ff0bb88532f76551b881c886c78ea61f295",
+ "nominal_code": "S150P",
+ "dt_ms": 0.024,
+ "solver_units": "mg mm ms"
+}

@@ -1,0 +1,37 @@
+{
+ "child": "H_P_002",
+ "parent": "H0",
+ "purpose": "repair",
+ "eligible": false,
+ "route": "PERFORMANCE_ONLY",
+ "predicted": 0.24620373909890614,
+ "eps": 1e-05,
+ "rho": 1.2462955637935258,
+ "accepted": true,
+ "decision_time": "2026-12-30T18:05:40+08:00",
+ "issues": [],
+ "raw_progress": {
+  "progress": true,
+  "worsened": [],
+  "raw_drop": 0.30684262782834537,
+  "old_worst": 0.8876184679414223,
+  "new_worst": 0.5807758401130769,
+  "unresolved": [
+   "net"
+  ]
+ },
+ "observed": 0.30684262782834537,
+ "raw_improvement": 0.30684262782834537,
+ "actual_D_change": 0.029940831584400016,
+ "actual_S6_change": 0.17964498950640007,
+ "prediction_error": 0.06063888872943923,
+ "radius": 90.0,
+ "used_norm": 89.63439633458295,
+ "next_radius": 135.0,
+ "hard_boundary_near": false,
+ "parent_S6": -0.5281104935742462,
+ "child_S6": -0.34846550406784615,
+ "child_failed": [
+  "net"
+ ]
+}

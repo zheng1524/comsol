@@ -1,0 +1,27 @@
+{
+  "reason": "Diagnostic follow-up fixed after 19 explicit runs. The A to P six-cycle weak-support difference has opposite signs at stride 125 and at stride 1. Retest the original 4T..8T window holding physics, solution and endpoints fixed. Treat all offsets as deterministic sensitivity, not replicates.",
+  "cases": [
+    "A-L150P",
+    "P-L150P",
+    "C0-L150P",
+    "H2-S150P",
+    "A-E150P",
+    "P-E150P",
+    "C0-E150P",
+    "C7-S150P",
+    "A-M150P",
+    "P-M150P",
+    "C0-M150P",
+    "O-U120R",
+    "B-U120R",
+    "O-S150P",
+    "B-S150P"
+  ],
+  "dense": [
+    "A-U120R",
+    "P-U120R"
+  ],
+  "runs_before_followup": 31,
+  "total_limit": 48,
+  "parameters": "RMS-matched 2x2 spatially uniform strength and waveform, plus S. L and E referenced to fixed point (50,10,0) mm. H2 accepted, C7 independent check only. No optimization."
+}

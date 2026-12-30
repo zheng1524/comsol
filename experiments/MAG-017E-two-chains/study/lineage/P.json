@@ -7,14 +7,18 @@
  "joint": false,
  "bottom": null,
  "chosen": "2026-12-30T15:36:17+08:00",
- "parent": "H0",
- "radius": 90.0,
+ "parent": "H_P_002",
+ "radius": 135.0,
  "baseline": null,
  "probes": [
   "H_P_001"
  ],
- "accepted": [],
- "trials": [],
+ "accepted": [
+  "H_P_002"
+ ],
+ "trials": [
+  "H_P_002"
+ ],
  "failed_directions": [],
  "probe_axes": [
   "joint"
@@ -59,7 +63,8 @@
  "pause": null,
  "finished": false,
  "history": [
-  "H_P_001"
+  "H_P_001",
+  "H_P_002"
  ],
  "protocol_change": "260a58ba62cf5b841afb7b4770d1bb3742e84d8f783781708d6e08889b184c97",
  "max_radius": 180.0,

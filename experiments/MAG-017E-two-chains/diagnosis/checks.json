@@ -1,0 +1,13 @@
+{
+  "unique_cases": 46,
+  "dense_repeats": 2,
+  "total_runs": 48,
+  "trace_frames": 17086,
+  "commercial_archives": 13,
+  "reference_count": 8,
+  "max_abs_D_error": 7.105427357601002e-15,
+  "max_abs_risk_error": 3.648882411499965e-16,
+  "max_abs_cm_mm": 1.8474111129762605e-13,
+  "flags": {},
+  "march_seconds": 6429.308682441711
+}

@@ -1,0 +1,35 @@
+{
+  "aim": "Restore the frozen MAG-014 response and test its transport. No selection of new shapes or continued chain. Engine: archived 017A explicit solver with deformation-dependent external field.",
+  "main": [
+    "A",
+    "P",
+    "C0"
+  ],
+  "other": [
+    "B0",
+    "O",
+    "B",
+    "F",
+    "Q",
+    "H0"
+  ],
+  "primary": [
+    "D4_mm",
+    "tilt2",
+    "drift2_mm2",
+    "weak2"
+  ],
+  "secondary": [
+    "S6_mm",
+    "signed travel",
+    "phase",
+    "instantaneous support"
+  ],
+  "reference": "U120R",
+  "target": "S150P",
+  "criteria": "Validate archived D to 1e-6 and 014 risk scores to 1e-8. No universal speed threshold. Check original gates separately. Signs, not small differences between codes, are the primary transport test.",
+  "cross": "U old 23.717 mT circle or S physical 50 mm sphere, 120 or 150 ms, R or P. R: no field to 2T, +X to start, smooth gain through 3T. P: full field at +Y reference before 2T then rotation. Gravity reaches 1 g at 60 ms in all runs.",
+  "extra": "R/P confounds starting phase. Y=+Y smooth ramp, X=+X parked. L/M/E are spatially uniform field diagnostics at (50,10,0) mm, respectively RMS-matched weaker circle, RMS-normalized ellipse, actual centre ellipse. Filled only as needed.",
+  "bounds": "At most 48 independent full explicit runs, at most 4 threads, no COMSOL launch, stop after 80 min. Simulation diagnoses only. CAD fixed.",
+  "control": "Compare P-A and F-A from the same parent and their interaction with the change in drive. Compare raw vs risk-corrected. Score at same 4T..8T, report 2T..8T separately. B0,C0 shared shape different angles. Check historical and current COMSOL across conditions, no reranking."
+}
