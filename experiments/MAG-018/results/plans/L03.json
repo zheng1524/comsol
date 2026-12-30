@@ -1,0 +1,15 @@
+{
+ "name": "L03",
+ "root": "A",
+ "role": "field",
+ "rig": {
+  "h": 65,
+  "x": 65,
+  "z": 16,
+  "T": 150,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ }
+}

@@ -61,60 +61,108 @@
     [
       "L05",
       "A",
-      65,
+      82,
       50,
       0,
-      120
+      150
     ]
   ],
   "reserve": [
     [
       "L06",
       "A",
-      70,
-      60,
+      78,
+      50,
       0,
       150
     ],
     [
       "L07",
       "A",
-      72,
-      65,
-      18,
+      86,
+      50,
+      0,
       150
     ],
     [
       "L08",
       "A",
-      72,
-      65,
-      -18,
+      80,
+      64,
+      14,
       150
     ],
     [
       "L09",
       "A",
-      60,
-      50,
-      0,
+      80,
+      64,
+      -14,
       150
     ],
     [
       "L10",
-      "F",
-      65,
-      50,
+      "A",
+      80,
+      38,
       0,
       150
     ],
     [
       "L11",
+      "A",
+      75,
+      50,
+      0,
+      180
+    ],
+    [
+      "L12",
       "F",
-      70,
+      82,
+      50,
+      0,
+      150
+    ],
+    [
+      "L13",
+      "F",
+      78,
       60,
       14,
       150
+    ],
+    [
+      "L14",
+      "A",
+      78,
+      50,
+      0,
+      120
+    ],
+    [
+      "L15",
+      "A",
+      84,
+      58,
+      12,
+      180
+    ],
+    [
+      "L16",
+      "A",
+      81,
+      72,
+      0,
+      180
+    ],
+    [
+      "L17",
+      "F",
+      85,
+      63,
+      -14,
+      180
     ]
   ],
   "limits": {
@@ -128,5 +176,6 @@
     "root_peak_um": 360
   },
   "observations": "Lock one parent and drive for both branches. First update follows one ray at 0.5,1,2 times nominal and an equal-budget objective-only control. Use signed X, signed Z and each undesired magnitude, alongside total paths, orientation and cyclic consistency. No high/low pooling.",
-  "plan": "Two roots at most. Prefer non-turning positive X with coherent Z, allowing a weaker lateral component if necessary. Require a full mesh baseline before optimization. Capacity for a second or third baseline if transfer is poor. Keep all failures and unaccepted checks."
+  "plan": "Two roots at most. Prefer non-turning positive X with coherent Z, allowing a weaker lateral component if necessary. Require a full mesh baseline before optimization. Capacity for a second or third baseline if transfer is poor. Keep all failures and unaccepted checks.",
+  "amendment": "After solved L01/L02 at h=65/75 exceeded the prespecified 9 W peak screen, keep L00/L03/L04 as controls. Prioritize an h=82 midpoint over the original L05 frequency trial. Reserve h=78–86, horizontal offsets, T=180 and 120, and F only when needed. No changes to existing cases or screen limits."
 }

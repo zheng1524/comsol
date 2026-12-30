@@ -1,0 +1,15 @@
+{
+ "name": "L00",
+ "root": "A",
+ "role": "field",
+ "rig": {
+  "h": 95,
+  "x": 50,
+  "z": 0,
+  "T": 150,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ }
+}
