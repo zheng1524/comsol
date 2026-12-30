@@ -1,0 +1,34 @@
+{
+ "name": "H11",
+ "level": "H",
+ "root": "A",
+ "rig": {
+  "h": 75,
+  "x": 50,
+  "z": 0,
+  "T": 180,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ },
+ "timing": {
+  "name": "H11",
+  "start": "2026-12-31T04:37:59+08:00",
+  "end": "2026-12-31T05:52:56+08:00",
+  "duration_s": 4496.812309265137,
+  "rc": 0,
+  "log_sha": "8223b1361ad933f158d1d99c13b6242bcccb319c1a39a3a20b6782d07f0a4aec",
+  "compiled_s": 10.625783205032349,
+  "java_sha": "df62dfa8fccece5e19e49bd9f1e461968ccd1f75457d49f0f99ca67a9db05d4a"
+ },
+ "extra": false,
+ "observed_steps": 1444,
+ "step_check": "retiming",
+ "solved": false,
+ "strict_internal_steps": false,
+ "recovery": {},
+ "fail": [
+  "step_audit"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "name": "H11",
+ "role": "parent",
+ "match": "L11",
+ "rig": {
+  "h": 75,
+  "x": 50,
+  "z": 0,
+  "T": 180,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ },
+ "root": "A"
+}
