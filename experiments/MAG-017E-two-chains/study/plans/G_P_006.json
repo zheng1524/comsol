@@ -1,0 +1,95 @@
+{
+ "name": "G_P_006",
+ "parent": "G0",
+ "parent_key": "e33f23a843d1262560ee57f6cd2562e28bcf30178aae34551af9079619637623",
+ "parent_log_sha": "98b1e2e011068a9479d35dac5ab483396efde2181c13bd545273cca1bb6a6a33",
+ "created": "2026-12-30T11:25:06+08:00",
+ "time_epoch": 1798601106.352734,
+ "role": "repeat",
+ "chain": "P",
+ "key": "32f3aa89fa48ee755d6a0abdefedaaf300bd57767546d3fb1d683835efff0a68",
+ "fixture_id": "4f631d843a8f5877a2aedc9c37a529db4589117c2968ee31afdc7fb44bff83b9",
+ "policy_id": "bf9a6f4298a1797851f4d9a8dbd2838defb54635428bc9e42f03c66cd26f158f",
+ "design_sha": "a6ece035dcc3d4acc49b4a9320499aa3648a075a279480f3fed8cb5841721601",
+ "patch_sha": "ce5aee40a11b048c588a9d0fb3abeab438e5e60ea1c7276d83748198e6926d13",
+ "import_sha": "83f0d4c12456bb3bc46ddc98c8be425a15759b3a6062c5abc2e947145c0b6ad8",
+ "mesh_sha": "dfa8688aefeb259f28a6b04885c69afb1c8b7fb125bea5107f54ccb0c556c647",
+ "lattice": "382c9fcc9e51dcc24d749dbf5300eed4b853d317e8ca631e6515373e653f24f1",
+ "table": "32ca53ec2a9f411b02dc18817a3741ce2599310dd1ce3c1739799347944e18c7",
+ "angles_deg": [
+  -152.41499105482006,
+  44.19795631765649
+ ],
+ "angle_change_deg": [
+  0.0,
+  0.0
+ ],
+ "coords": [
+  0.720673654757251,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "radius": null,
+ "actual_radius": 0.720673654757251,
+ "volume_mm3": [
+  1390.8210034055376,
+  1409.1790150664692
+ ],
+ "gel_mm3": 10400.000082500635,
+ "min_gap_mm": 1.3029910101710394,
+ "static_progress": [],
+ "changes": [
+  {
+   "k": 0,
+   "rms": 0.00720673654757251,
+   "peak": 0.031152700983082236,
+   "added": 8.818488375312498,
+   "removed": 8.818488375327567,
+   "gain_center": [
+    48.20380324745887,
+    10.951210740764884,
+    0.04512392014280247
+   ],
+   "loss_center": [
+    52.19945869109594,
+    7.5366011705767555,
+    -1.3128462452139955
+   ],
+   "max_growth": [
+    23.5,
+    13.950777604976672,
+    -4.5
+   ],
+   "growth_mm": 0.019754524989070276,
+   "max_retreat": [
+    54.5,
+    13.5,
+    -11.539117409839843
+   ],
+   "retreat_mm": -0.031152700983082236
+  },
+  {
+   "k": 1,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  },
+  {
+   "k": 2,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  }
+ ],
+ "analysis": {
+  "reference": "G_P_001"
+ }
+}

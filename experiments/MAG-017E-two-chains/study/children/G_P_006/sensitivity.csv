@@ -1,0 +1,10 @@
+code,peak_limit,rise_limit,reference,eligible,changed,unmet
+G_P_006,2.5,1.5,False,False,False,net
+G_P_006,2.5,2.0,False,False,False,net
+G_P_006,2.5,2.5,False,False,False,net
+G_P_006,3.0,1.5,False,False,False,net
+G_P_006,3.0,2.0,True,False,False,net
+G_P_006,3.0,2.5,False,False,False,net
+G_P_006,3.5,1.5,False,False,False,net
+G_P_006,3.5,2.0,False,False,False,net
+G_P_006,3.5,2.5,False,False,False,net

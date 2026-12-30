@@ -1,0 +1,117 @@
+{
+ "name": "G_P_003",
+ "parent": "G0",
+ "parent_key": "e33f23a843d1262560ee57f6cd2562e28bcf30178aae34551af9079619637623",
+ "parent_log_sha": "98b1e2e011068a9479d35dac5ab483396efde2181c13bd545273cca1bb6a6a33",
+ "created": "2026-12-30T06:33:52+08:00",
+ "time_epoch": 1798583632.5894773,
+ "role": "probe",
+ "chain": "P",
+ "key": "447ad1880fabfb297ff6842f369f9d309432d629a8dc3bf811e59c29676ffb62",
+ "fixture_id": "4f631d843a8f5877a2aedc9c37a529db4589117c2968ee31afdc7fb44bff83b9",
+ "policy_id": "bf9a6f4298a1797851f4d9a8dbd2838defb54635428bc9e42f03c66cd26f158f",
+ "design_sha": "9ca269c0eddb6c36d2a7ecdc9e01aa4014305a2bc51bfccddac9d7dd47b1168a",
+ "patch_sha": "ae4aa394cfe1769e1b901dd35cfd6cfa2be1ccada5fdde57408a2fb2fc9d18ba",
+ "import_sha": "672c903261b7fd82231c6c6e538973f7ad802cb98060c8f29f7f0be5aae3baea",
+ "mesh_sha": "699a83456fb24f8b6e4639723a5b9f2359f0f04b86e851a1119a50c0a951a26d",
+ "lattice": "382c9fcc9e51dcc24d749dbf5300eed4b853d317e8ca631e6515373e653f24f1",
+ "table": "e85f34a0e03beb24aeb6704094f9ca429c8d7b667a58a71568a8d5f4d704a3db",
+ "angles_deg": [
+  -152.41499105482006,
+  44.19795631765649
+ ],
+ "angle_change_deg": [
+  0.0,
+  0.0
+ ],
+ "coords": [
+  0.0,
+  0.0,
+  0.7173041219613003,
+  0.0,
+  0.0
+ ],
+ "radius": 1.0,
+ "actual_radius": 0.7173041219613003,
+ "volume_mm3": [
+  1390.8210034055376,
+  1409.1790150664647
+ ],
+ "gel_mm3": 10400.000082500825,
+ "min_gap_mm": 1.3004080118390335,
+ "static_progress": [
+  {
+   "scale": 1.0,
+   "r": 0.7173041219613003,
+   "peak": 0.030471706776889818,
+   "fail": []
+  }
+ ],
+ "changes": [
+  {
+   "k": 0,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  },
+  {
+   "k": 1,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  },
+  {
+   "k": 2,
+   "rms": 0.007173041219613004,
+   "peak": 0.030471706776889818,
+   "added": 2.404558053588836,
+   "removed": 2.4045580535903026,
+   "gain_center": [
+    43.05928968150507,
+    13.36881236543328,
+    4.925772274555092
+   ],
+   "loss_center": [
+    52.78844836892849,
+    9.341640074233036,
+    6.935569981094257
+   ],
+   "max_growth": [
+    38.5,
+    12.133143090093762,
+    6.0
+   ],
+   "growth_mm": 0.017842860384806754,
+   "max_retreat": [
+    47.5,
+    8.5,
+    9.614233493260222
+   ],
+   "retreat_mm": -0.02618353260674854
+  }
+ ],
+ "analysis": {
+  "axis": 2,
+  "step": [
+   0.0,
+   0.0,
+   0.72,
+   0.0,
+   0.0
+  ],
+  "basis_goal": "net",
+  "signed_change_units": [
+   "surface_rms_0.01mm",
+   "surface_rms_0.01mm",
+   "surface_rms_0.01mm",
+   "angle_0.2deg",
+   "angle_0.2deg"
+  ]
+ }
+}

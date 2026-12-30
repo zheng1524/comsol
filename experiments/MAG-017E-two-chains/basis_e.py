@@ -157,8 +157,9 @@ def deform(params,x):
     pose=dict(d,angles=(np.array(d['angles'])+x[3:]*.2).tolist())
     corrected=np.r_[coords,np.deg2rad(np.array(pose['angles'])-d['angles'])/np.deg2rad(.2)]
     return pose,np.stack(out),meas,corrected
-def repaired(name,params,x,radius):
-    assert name==params[2]['id'] and .0<radius<=2 and np.isfinite(x).all()
+def repaired(name,params,x,radius,angle_limit=2.):
+    cap=180. if name[0]=='H' and angle_limit==36. else (12. if name[0]=='C' else 2.)
+    assert name==params[2]['id'] and .0<radius<=cap and np.isfinite(x).all()
     assert np.shape(x)==(5,) and np.linalg.norm(x)>1e-9
     scale=min(1.,.996*radius/np.linalg.norm(x));log=[]
     for turn in range(9):
@@ -167,7 +168,7 @@ def repaired(name,params,x,radius):
         why=[];peak=max(p['peak'] for p in parts);rr=np.linalg.norm(actual)
         if not geo['ok']:why.append(geo['reason'])
         if peak>.13:why.append('local_motion')
-        if max(abs(actual[3:]*.2))>2.:why.append('angles')
+        if max(abs(actual[3:]*.2))>angle_limit:why.append('angles')
         if rr>radius:why.append('outside_radius')
         if not why:
             try:tb=remap(name,fields)

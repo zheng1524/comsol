@@ -1,0 +1,120 @@
+{
+ "name": "G0",
+ "created": "2026-12-30T14:41:31+08:00",
+ "key": "e33f23a843d1262560ee57f6cd2562e28bcf30178aae34551af9079619637623",
+ "input_sha": "c179c8611459ce2d2ad1e3150441b92fa0d8dee46a26f5907b8b3d14cb0045b2",
+ "log_sha": "4addd2e41c13b3609b306bb79b6ab26808ddb2a8aa6ade15a1ae9424d0b35cee",
+ "duration_s": 617.9158267974854,
+ "solve_s": 559.9283613,
+ "compile_s": 10.506164789199829,
+ "cores": [
+  8
+ ],
+ "steps": {
+  "ok": true,
+  "reason": "ok",
+  "first_issue": null,
+  "first_tfail": null,
+  "first_nlfail": null,
+  "first_retiming": null,
+  "needs_offline_review": false,
+  "evidence": {
+   "expected": 600,
+   "expected_dt_ms": 1,
+   "headers": 1,
+   "records": 600,
+   "first_header": {
+    "line": 67,
+    "columns": {
+     "step": 0,
+     "time": 1,
+     "stepsize": 2,
+     "res": 3,
+     "jac": 4,
+     "sol": 5,
+     "order": 6,
+     "tfail": 7,
+     "nlfail": 8
+    }
+   },
+   "last": {
+    "line": 3626,
+    "step": 600,
+    "t_ms": 600.0,
+    "dt_ms": 1.0,
+    "res": 4069,
+    "jac": 3468,
+    "sol": 6936,
+    "order": 2,
+    "tfail": 0,
+    "nlfail": 0
+   },
+   "missing_or_ambiguous": null
+  }
+ },
+ "frames": 601,
+ "dx": [
+  -0.041017334847985865,
+  -0.035518612547946304
+ ],
+ "S2_mm": -0.07653594739593217,
+ "peak_bw": 1.049869806878468,
+ "peak_ms": 545,
+ "roll_signed": 3.025001857096641,
+ "roll_ms": 37,
+ "roll_deg": 3.025001857096641,
+ "side_mm": 0.04858580397957479,
+ "rise_bw": 0.026576903625696424,
+ "max_high_transfer_mm": 0.0,
+ "min_floor_mm": 0.052844963201676476,
+ "support_residual": 4.0785688098371464e-07,
+ "summary_checks": {
+  "positive_jacobian": true,
+  "material": true,
+  "rigid": true,
+  "floor": true,
+  "upright": true,
+  "roll": true,
+  "side": true,
+  "peak": true,
+  "rise": true,
+  "transfer": true,
+  "no_flight": true,
+  "no_weak": true,
+  "balance": true,
+  "mean": true
+ },
+ "min_J": 0.9475616988112683,
+ "min_dense_J": 0.9770090181004935,
+ "max_dense_J": 1.015156305010196,
+ "cm_error_mm": 7.37606882239561e-08,
+ "pcb": {
+  "rms": 0.013578012479598287,
+  "peak": 0.05076027030784034
+ },
+ "battery": {
+  "rms": 0.003487788265611036,
+  "peak": 0.012707959276392143
+ },
+ "rigid_dilation": [
+  3.328888396370022e-05,
+  8.404033328113236e-05
+ ],
+ "comparison": {
+  "S2_high": -0.10792310389999926,
+  "cycle_high": [
+   -0.05543748090000378,
+   -0.052485622999995485
+  ],
+  "phase_distance_ms": 2,
+  "peak_ms_high": 547,
+  "support_share_rms": 0.018878882294735416,
+  "roll_high": -3.31424738615,
+  "roll_same_sign": false,
+  "same_motion": true,
+  "peak_phase_ok": true,
+  "support_mode_ok": true
+ },
+ "under_time": false,
+ "continue_ok": false
+}

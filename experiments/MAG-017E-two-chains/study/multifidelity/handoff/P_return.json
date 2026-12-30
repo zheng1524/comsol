@@ -1,0 +1,7 @@
+{
+ "at": "2026-12-30T14:41:45+08:00",
+ "event": "return slot",
+ "chain": "P",
+ "prior_sha": "a64976a9b86cde0888cce3bcc5bd1124f41230ba1dbf0d8f2fe6793a53ec4663",
+ "new_sha": "ff66feec6f6e5580d7ed554aafd6878f5ec4c34d20615d38e224b69da15c1ed2"
+}

@@ -1,0 +1,16 @@
+{
+ "seed": "B0",
+ "goal": "advance",
+ "focused_ms": 402,
+ "frames": 210,
+ "shell_channel": "contact",
+ "max_N_discrepancy_W": 4.896479277569085e-06,
+ "max_friction_discrepancy_W": 1.578529959242583e-05,
+ "design_gradient": false,
+ "normal_smoothing_mm": 2.0,
+ "hashes": [
+  "f2705e057cd7302d60b934641d79a1e81c63024473616f1fe02af53099c45bb8",
+  "80134e53c64cf3cb578701e507f34edae8a37d66d09ff4798e79f78d676b46e8",
+  "c17f5695d7625484c002b919d45642cd46d09a908ea0dc94d35e2cea005a52de"
+ ]
+}

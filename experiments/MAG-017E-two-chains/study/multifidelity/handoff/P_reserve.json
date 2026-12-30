@@ -1,0 +1,10 @@
+{
+ "at": "2026-12-30T13:47:28+08:00",
+ "event": "reserve next verified boundary",
+ "chain": "P",
+ "in_progress": "G_P_008",
+ "prior_sha": "9165596f84582870e2d4b7a5970829f42ae2e74df2029ebde367e6532c8374e9",
+ "measure": 5,
+ "no_active_job_changed": true,
+ "new_sha": "a521d4142f9fc99e3e1ee941cd7ba1b20b6c7c6cc28ab09abf6d45c761608d52"
+}

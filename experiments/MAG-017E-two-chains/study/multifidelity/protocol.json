@@ -1,0 +1,70 @@
+{
+ "frozen": "2026-12-30T11:44:51+08:00",
+ "start_epoch": 1798602110,
+ "stop_epoch": 1798620110,
+ "clock_hours": 5.0,
+ "start_local": "2026-12-30T11:41:50+08:00",
+ "stop_local": "2026-12-30T16:41:50+08:00",
+ "max_new_low": 6,
+ "max_new_full": 1,
+ "cores": 8,
+ "concurrent_solver_limit": 1,
+ "training": [
+  "G_P_001",
+  "G_P_002",
+  "G_P_003",
+  "G_P_004",
+  "G_P_005"
+ ],
+ "holdout": [
+  "G_P_007",
+  "G_P_008"
+ ],
+ "logs": {
+  "G0": "98b1e2e011068a9479d35dac5ab483396efde2181c13bd545273cca1bb6a6a33",
+  "G_P_001": "eac61fca4c83f1d4c2511faff1f117e099d2e5f92a384c2b0fa0c69e6fb570e0",
+  "G_P_002": "ed269f8943ec285d7e571e686ab97abe5270e7dc70cf5965d4198d032a41c457",
+  "G_P_003": "3503dec71239f29e83b5d644cff557cd385ae3f1a430654ef5cfe39ac13c4db3",
+  "G_P_004": "e101e3aa2a2fed8b09dd81b26564c486573d88d4fdaf2673fab70c9f0a3888e4",
+  "G_P_005": "8764733e67d2a9a7d03bcdf23d347ba28049e0ac48fbc1846dcae35fbc5da64a"
+ },
+ "root": "G0",
+ "scope": "local net repair and comparative risk only",
+ "model": "delta_S6 = k * delta_S2 fitted through zero relative to G0",
+ "coefficient": 2.902979786289027,
+ "abs_floor_mm": 1e-05,
+ "max_ratio_error": 0.3,
+ "max_low_total_s": 600,
+ "low_mesh": [
+  16,
+  6,
+  5
+ ],
+ "low_frames": 601,
+ "low_period_ms": 150,
+ "low_dt_ms": 1,
+ "low_order": [
+  "G0",
+  "G_P_004",
+  "G_P_005",
+  "G_P_007",
+  "G_P_008"
+ ],
+ "low_scale_training": [
+  "G_P_004",
+  "G_P_005"
+ ],
+ "check_mode": "changes from own G0",
+ "low_gates": {
+  "same_sign_1_and_2": true,
+  "no_new_flags": true,
+  "roll_agreement": "same sign at highest absolute roll",
+  "require_positive_dS2_correlation": true,
+  "require_correct_order": true,
+  "time_cap_s": 600,
+  "peak_phase_tolerance_ms": 15,
+  "low_side_share_rms_limit": 0.15
+ },
+ "holdout_test": "Both directions match, order preserved, same parent, at most 30 percent error on resolved improvements, no missed instability",
+ "scope_guards": "Low results alone never certify six turns, qualification, useful advance or a safety limit"
+}

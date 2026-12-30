@@ -59,7 +59,7 @@ def prepare_one(line,s):
     return job
 def prep_controls():
     line=get_line('P')
-    if line['baseline'] and line['parent']!=line['baseline']:
+    if line['accepted']:
         for c in ('10','01'):
             if c in line['controls']:continue
             job,prior=cross(line,c)

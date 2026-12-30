@@ -1,0 +1,97 @@
+{
+ "name": "G_P_005",
+ "parent": "G0",
+ "parent_key": "e33f23a843d1262560ee57f6cd2562e28bcf30178aae34551af9079619637623",
+ "parent_log_sha": "98b1e2e011068a9479d35dac5ab483396efde2181c13bd545273cca1bb6a6a33",
+ "created": "2026-12-30T09:48:22+08:00",
+ "time_epoch": 1798595302.6899252,
+ "role": "probe",
+ "chain": "P",
+ "key": "a2f1e541f6fc34a878e2c25a3b9861dbf56fe4da1a21dd657e9c4d2c7fd34cb3",
+ "fixture_id": "4f631d843a8f5877a2aedc9c37a529db4589117c2968ee31afdc7fb44bff83b9",
+ "policy_id": "bf9a6f4298a1797851f4d9a8dbd2838defb54635428bc9e42f03c66cd26f158f",
+ "design_sha": "0f58b21afbd42f338d17e9ca7a1f3add78b1ae0c4f8648033b57df5983305611",
+ "patch_sha": "d1433e312ca499837c57b43e50bbd094174888c21463d799fc0d8cd4c085b83d",
+ "import_sha": "03d71a5bba2d763cffeb3c8f3c8e38e33a23e49a21ec0c5740a09e1a295244fc",
+ "mesh_sha": "12ff994210943d4528c4f962a506dd81389d8f3c35ee4f33016c7b6a65a218d3",
+ "lattice": "382c9fcc9e51dcc24d749dbf5300eed4b853d317e8ca631e6515373e653f24f1",
+ "table": "0266d3033ddb6265d2fd6f737ed864fa904094b963c1fd02dffe1430ba833776",
+ "angles_deg": [
+  -152.41499105482006,
+  44.34195631765649
+ ],
+ "angle_change_deg": [
+  0.0,
+  0.14399999999999835
+ ],
+ "coords": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7199999999999918
+ ],
+ "radius": 1.0,
+ "actual_radius": 0.7199999999999918,
+ "volume_mm3": [
+  1390.8210034055376,
+  1409.1790150664692
+ ],
+ "gel_mm3": 10400.000082500821,
+ "min_gap_mm": 1.3018601670698855,
+ "static_progress": [
+  {
+   "scale": 1.0,
+   "r": 0.7199999999999918,
+   "peak": 0.0,
+   "fail": []
+  }
+ ],
+ "changes": [
+  {
+   "k": 0,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  },
+  {
+   "k": 1,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  },
+  {
+   "k": 2,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  }
+ ],
+ "analysis": {
+  "axis": 4,
+  "step": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.72
+  ],
+  "basis_goal": "net",
+  "signed_change_units": [
+   "surface_rms_0.01mm",
+   "surface_rms_0.01mm",
+   "surface_rms_0.01mm",
+   "angle_0.2deg",
+   "angle_0.2deg"
+  ]
+ }
+}

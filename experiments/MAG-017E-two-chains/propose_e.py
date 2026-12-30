@@ -70,20 +70,20 @@ def repeat_case(line):
 def prep_check(line):
     assert line['repeat'] and not line['check']
     root=line['root'];parent=metrics(root)
-    model=get_model(line);probe_axes=model['indices']
+    assert root==line['parent'] and line['radius']==1. and not line['trials']
+    model=get_model(line)
     z,solver=direction(parent,line,model,1.)
-    if z is not None:
-        i=max(probe_axes,key=lambda k:abs(z[k]))
-    else:
-        i=probe_axes[int(np.argmax(abs(model['G'][0])))]
-    probe_name=next(n for n in line['probes'] if plan_for(n)['analysis']['axis']==i)
-    base=plan_for(probe_name)['coords'][i]
-    main=(z[i] if z is not None else 1.)
-    # For an opposing optimum use the opposite half-step to check the sign on both sides.
-    x=np.eye(5)[i]*abs(base)*.5*np.sign(main or 1.)
-    rec=repaired(root,param_at(line,root),x,1.)
+    if z is None:raise ValueError('joint direction unavailable')
+    assert np.count_nonzero(abs(z)>1.e-6)>1
+    # Both scales follow the SAME joint ray. This holdout is never a fitted
+    # observation or a new parent. A trial still needs the full gate at R=1.
+    rec=repaired(root,param_at(line,root),z*.5,.5)
     pred=assess_prediction(parent,line,model,rec,ready_repeat(line))
-    pred.update(axis=i,comparison=probe_name,offline=solver,probe_coordinate=base)
+    assert pred['protected'] and pred['unrepresented_table_fraction']<.35
+    assert pred['prediction']>pred['eps'] and pred['predicted_raw_drop']>0.
+    pred.update(axis='joint',comparison=line['probes'],offline=solver,direction=z,proposal_scale=.5,
+         measured_axes=model['indices'],slopes=model['G'],slope_order=['D']+KEYS+['soft_'+k for k in KEYS],
+         explanation='Independent half-radius validation of the combined direction before full trial')
     return register(next_name(line),root,rec,'check',line['chain'],pred)
 def evaluate_check(v,pre,obs):
     expected=pre['prediction']
@@ -138,12 +138,20 @@ def offer(line,pure=False,reference=None):
     if best is None:return None,dict(details,reason='prediction or physical guard')
     c,p=best;p.update(adjustments=details['adjustments'],focus_ms=dict(peak=v['peak_ms'],rise_end=v['rise_end_ms'],
               roll=v['roll_at'],side=v['side_at'],contact_switch=v['transfer_time']))
+    if line.get('protocol_change'):p['protocol_change']=line['protocol_change']
     job=register(next_name(line),name,c,'advance_control' if pure else 'trial',line['chain'],p)
     return job,details
+def contrast_pair(line):
+    """Prefer the requested qualified pair. No imputation when it does not exist."""
+    last=line['parent'];base=line['baseline']
+    if base and base!=last:
+        assert metrics(base)['eligible'] and metrics(last)['eligible']
+        return base,last,'qualified'
+    assert last!=line['root'] and last in line['accepted']
+    return line['root'],last,'motion_only'
 def cross(line,corner):
-    assert line['chain']=='P' and line['baseline'] and corner in ('10','01')
-    first=line['baseline'];last=line['parent']
-    assert last!=first and metrics(first)['eligible'] and metrics(last)['eligible']
+    assert line['chain']=='P' and line['accepted'] and corner in ('10','01')
+    first,last,scope=contrast_pair(line)
     shape=last if corner=='10' else first;angle=last if corner=='01' else first
     record=from_exact(first,shape,angle)
     identity=make_key(record['pose'],record['fields'])
@@ -151,10 +159,10 @@ def cross(line,corner):
     previous.update(codes())
     if identity in previous:return None,previous[identity]
     p=register(next_name(line),first,record,'cross','P',
-        dict(corner=corner,old=first,new=last,shape_source=shape,angle_source=angle))
+        dict(corner=corner,old=first,new=last,scope=scope,shape_source=shape,angle_source=angle))
     return p,None
 def record_effects(line):
-    first=line['baseline'];last=line['parent']
+    first,last,scope=contrast_pair(line)
     assert line['chain']=='P' and first and first!=last
     c={'00':first,**line['controls'],'11':last}
     if set(c)!={'00','01','10','11'}:return
@@ -166,7 +174,7 @@ def record_effects(line):
     contrasts=effects(*(data[k]['S6_mm'] for k in ['00','10','01','11']))
     dump(S/'attribution.json',dict(corners={k:dict(name=x['name'],route=x['route'],eligible=x['eligible'],
          S6_mm=x['S6_mm'],failed=x['failed'],table=x['sha_table'],angles=x['angles_deg']) for k,x in data.items()},
-         effects=contrasts))
+         effects=contrasts,scope=scope,qualified_effects=scope=='qualified' and all(v['eligible'] for v in data.values())))
 def incorporate(line,p):
     """Apply an existing, independently audited result exactly once to its own lineage."""
     name=p['name'];op=p['role'];info=p['analysis']

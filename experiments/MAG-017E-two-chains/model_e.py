@@ -120,8 +120,14 @@ def direction(v,line,model,radius,pure=False,subset=None):
     take=np.arange(len(g)) if subset is None else np.asarray(subset,int)
     if pure:
         g=model['G'][0];H=np.empty((0,len(g)));c=np.empty(0)
-    res=propose(g[take],H[:,take],c,radius)
+    # A unit-ball reparameterization leaves the hard inequalities unchanged.
+    unit=radius if radius>2 else 1.
+    res=propose(g[take]*unit,H[:,take]*unit,c,radius/unit)
     if res['status']!='proposal':return None,res
+    if unit!=1.:
+        res['step']=(np.asarray(res['step'])*unit).tolist()
+        res['radius']=float(np.linalg.norm(res['step']))
+        res['ball_rescale']=unit
     x=np.zeros(5)
     for j,z in zip(take,res['step']):x[model['indices'][j]]=z
     return x,res
@@ -217,7 +223,7 @@ def mark(parent,child,plan,line):
     close_to_guard=any(max(parent['raw'][k],child['raw'][k])>-.25 for k in KEYS if k not in ('net','steady'))
     size=plan['actual_radius'];R0=line['radius']
     conservative=min(rho,result.get('prevent_rho',rho))
-    new_radius=.5*R0 if errs or conservative<.4 else (min(2.,1.5*R0) if conservative>.75 and size>=.8*R0 and not close_to_guard else R0)
+    new_radius=.5*R0 if errs or conservative<.4 else (min(line.get('max_radius',2.),1.5*R0) if conservative>.75 and size>=.8*R0 and not close_to_guard else R0)
     result.update(observed=observed,raw_improvement=rawgain,rho=rho,issues=errs,accepted=not errs,
         actual_D_change=child['D']-parent['D'],actual_S6_change=child['S6_mm']-parent['S6_mm'],
         prediction_error=observed-pre['prediction'],radius=R0,used_norm=size,

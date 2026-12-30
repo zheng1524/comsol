@@ -1,0 +1,117 @@
+{
+ "name": "C_S_002",
+ "parent": "C0",
+ "parent_key": "eb3bd748990a4d5b1acdf8009908ce8aa007ab479ecef245b05e1a7c2add861e",
+ "parent_log_sha": "bd857a2fc60ea46982f26c56e61e9a85abed0bf96c5c32f4c11e50949bd33962",
+ "created": "2026-12-30T05:41:33+08:00",
+ "time_epoch": 1798580493.019126,
+ "role": "probe",
+ "chain": "S",
+ "key": "c1880b687a9e478e1fa827d95cff2431bfdce723b50ca23bec550ed55d24234b",
+ "fixture_id": "4f631d843a8f5877a2aedc9c37a529db4589117c2968ee31afdc7fb44bff83b9",
+ "policy_id": "bf9a6f4298a1797851f4d9a8dbd2838defb54635428bc9e42f03c66cd26f158f",
+ "design_sha": "eee29698d69936145f6b4f4ec56804b3d1121f5f96abbf9b865f46457991fcb0",
+ "patch_sha": "06654b5471e9139c86e7e0c03a8fae052c0c07c335712c9743aa5318d9a71466",
+ "import_sha": "64c5bde7e3f8eeaebafa676efa78c0b04ee36d04a9677e86b8174ac3455b7a8f",
+ "mesh_sha": "b5a9a21e10c1a1764b01e9868f6553319c25018c3e687d9a6bc0febb484235ae",
+ "lattice": "6eac0cd4e9150d438d7aeb11f1cfc7910f556f77421cbf075add99c28ad33f51",
+ "table": "88c78074b76d81f9536a8cc83a78db5315d188aa9ecc8cd4480d087861a3f76c",
+ "angles_deg": [
+  44.19795631765649,
+  -152.41499105482006
+ ],
+ "angle_change_deg": [
+  0.0,
+  0.0
+ ],
+ "coords": [
+  0.0,
+  0.6749739309898762,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "radius": 1.0,
+ "actual_radius": 0.6749739309898762,
+ "volume_mm3": [
+  1619.9999507979935,
+  1180.0000093299006
+ ],
+ "gel_mm3": 10400.000049993747,
+ "min_gap_mm": 1.5,
+ "static_progress": [
+  {
+   "scale": 1.0,
+   "r": 0.6749739309898762,
+   "peak": 0.0107383550666178,
+   "fail": []
+  }
+ ],
+ "changes": [
+  {
+   "k": 0,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  },
+  {
+   "k": 1,
+   "rms": 0.006749739309898762,
+   "peak": 0.0107383550666178,
+   "added": 2.4199495217754596,
+   "removed": 2.419949521743672,
+   "gain_center": [
+    25.739281290297928,
+    10.473076538298097,
+    -0.00910174061931461
+   ],
+   "loss_center": [
+    22.91493657180124,
+    4.331621556561233,
+    0.009244101200317783
+   ],
+   "max_growth": [
+    30.0,
+    11.098364,
+    -2.5
+   ],
+   "growth_mm": 0.010698813308982875,
+   "max_retreat": [
+    22.0,
+    3.901636,
+    -5.0
+   ],
+   "retreat_mm": -0.010738355063215611
+  },
+  {
+   "k": 2,
+   "rms": 0.0,
+   "peak": 0.0,
+   "added": 0.0,
+   "removed": 0.0,
+   "gain_center": null,
+   "loss_center": null
+  }
+ ],
+ "analysis": {
+  "axis": 1,
+  "step": [
+   0.0,
+   0.72,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "basis_goal": "impact_peak",
+  "signed_change_units": [
+   "surface_rms_0.01mm",
+   "surface_rms_0.01mm",
+   "surface_rms_0.01mm",
+   "angle_0.2deg",
+   "angle_0.2deg"
+  ]
+ }
+}

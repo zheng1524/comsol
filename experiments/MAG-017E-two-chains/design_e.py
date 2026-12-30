@@ -63,8 +63,15 @@ def register(name,parent,corrected,role,chain,record):
     rad=float(np.linalg.norm(np.r_[[e['rms']/.01 for e in stats],np.deg2rad(angle)/np.deg2rad(.2)]))
     assert abs(rad-corrected['r'])<1e-6
     if role not in ('cross','repeat'):
-        assert rad<=corrected['radius']+1.e-8 and corrected['radius']<=2
-        assert max(i['peak'] for i in stats)<=.13 and abs(angle).max()<=2
+        cap=2.;turn_limit=2.
+        if record.get('protocol_change'):
+            change=S/'redirect.json'
+            assert record['protocol_change']==sha_file(change)
+            updated=load_json(change)
+            assert (seed,chain) in [('H0','P'),('C0','S')]
+            cap=updated[chain]['max_radius'];turn_limit=updated[chain]['angle_cap_deg']
+        assert rad<=corrected['radius']+1.e-8 and corrected['radius']<=cap
+        assert max(i['peak'] for i in stats)<=.13 and abs(angle).max()<=turn_limit
     dst=WORK/'study/design'/(name+'.json')
     if not dst.exists():m.save(name,d,a,geo,parent=parent)
     assert m.restore(name)[2]['key']==key

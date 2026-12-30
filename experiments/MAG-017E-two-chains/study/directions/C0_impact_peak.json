@@ -1,0 +1,16 @@
+{
+ "seed": "C0",
+ "goal": "impact_peak",
+ "focused_ms": 406,
+ "frames": 117,
+ "shell_channel": "contact",
+ "max_N_discrepancy_W": 4.421455849127188e-06,
+ "max_friction_discrepancy_W": 1.5577884663794088e-05,
+ "design_gradient": false,
+ "normal_smoothing_mm": 2.0,
+ "hashes": [
+  "92c0418b439c6e8aadb6801f86c34e5fc6b9e287df71b8c6160e5a42c4a2cc29",
+  "37bec753c024b3b8fe867752911672748ea95bb86203ca7214d6a3ad8c75f3e7",
+  "2273c3cdc894ea26059b60d45a823972016d85a9d4afc16e30025ad285fbae9e"
+ ]
+}
