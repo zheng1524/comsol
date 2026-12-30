@@ -12,6 +12,7 @@ def history():
         rms=1000*np.array([float(d['rms']) for d in parts])
         data.append(dict(name=name,trust_radius=float(x['actual_radius']),rms_um=np.mean(rms**2)**.5,
               shell_um=rms[0],core1_um=rms[1],core2_um=rms[2],peak_um=1000*max(float(d['peak']) for d in parts),
+              angle1_deg=json.loads(x['angle_changes_deg'])[0],angle2_deg=json.loads(x['angle_changes_deg'])[1],
               deltaS6_um=1000*float(x['delta_S6_mm']),deltaD_um=1000*float(x['delta_D_mm']),net6=float(x['S6_mm'])))
     savecsv(OUT/'legacy_radius.csv',data)
     return data
@@ -50,9 +51,9 @@ def main(stage):
         doc+=['','**阶段记录。** 双分支最终判断尚未完成。更新只纳入已经复核的输出。']
     doc+=['','## 已有证据能否支持扩大信赖域','',
       '从 017E 的同向尺度试验回读真实表面变化。表中三表面 RMS 是三块各自均方根位移平方平均后再开方。增量相对各自亲本 G0 或 H0。','',
-      '| 试件 | 实际信赖域长度 | 三表面 RMS μm | 局部峰值 μm | 步长增量 μm/周期 | 六周期净位移 mm |',
-      '|---|---:|---:|---:|---:|---:|']
-    for a in legacy:doc.append('| {name} | {trust_radius:.3f} | {rms_um:.3f} | {peak_um:.2f} | {deltaD_um:+.4f} | {net6:+.4f} |'.format(**a))
+      '| 试件 | 实际信赖域长度 | 三表面 RMS μm | 局部峰值 μm | 两芯角度变化 ° | 步长增量 μm/周期 | 六周期净位移 mm |',
+      '|---|---:|---:|---:|---:|---:|---:|']
+    for a in legacy:doc.append('| {name} | {trust_radius:.3f} | {rms_um:.3f} | {peak_um:.2f} | {angle1_deg:+.3f} / {angle2_deg:+.3f} | {deltaD_um:+.4f} | {net6:+.4f} |'.format(**a))
     for i in (0,2):
         a,b=legacy[i:i+2]
         doc+=['',f"{a['name'][0]} 组信赖域长度为原来的 {b['trust_radius']/a['trust_radius']:.2f} 倍，实际 RMS 为 {b['rms_um']/a['rms_um']:.2f} 倍，净步长增量为 {b['deltaD_um']/a['deltaD_um']:.2f} 倍。"]
@@ -72,6 +73,20 @@ def main(stage):
             desc={'reverse':'后退','forward':'前进','diagonal':'斜向','lateral':'横向候选','stalled':'近停滞','oscillation':'往复','turning':'转向','inconsistent':'方向不一致'}.get(r['mode'],r['fail'])
             doc.append(left+' {X:+.4f} / {Z:+.4f} | {bx:+.4f} / {bz:+.4f} | {heading_max:.2f} | {peak:.2f} | {effZ:.3f} | '.format(**r)+desc+' |')
         doc+=screen_figure(allrows)
+        old=allrows.get('L00',{})
+        if old.get('solved'):
+            s=old['score']
+            doc+=['',f"95 mm 原位置的实算短程对照为机体 X {s['bx']:+.5f}、Z {s['bz']:+.5f} mm/周期。该时间窗不与旧的六周期末段直接相减。"]
+            group=[m for n in ['L02','L01','L05','L06','L07'] if (m:=allrows.get(n,{})).get('solved')]
+            for m in group:
+                a=m['rig'];x=m['score']
+                assert m['root']==old['root'] and dict(a,h=0)==dict(old['rig'],h=0)
+                assert read(OUT/'native'/(m['name']+'.json'))['mesh_sha']==read(OUT/'native/L00.json')['mesh_sha']
+                label='通过单案运动筛选' if not m['fail'] else '剔除，未通过 '+', '.join(m['fail'])
+                doc+=['',f"仅将 h 从 95 改至 {a['h']} mm，机体 X 变化 {x['bx']-s['bx']:+.4f}、Z 变化 {x['bz']-s['bz']:+.4f} mm/周期。{label}。"]
+            doc+=['','这组对照固定了形态、网格和频率，可识别当前模型内改变磁铁位置的总效应。磁场强度和空间梯度共同变化，不能把总效应单独归因于其中一项。']
+        if (BASE/'animation/field_heights.json').exists():
+            doc+=['','[三种高度同步俯视动画](animation/field_heights.mp4) · [动画数据与尺度](animation/field_heights.json)']
         if (BASE/'animation/field_pair.json').exists():
             doc+=['','[75 与 65 mm 同步俯视动画](animation/field_pair.mp4) · [动画数据与尺度](animation/field_pair.json)']
     if lock:
@@ -137,5 +152,8 @@ def main(stage):
     if result:
         from bend18 import report
         doc+=report(allrows)
+    if stage in ('field','parent','gradients','branch','validation','final','review'):
+        from verify18 import checks,files
+        checks();files()
     write(BASE/'README.md','\n'.join(doc)+'\n')
 if __name__=='__main__':main(sys.argv[1] if len(sys.argv)>1 else 'progress')

@@ -82,3 +82,40 @@ def history_graph(legacy):
         label(f,x,.121,'大步后六周期净位移仍为 '+f"{v['net6']:+.3f} mm",10,NOTE)
     foot(f,'虚线连接已测点，仅用于阅读。充磁角也在变化，不能由此得出纯改形增益。','017E    ·    各组六周期均值')
     export(f,name);saved()
+
+def deformation_figure(metrics,table):
+    if not all((OUT/'deformation'/(n+'.csv')).exists() for n in ('L01','L02')):return []
+    name='09_deformation'
+    save=cached(name,[sha(OUT/'deformation'/(n+'.json')) for n in ('L01','L02')])
+    if save:
+        f=plate('形变峰值接近，两个周期的步长却相差近四倍','同一设计、同一球心位置的相邻周期分开对齐。各周期起点置零，形变量已扣除整体平移与转动。',9,'COMSOL   /   L')
+        for j,(n,x) in enumerate(zip(['L01','L02'],[.09,.562])):
+            c=metrics[n]
+            v=np.genfromtxt(OUT/'deformation'/(n+'.csv'),names=True,delimiter=',')
+            rs=[u for u in table if u['case']==n]
+            assert len(rs)==2
+            t=paths(n)
+            label(f,x,.802,f"{n}     球心距地 {c['rig']['h']} mm",13,INK,1)
+            y0,y1=[b['bend_peak'] for b in rs]
+            gain=rs[1]['body_X']/rs[0]['body_X']
+            label(f,x,.752,f'形变峰值变化 {(y1/y0-1)*100:+.1f}%     净步长 ×{gain:.2f}',11,NOTE)
+            for k,y in enumerate([.511,.202]):
+                ax=f.add_axes([x,y,.382,.190 if not k else .23]);decorate(ax)
+                ax.set_xlim(0,150);ax.set_xticks(range(0,151,30))
+                ax.set_ylabel('非刚性形变   /   mm' if not k else '机体 X 位移   /   mm')
+                if k:ax.set_xlabel('周期内时间   /   ms',labelpad=6)
+                ax.axhline(0,lw=.75,c=NOTE)
+                for i,col in enumerate([BLUE,RED]):
+                    start=(2+i)*150
+                    data=np.r_[v['from_cycle_mm'][start:start+150],rs[i]['bend_end']] if k==0 else t['bx'][start:start+151]-t['bx'][start]
+                    ax.plot(np.arange(151),data,lw=1.9,c=col,ls=(0,(4,2)) if i==0 else '-',label='第 '+str(i+1)+' 周期')
+                    idx=int(np.argmax(data)) if not k else 150
+                    ax.scatter(idx,data[idx],color=col,s=25,zorder=4,clip_on=False)
+                    if k:
+                        ax.annotate(f"{data[-1]:+.3f}",(150,data[-1]),xytext=(-7,9 if j==0 else (-14 if i==0 else 8)),textcoords='offset points',ha='right',color=col,weight='bold',fontsize=10,bbox=dict(fc='white',ec='none',alpha=.86,pad=.6))
+                ax.margins(y=.19 if not k else .25)
+                if not k:ax.legend(loc='upper left',frameon=False,fontsize=9)
+        foot(f,'蓝色虚线与红色实线表示第一、二周期。两组均超过冲击筛选线，不能据此预测稳定步长。','MAG-018   ·   动态形变')
+        export(f,name);save()
+    return ['','![动态形变与步长的相位对照](figures/09_deformation.png)','',
+        '65 mm 时，形变峰值增幅约 1.5%，第二周期步长是第一周期的 3.98 倍。75 mm 时，形变峰值下降约 12.4%，净步长仍增加。形变幅度单独不能解释这两次变化。']

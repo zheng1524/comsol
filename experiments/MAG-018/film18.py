@@ -133,3 +133,5 @@ def animate(names,tag,title,field=False):
         video_sha=sha(VID/(tag+'.mp4')),data=[sha(VID/(n+'.npz')) for n in names]))
 if __name__=='__main__':
     animate(['L02','L01'],'field_pair','同一初形，改变球心高度    /    两组均超过冲击筛选线',True)
+    if all((OUT/'metrics'/(n+'.json')).exists() and read(OUT/'metrics'/(n+'.json'))['solved'] for n in ['L00','L01','L02']):
+        animate(['L00','L02','L01'],'field_heights','同一构型，球心距地 95、75 和 65 mm    /    后两组冲击超限',True)

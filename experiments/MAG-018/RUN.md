@@ -26,7 +26,7 @@
 
 ## 运行与恢复
 
-在同一检出目录 `experiments/MAG-018` 下，用已安装 NumPy、SciPy、Numba、Matplotlib、psutil 和 imageio-ffmpeg 的 Windows Python 环境，`COMSOL_ROOT` 指向 COMSOL 6.1 的 Multiphysics 目录。使用 64 位 PowerShell。历史图遵循 [FIGURES.md](FIGURES.md)。本机新研究的实际运行入口如下。
+在同一检出目录 `experiments/MAG-018` 下，用已安装 NumPy、SciPy、Numba、Matplotlib、psutil 和 imageio-ffmpeg 的 Windows Python 环境，`COMSOL_ROOT` 指向 COMSOL 6.1 的 Multiphysics 目录。使用 64 位 PowerShell 7。历史图遵循 [FIGURES.md](FIGURES.md)。本机新研究的实际运行入口如下。
 
 ```powershell
 python -B workflow18.py
@@ -42,7 +42,7 @@ L01 和 L02 都得到 601 个输出时刻，但 65 和 75 mm 时的驱动峰值�
 
 只有在粗网格前进候选中没有任何常规合格项时，才会取无明显穿透、前进且峰值低于 14 倍自重的边界候选，先让原网格独立检验。不以放宽后的候选作为成功证据。若原网格主方向无法迁移，会单列失败和探索结果。若全部初形都没有可用响应，保留失败并停在检查点，不以异常弹射替代运动。方向分离的描述性门槛为世界和机体角均差至少 25°，两侧净步长均不低于 0.015 mm/周期。它与严格横行的认定分开。分步改善门槛 0.0002 mm/周期用于数值筛选，不能当作置信限。目标未过关的端点和原网格结果均保留在报告内。
 
-[运动形变分解](bend18.py)读取原生节点坐标和质量。以每一周期起点为参考，按结点质量加权中心化，做行列式为 +1 的刚体最小二乘拟合。剩余三维节点位移先平方、按质量平均再开方。记录周期内峰值、按时间的 RMS、周末残余，也按静止形状和驱动起始形状分别导出时间序列。各周期边界的 from_cycle_mm 按后一个周期从零开始，前一个周期的末值在 cycle_deformation.csv。它测量动态形变幅度，不能替代改形预算。设计表面的 RMS 指同一初始姿态下两个不同设计之间的几何差异。设计与运动效应仅在同一冻结条件下配对，单独保存未接受试探。
+[运动形变分解](bend18.py)读取原生节点坐标和质量。以每一周期起点为参考，按结点质量加权中心化，做行列式为 +1 的刚体最小二乘拟合。剩余三维节点位移先平方、按质量平均再开方。记录周期内峰值、按时间的 RMS、周期末残余，也按静止形状和驱动起始形状分别导出时间序列。各周期边界的 from_cycle_mm 按后一个周期从零开始，前一个周期的末值在 cycle_deformation.csv。它测量动态形变幅度，不能替代改形预算。设计表面的 RMS 指同一初始姿态下两个不同设计之间的几何差异。设计与运动效应仅在同一冻结条件下配对，单独保存未接受试探。
 
 [同步动画](film18.py)将真实三维零面、两枚磁芯和刚性部件标记点按单元 Q1 插值到求解节点，每 6 ms 取一帧。刚件按投影轮廓显示。相机保持固定，所有行使用相同尺度，右侧轨迹以各自驱动起点为零点。各视频旁的 NPZ、JSON 记录节点运动、网格、姿态、时间、比例和校验值。数据保留原输出精度，箭头为投影的 PCB 纵向。磁场对照动画仅比较球心高度。两分支动画另用已冻结条件。
 
@@ -51,6 +51,7 @@ L01 和 L02 都得到 601 个输出时刻，但 65 和 75 mm 时的驱动峰值�
 运行环境为 `D:\workplace\crawl002-env\Scripts\python.exe`。进入本目录后用以下只读命令检查进度。新进程启动前须确认控制器停止，已在运行时无需重复启动。`workflow18.py` 会重新接管同一批次中仍在计算的原生进程。已有成功记录的算例不会重复计算。
 
 ```powershell
+& .\Status-MAG018.ps1
 Get-Content -LiteralPath .\local\state.json
 Get-Content -LiteralPath .\local\delivery.log -Tail 10
 & 'D:\workplace\crawl002-env\Scripts\python.exe' -B verify18.py

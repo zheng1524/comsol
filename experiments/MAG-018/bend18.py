@@ -70,6 +70,8 @@ def report(metrics):
     for v in sel:
         doc.append('| {case} | {cycle} | {bend_peak:.4f} | {bend_end:.4f} | {body_X:+.4f} | {body_Z:+.4f} | {load_peak:.2f} |'.format(**v))
     doc+=['','改变球心位置会同时改变驱动与接触，跨工况的形变和位移只作描述性比较。评价优化步幅要看冻结驱动、角度和亲本后的同向尺度试验。']
+    from evidence18 import deformation_figure
+    doc+=deformation_figure(metrics,table)
     if (OUT/'updates.csv').exists() and (OUT/'lock.json').exists():
         base=read(OUT/'lock.json')['base']
         def avg(n):
