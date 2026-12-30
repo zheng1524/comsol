@@ -107,11 +107,17 @@ def keep(name,rec):
     return rec
 def design(n):
     rec=read(DES/(n+'.json'))
-    p,a=reconstruct(rec['root'],rec['q'])
+    f=DES/(n+'.npz')
+    if f.is_file():
+        p,a=historic(rec['root']);patch=load(f)
+        a.ravel()[patch['idx']]=patch['values']
+    else:p,a=reconstruct(rec['root'],rec['q'])
     assert p==rec['pose'] and [hasharray(f) for f in a]==rec['hashes']
     return p,a
 def freeze_patch(n):
-    rec=read(DES/(n+'.json'));_,a=design(n);_,a0=historic(rec['root'])
+    rec=read(DES/(n+'.json'));_,a=design(n)
+    if (DES/(n+'.npz')).exists():return
+    _,a0=historic(rec['root'])
     i=np.flatnonzero(a.ravel()!=a0.ravel()).astype('i4')
     f=DES/(n+'.npz')
     pack(f,idx=i,values=a.ravel()[i])

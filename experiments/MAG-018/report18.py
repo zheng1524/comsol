@@ -21,6 +21,8 @@ def fmt(x,d=4):
 def main(stage):
     def obj(p):return read(OUT/p)
     legacy=history()
+    from evidence18 import history_graph,screen_figure
+    history_graph(legacy)
     allrows={f.stem:read(f) for f in sorted((OUT/'metrics').glob('*.json'))}
     plans={p.stem:read(p) for p in (OUT/'plans').glob('*.json')}
     lock=obj('lock.json') if (OUT/'lock.json').exists() else None
@@ -38,7 +40,7 @@ def main(stage):
     doc=['# MAG-018　运动选择性形态优化','',
       '[历史成果三幅图](FIGURES.md) · [方法及复算](RUN.md) · [方案](protocol.json) · [原生输入清单](results/native/)','',
       '## 已完成的工作','',
-      '本轮新实验只用 COMSOL 6.1。低精度 L 为 16 × 6 × 5 网格、两周期预加载和两周期驱动。高精度 H 为 32 × 6 × 8 网格、两周期预加载和六周期驱动。均用 1 ms 时间步。旧显式仿真器只涉及历史材料与图示。']
+      '本轮新实验只用 COMSOL 6.1。低精度 L 为 16 × 6 × 5 网格、两周期预加载和两周期驱动。高精度 H 为 32 × 6 × 8 网格、两周期预加载和六周期驱动。名义内步与输出间隔均为 1 ms。旧显式仿真器只涉及历史材料与图示。']
     if result:
         ct=[sum(q['solved'] and q['level']==s for q in result) for s in 'LH']
         doc+=['',f'已复核的原生输出包括 {ct[0]} 次短程与 {ct[1]} 次全程，另有 {len(result)-sum(ct)} 次没有完整可信输出。[逐案汇总](results/scores.csv) · [逐时刻数据](results/traces/) · [姿态与质量核对](results/metrics/)']
@@ -55,9 +57,10 @@ def main(stage):
         a,b=legacy[i:i+2]
         doc+=['',f"{a['name'][0]} 组信赖域长度为原来的 {b['trust_radius']/a['trust_radius']:.2f} 倍，实际 RMS 为 {b['rms_um']/a['rms_um']:.2f} 倍，净步长增量为 {b['deltaD_um']/a['deltaD_um']:.2f} 倍。"]
     doc+=['','两组都伴随角度变化且最终仍在后退。G 组的小范围响应近似线性，H 组的参数长度和身体形变已经明显脱钩。依据这两组不能把步长增量归因于纯改形。[历史尺度表](results/legacy_radius.csv) · [原台账](../MAG-017E-two-chains/CHAINS.md)']
+    doc+=['','![已归档的形变尺度和净步长](figures/05_radius.png)']
     if result:
         doc+=['','## 球磁体、初形及原网格验证','',
-        '球心为 (x, −h, z) mm。所有带符号的位移为每周期平均值，单位 mm。L 用前两驱动周期，H 用末四驱动周期，H 的前两周期另见汇总。偏航是整个驱动窗口内相对初始纵轴的最大绝对值。峰值用驱动段的总法向载荷除以自重。','',
+        '球心为 (x, −h, z) mm。所有带符号的位移为每周期平均值，单位 mm。L 用前两驱动周期，H 用末四驱动周期，H 的前两周期另见汇总。偏航是计分窗口内相对初始纵轴的最大绝对值。峰值用驱动段的总法向载荷除以自重。','',
         '| 试件 | 身体 | h / x / z | 周期 ms | 世界 X / Z | 机体 X / Z | 偏航 ° | 峰值 | 横向净行程比 | 状态 |',
         '|---|---|---|---:|---:|---:|---:|---:|---:|---|']
         for r in result:
@@ -68,8 +71,16 @@ def main(stage):
                 doc.append(left+' — | — | — | — | — | '+r['fail']+' |');continue
             desc={'reverse':'后退','forward':'前进','diagonal':'斜向','lateral':'横向候选','stalled':'近停滞','oscillation':'往复','turning':'转向','inconsistent':'方向不一致'}.get(r['mode'],r['fail'])
             doc.append(left+' {X:+.4f} / {Z:+.4f} | {bx:+.4f} / {bz:+.4f} | {heading_max:.2f} | {peak:.2f} | {effZ:.3f} | '.format(**r)+desc+' |')
+        doc+=screen_figure(allrows)
+        if (BASE/'animation/field_pair.json').exists():
+            doc+=['','[75 与 65 mm 同步俯视动画](animation/field_pair.mp4) · [动画数据与尺度](animation/field_pair.json)']
     if lock:
         doc+=['',f"锁定 [共同起点](results/lock.json) {lock['base']} 与高精度对照 {lock['ref']}，横向目标为 "+('+Z' if lock['sign']==1 else '−Z')+'。按优先级检查同向推进、低偏航、连续周期横向净运动和机械约束。']
+        sample=allrows[lock['base']]
+        x=sample['score']
+        doc+=['',f"初形短程的机体 X 和 Z 分别为 {x['bx']:+.5f} 与 {x['bz']:+.5f} mm/周期。横向净行程比 {x['effZ']:.1%}，有 {x['nZ']} / {x['periods']} 个周期与净横移同号。峰值为自重的 {sample['peak']:.2f} 倍。"]
+        if lock['transfer'].get('fallback') or sample['fail']:
+            doc+=['','该短程初形没有达到常规入选条件，作为补救性试验单独记录。']
         if not lock['transfer']['both']:doc+=['','**跨网格迁移警告。** 共同起点的运动方向未完全通过配对。两条分支仅作探索，需看原网格端点。']
         if (OUT/'gradient.json').exists():
             g=obj('gradient.json');cos=g['cos']
@@ -113,8 +124,18 @@ def main(stage):
                         doc+=['','本方向的大步通过前向验证且综合收益最高，初始半径有扩大空间。更大半径尚未证明。']
                     else:doc+=['','当前最大名义步没有显示可优先采用的优势。检查几何缩步和转向约束后再决定半径。']
                 else:doc+=['','本组证据不足以支持直接放宽信赖域。']
+            from final18 import sizes
+            doc+=sizes(lock,log)
         if (OUT/'endpoints.json').exists():
             from final18 import conclude
-            doc+=conclude(lock,allrows,stage)
+            try:
+                doc+=conclude(lock,allrows,stage)
+            except Exception:
+                import traceback
+                traceback.print_exc()
+                doc+=['','三组汇总图未完整生成，请参见[逐案数值](results/scores.csv)和[端点](results/endpoints.json)。']
+    if result:
+        from bend18 import report
+        doc+=report(allrows)
     write(BASE/'README.md','\n'.join(doc)+'\n')
 if __name__=='__main__':main(sys.argv[1] if len(sys.argv)>1 else 'progress')

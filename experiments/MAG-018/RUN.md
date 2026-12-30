@@ -35,3 +35,32 @@ python -B workflow18.py
 重启时核对当前控制器与许可证工作进程。脚本有控制器锁、每次编译前固定输入、唯一求解预约和已完成结果复用。`local/state.json`、`local/controller.json`、`local/native/<编号>/batch.log` 和 `local/delivery.log` 只保留本地。已有预约且日志不完整的任务应先核实进程和日志，不能用新进程覆盖。输出原生解文件可移至同机临时目录的 MAG018-native-cache，各案位置记在 native_archive.json。必要设计、轨迹和验收数据放入 Git，原始模型、缓存和本机路径不发布。无既有结果的新副本可从同一协议重新开始。数据已齐时 `python -B report18.py progress` 仅重绘当前报告。
 
 自动发布只针对用户授权的实验分支，按已完成的筛选批次、初形、梯度、分支和验证更新。若发布失败，数值任务继续，错误保留在本地。
+
+## 首轮筛选修订和数据边界
+
+L01 和 L02 都得到 601 个输出时刻，但 65 和 75 mm 时的驱动峰值分别为自重的 25.62、14.85 倍，均未通过原定 9 倍筛选。保留 95 mm 旧位置、65 mm 双向偏置对照。把 L05 从原来的 120 ms 频率试验改为 82 mm 中间高度。若仍缺少合适初形，后备队列在 78 至 86 mm 之间补点、改变水平位置、加入 180 和 120 ms 频率，并用 019 F 作为第二个备选。保留已完成数据和原先的剔除阈值。[协议](protocol.json)给出可复算的顺序。两次原生求解同时运行时各用四核，原网格每次独占八核。
+
+只有在粗网格前进候选中没有任何常规合格项时，才会取无明显穿透、前进且峰值低于 14 倍自重的边界候选，先让原网格独立检验。不以放宽后的候选作为成功证据。若原网格主方向无法迁移，会单列失败和探索结果。若全部初形都没有可用响应，保留失败并停在检查点，不以异常弹射替代运动。方向分离的描述性门槛为世界和机体角均差至少 25°，两侧净步长均不低于 0.015 mm/周期。它与严格横行的认定分开。分步改善门槛 0.0002 mm/周期用于数值筛选，不能当作置信限。目标未过关的端点和原网格结果均保留在报告内。
+
+[运动形变分解](bend18.py)读取原生节点坐标和质量。以每一周期起点为参考，按结点质量加权中心化，做行列式为 +1 的刚体最小二乘拟合。剩余三维节点位移先平方、按质量平均再开方。记录周期内峰值、按时间的 RMS、周末残余，也按静止形状和驱动起始形状分别导出时间序列。各周期边界的 from_cycle_mm 按后一个周期从零开始，前一个周期的末值在 cycle_deformation.csv。它测量动态形变幅度，不能替代改形预算。设计表面的 RMS 指同一初始姿态下两个不同设计之间的几何差异。设计与运动效应仅在同一冻结条件下配对，单独保存未接受试探。
+
+[同步动画](film18.py)将真实三维零面、两枚磁芯和刚性部件标记点按单元 Q1 插值到求解节点，每 6 ms 取一帧。刚件按投影轮廓显示。相机保持固定，所有行使用相同尺度，右侧轨迹以各自驱动起点为零点。各视频旁的 NPZ、JSON 记录节点运动、网格、姿态、时间、比例和校验值。数据保留原输出精度，箭头为投影的 PCB 纵向。磁场对照动画仅比较球心高度。两分支动画另用已冻结条件。
+
+## 本机操作
+
+运行环境为 `D:\workplace\crawl002-env\Scripts\python.exe`。进入本目录后用以下只读命令检查进度。新进程启动前须确认控制器停止，已在运行时无需重复启动。`workflow18.py` 会重新接管同一批次中仍在计算的原生进程。已有成功记录的算例不会重复计算。
+
+```powershell
+Get-Content -LiteralPath .\local\state.json
+Get-Content -LiteralPath .\local\delivery.log -Tail 10
+& 'D:\workplace\crawl002-env\Scripts\python.exe' -B verify18.py
+```
+
+如需从已停止的本机研究恢复，可在本目录用以下命令。使用受控的工作目录和空的临时文件名，避免将其它实验结果混入。整个流程只更新本轮目录。复算者可在单独分支运行，自动发布脚本只允许约定的实验分支和原仓库。
+
+```powershell
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+Start-Process -FilePath 'D:\workplace\crawl002-env\Scripts\python.exe' -WindowStyle Hidden -WorkingDirectory (Get-Location).Path -ArgumentList '-B -u workflow18.py' -RedirectStandardOutput "local/resume-$stamp.out" -RedirectStandardError "local/resume-$stamp.err"
+```
+
+`python -B verify18.py` 只核对现有输出与代数单元测试，不运行 COMSOL。`python -B film18.py` 校验或从归档节点重绘球心高度对照。`python -B report18.py progress` 从现有证据生成报告，配有完整端点后可用 `final`。若要完全重新求解，使用独立新工作树和空的 results、animation、local 输出位置，保留交付分支中的原始记录。

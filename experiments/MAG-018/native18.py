@@ -39,9 +39,17 @@ def issue(n):
     assert sha(w/'input.npz')==rec['mesh_sha'] and sha(w/'Robot17.java')==rec['java_sha']
     if (w/'exit.json').exists():return read(w/'exit.json')
     if running(w):
-        while running(w) and not (w/'exit.json').exists():time.sleep(7)
-        time.sleep(2)
+        # After an orchestrator update, Windows also lets us wait for the
+        # existing native worker and read its true exit code without reissuing.
+        mark=read(w/'worker.json')
+        try:
+            p=psutil.Process(mark['pid'])
+            if abs(p.create_time()-mark['birth'])>.15:raise RuntimeError('worker PID mismatch')
+            rc=p.wait()
+        except psutil.NoSuchProcess:rc=None
+        time.sleep(3)
         if (w/'exit.json').exists():return read(w/'exit.json')
+        if rc is not None and not running(w):return finish(w,n,int(rc))
     if (w/'reserved.json').exists():
         if (w/'batch.log').exists() and b'M17 DONE ' in (w/'batch.log').read_bytes():
             return finish(w,n,0)

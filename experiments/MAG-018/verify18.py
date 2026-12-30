@@ -1,0 +1,86 @@
+"""Read-only evidence audit. Algebra checks do not use a dynamics model."""
+from base18 import *
+from workflow18 import RULE, INDEX, MET, PLAN, DES, solution, rec, direction, vector, compare, integrals,window,kind
+from bend18 import residual
+from PIL import Image
+import imageio_ffmpeg as ff
+def checks():
+    # Pure rotation and translation of four landmarks must not be counted as bending.
+    pts=np.vstack([np.zeros(3),np.eye(3)])
+    R=np.eye(3);R[0,0]=R[2,2]=0;R[0,2]=-1;R[2,0]=1
+    u=np.array([np.zeros_like(pts),pts@R.T-pts+[0,2,5]])
+    np.testing.assert_allclose(residual(u,pts,np.ones(4)/4,0),0,atol=1.e-11)
+    # Analytical coordinate transforms. A body aligned with global Z is walking
+    # forward in its local frame; a true lateral displacement has the opposite result.
+    line=np.zeros((11,3));line[:,2]=np.linspace(0,1,11)
+    for rot,answer in [(np.eye(3),'lateral'),(R,'turning')]:
+        yaw,roll,pitch,b=integrals(line,np.repeat(rot[None],len(line),axis=0))
+        s=window(b,yaw,5,0,2)
+        assert kind(s,dict(fail=[]))==answer
+        if answer=='turning':np.testing.assert_allclose([s['bx'],s['bz']],[.5,0],atol=1.e-10)
+    line[:,2]=np.sin(np.linspace(0,4*np.pi,11))
+    yaw,roll,pitch,b=integrals(line,np.repeat(np.eye(3)[None],len(line),axis=0))
+    assert kind(window(b,yaw,5,0,2),dict(fail=[]))=='oscillation'
+    # Symmetry of the two analytical search directions for well-separated rows.
+    J=np.array([[1.,0.,0.,0.,0.],[.12,1.,.1,0.,0.]])
+    v=np.array([4.,2.])
+    for k in [0,1]:
+        w=direction(J,v,k,1.,.62)
+        np.testing.assert_allclose(np.linalg.norm(w),1.,atol=1.e-8)
+        assert (J@w)[k]>0 and (J@w)[1-k]<0
+    print('pass: rigid invariance, body coordinates, turning, oscillation and active correction')
+def files():
+    active=sorted(p.stem for p in MET.glob('*.json'))
+    solved=0
+    lock=read(OUT/'lock.json') if (OUT/'lock.json').exists() else {}
+    for n in active:
+        m=rec(n);native=read(INDEX/(n+'.json'));spec=native['spec']
+        assert m['timing']['java_sha']==native['java_sha'] and m['rig']==spec['rig']
+        assert spec['level']==m['level'] and spec['root']==m['root']
+        assert list(native['meta']['grid'])==RULE['low' if m['level']=='L' else 'high'][:3]
+        assert spec['hashes']==native['meta']['surface'] and abs(native['meta']['mass_mg']-17682.8)<.005
+        if (PLAN/(n+'.json')).exists():
+            plan=read(PLAN/(n+'.json'))
+            if plan['role'] in ('joint','control','derivative','endpoint'):
+                assert lock and (lock['pose'],lock['rig'],lock['root'])==(spec['pose'],spec['rig'],spec['root'])
+                z=read(DES/(plan.get('match',n)+'.json'))
+                assert z['hashes']==spec['hashes'] and z['geometry']['ok']
+                assert z['total']['rms_um']<=RULE['limits']['root_rms_um'] and z['total']['peak_um']<=RULE['limits']['root_peak_um']
+        if not m.get('solved'):continue
+        f=OUT/'traces'/(n+'.csv')
+        assert sha(f)==m['trace_sha']
+        t=np.genfromtxt(f,delimiter=',',names=True)
+        np.testing.assert_array_equal(t['ms'],np.arange(spec['end_ms']+1))
+        T=spec['rig']['T']
+        for lab,lo,hi in [('early',2*T,4*T),('full',2*T,len(t)-1),('score',2*T if m['level']=='L' else 4*T,len(t)-1)]:
+            a=m[lab]
+            d=np.array([np.diff(t[key][lo:hi+1:T]) for key in ['X','Z','bx','bz']]).T
+            np.testing.assert_allclose(d,a['cycles'],atol=2.e-8,rtol=0)
+            np.testing.assert_allclose(d.mean(0),[a[key] for key in ['X','Z','bx','bz']],atol=2.e-8)
+        assert abs(t['N_by_W'][2*T:].max()-m['peak'])<1.e-7
+        if (OUT/'deformation'/(n+'.json')).exists():
+            b=read(OUT/'deformation'/(n+'.json'))
+            assert b['sha']==sha(OUT/'deformation'/(n+'.csv')) and b['source']==m['timing']['log_sha']
+            np.testing.assert_allclose([[c['body_X'],c['body_Z']] for c in b['cycles']],np.array(m['full']['cycles'])[:,2:],atol=2.e-8)
+        solved+=1
+    print('pass: COMSOL input identities, times, signed cycles, reaction and deformation data',solved,'of',len(active))
+    for p in PIC.glob('*.svg'):
+        assert '<image' not in p.read_text(encoding='utf8')
+        with Image.open(p.with_suffix('.png')) as im:
+            assert im.size==(4080,2520)
+            im.verify()
+        assert p.with_suffix('.pdf').stat().st_size>10000
+    print('pass: PNG, PDF, vector-only SVG',len(list(PIC.glob('*.svg'))))
+    for a in (BASE/'animation').glob('*.json'):
+        q=read(a);movie=a.with_suffix('.mp4')
+        assert sha(movie)==q['video_sha']
+        assert ff.count_frames_and_secs(str(movie))[0]==len(q['ms'])
+        for n,f,t in zip(q['cases'],q['data'],q['traces']):
+            assert f==sha(a.parent/(n+'.npz')) and t==sha(OUT/'traces'/(n+'.csv'))
+            z=load(a.parent/(n+'.npz'));np.testing.assert_array_equal(z['t'],q['ms'])
+            xy=np.genfromtxt(OUT/'traces'/(n+'.csv'),delimiter=',',names=True)[z['t']]
+            np.testing.assert_allclose(z['cm'],np.stack([xy[k] for k in 'XYZ'],axis=1),atol=1.e-8)
+        print('pass: decoded',movie.name,len(q['ms']),'frames')
+if __name__=='__main__':
+    assert __debug__
+    checks();files()

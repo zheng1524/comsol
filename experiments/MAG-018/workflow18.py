@@ -95,18 +95,19 @@ def choose():
     def shortlist():
         return sorted([v for v in samples if utility(v)>0],key=lambda m:(hasboth(m),utility(m)),reverse=True)
     checks=[];tested=[]
-    for stage in range(4):
+    last=len(RULE['reserve'])//2
+    for stage in range(last+1):
         if stage:
             rows0=RULE['reserve'][2*stage-2:2*stage]
             samples+=fieldset(rows0);deliver('field')
         good=shortlist()
         if not good:continue
-        if not any(hasboth(v) for v in good) and stage<2:continue
+        if not any(hasboth(v) for v in good) and stage<3:continue
         for item in good:
             if item['name'] in tested:continue
             if len(tested)>=3:break
-            if len(tested) and not hasboth(item) and stage<3:break
-            if not any(hasboth(v) for v in good) and stage<3 and tested:break
+            if len(tested) and not hasboth(item) and stage<last:break
+            if not any(hasboth(v) for v in good) and stage<last and tested:break
             hn='H'+item['name'][1:]
             status('high_parent',id=hn,match=item['name'])
             once(PLAN/(hn+'.json'),dict(name=hn,role='parent',match=item['name'],rig=item['rig'],root=item['root']))
@@ -118,13 +119,17 @@ def choose():
             put(OUT/'comparisons.json',checks)
             deliver('parent')
             if match:break
-            if stage<3:break
+            if stage<last:break
         if any(q['both'] for q in checks) or len(tested)>=3:break
     ready=[q for q in checks if q['both']] or [q for q in checks if q['x']]
     if not ready:
         # A stable comparison still supports a low-only exploratory split. Report any transfer failure.
         ready=[q for q in checks if healthy(rec(q['high']))]
     if not ready:
+        ready=[q for q in checks if rec(q['high']).get('solved')]
+    if not ready and checks:
+        # Failed full references cannot be used as evidence. Retain the actual
+        # failed attempt and the low-only branch, explicitly marked as exploratory.
         ready=checks
     if not ready:
         # Sign or stability may fail to transfer on the coarse mesh. Check the most
@@ -139,6 +144,8 @@ def choose():
             ok=healthy(high) and high['score']['bx']>0 and high['score']['X']>0
             item=dict(low=m['name'],high=hn,x=bool(ok),both=False,rank=utility(m),fallback=True)
             checks.append(item)
+            put(OUT/'comparisons.json',checks)
+            deliver('parent')
             if ok:ready=[item];break
     if not ready:raise RuntimeError('No moving parent after screen and alternatives. Inspect traces.')
     best=max(ready,key=lambda q:q['rank'])
@@ -174,7 +181,7 @@ def inputs(opt,n,q,dx,role,parent,branch='',**detail):
         total_peak=geom['total']['peak_um'],moved=geom['delta']['moved_mm3'],**detail))
 def local_jac(opt):
     path=OUT/'gradient.json'
-    if path.exists():return np.array(read(path)['matrix'])
+    if path.exists():return np.array(read(path)['matrix'],float)
     base=rec(opt['base']);y0=vector(base,opt['sign'])
     A=[];B=[];detail=[]
     status('gradients',parent=base['name'])
@@ -186,6 +193,9 @@ def local_jac(opt):
             if rec0:plans.append(rec0)
         samples=multi([(q['name'],q['name'],opt['rig']) for q in plans])
         both=[(v,t) for v,t in zip(samples,plans) if healthy(v)]
+        if not both and 'impact' in base['fail'] and opt['transfer'].get('fallback'):
+            # Only to estimate a rescue direction. Never bypass the candidate impact filter.
+            both=[(v,t) for v,t in zip(samples,plans) if v.get('solved') and set(v['fail'])<=set(['impact']) and v['peak']<14]
         if len(both)==2:
             (v,t),(w,u)=both
             dv=vector(v,opt['sign'])-vector(w,opt['sign']);dq=np.subtract(t['q'],u['q'])
@@ -280,6 +290,7 @@ def advance(o,state,ps):
     if best:
         item=next(p for p in ps if p['name']==best['name'])
         dx=np.array(item['step'])
+        J=J.astype(float)
         J+=np.outer(np.array(best['delta'])-J@dx,dx)/float(dx@dx)
     state['J']=J
     if picked:
@@ -322,6 +333,7 @@ def optimize(o,J):
         endpoints[b]=dict(name=n,accepted=accepted,high='H'+b if n!=o['base'] else o['ref'])
         if n!=o['base']:freeze_patch(n)
     put(OUT/'endpoints.json',endpoints)
+    deliver('branch')
     for b,t in endpoints.items():
         if t['name']==o['base']:continue
         n=t['high']
