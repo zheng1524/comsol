@@ -10,11 +10,15 @@
  "parent": "H0",
  "radius": 90.0,
  "baseline": null,
- "probes": [],
+ "probes": [
+  "H_P_001"
+ ],
  "accepted": [],
  "trials": [],
  "failed_directions": [],
- "probe_axes": [],
+ "probe_axes": [
+  "joint"
+ ],
  "skip": [],
  "controls": {},
  "repeat": {
@@ -54,7 +58,9 @@
  "check": null,
  "pause": null,
  "finished": false,
- "history": [],
+ "history": [
+  "H_P_001"
+ ],
  "protocol_change": "260a58ba62cf5b841afb7b4770d1bb3742e84d8f783781708d6e08889b184c97",
  "max_radius": 180.0,
  "root_source": "independent H0"
