@@ -1,0 +1,108 @@
+{
+ "at": "2026-12-30T16:11:35+08:00",
+ "key": "e33f23a843d1262560ee57f6cd2562e28bcf30178aae34551af9079619637623",
+ "input_sha": "9e96ef66db2cec1776193644730f4e5933e544ddf7b3df0b9a59ad005390ad08",
+ "log_sha": "563b9a531a20d3aaefeb9383270c22d9af4921e11925ebe6bbe216e0ca552887",
+ "duration_s": 2113.702972173691,
+ "solve_s": 2018.9648570000002,
+ "compile_s": 10.73199462890625,
+ "cores": [
+  8
+ ],
+ "steps": {
+  "ok": true,
+  "reason": "ok",
+  "first_issue": null,
+  "first_tfail": null,
+  "first_nlfail": null,
+  "first_retiming": null,
+  "needs_offline_review": false,
+  "evidence": {
+   "expected": 2401,
+   "expected_dt_ms": 1,
+   "headers": 1,
+   "records": 2401,
+   "first_header": {
+    "line": 66,
+    "columns": {
+     "step": 0,
+     "time": 1,
+     "stepsize": 2,
+     "res": 3,
+     "jac": 4,
+     "sol": 5,
+     "order": 6,
+     "tfail": 7,
+     "nlfail": 8
+    }
+   },
+   "last": {
+    "line": 14393,
+    "step": 2401,
+    "t_ms": 2401.0,
+    "dt_ms": 1.0,
+    "res": 14907,
+    "jac": 12505,
+    "sol": 25010,
+    "order": 2,
+    "tfail": 0,
+    "nlfail": 0
+   },
+   "missing_or_ambiguous": null
+  },
+  "scored_end_ms": 2400,
+  "notice": "EXTRA_INTERNAL_STEP_AFTER_WINDOW"
+ },
+ "frames": 2401,
+ "total_after_preload_mm": -0.4817604108677358,
+ "first_two_mm": -0.07653594739593217,
+ "max_source_error_mm": 1.4210854715202004e-13,
+ "prefix_max_error": {
+  "X_mm": 4.985878376828623e-11,
+  "roll_deg": 4.934719299853896e-12,
+  "N_over_W": 4.987121826616203e-12
+ },
+ "peak_bw": 1.0515900685510842,
+ "peak_ms": 1886,
+ "roll_signed": 3.025001857096641,
+ "roll_ms": 37,
+ "roll_deg": 3.025001857096641,
+ "side_mm": 0.061134546961635505,
+ "rise_bw": 0.026576903625709414,
+ "max_high_transfer_mm": 0.0,
+ "min_floor_mm": 0.052844963201676476,
+ "support_residual": -3.06851277416878e-08,
+ "checks": {
+  "positive_jacobian": true,
+  "material": true,
+  "rigid": true,
+  "floor": true,
+  "upright": true,
+  "roll": true,
+  "side": true,
+  "peak": true,
+  "rise": true,
+  "transfer": true,
+  "no_flight": true,
+  "no_weak": true,
+  "balance": true,
+  "mean": true,
+  "matched_prefix": true
+ },
+ "min_J": 0.9475616988112683,
+ "min_dense_J": 0.9770090181004935,
+ "max_dense_J": 0.9999999999999981,
+ "cm_error_mm": 8.738311407796573e-08,
+ "pcb": {
+  "rms": 0.013578012479598287,
+  "peak": 0.05076027030784034
+ },
+ "battery": {
+  "rms": 0.003487788265611036,
+  "peak": 0.012707959276392143
+ },
+ "rigid_dilation": [
+  3.328888396392227e-05,
+  8.404033328113236e-05
+ ]
+}

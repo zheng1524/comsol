@@ -29,7 +29,7 @@ def ensure_lines():
             dump(chain_file(ch),initial(ch,sel[ch]),True)
 def plan_for(name):return load_json(S/'plans'/(name+'.json'))
 def next_name(line):
-    ch=line['chain'];old=[int(p.stem[-3:]) for p in (S/'plans').glob('*_'+ch+'_*.json')]
+    ch=line['chain'];old=[int(p.stem[-3:]) for p in (S/'plans').glob(line['root'][0]+'_'+ch+'_*.json')]
     return '%s_%s_%03d'%(line['root'][0],ch,1+max(old,default=0))
 def param_at(line,name):
     d,a,r=m.restore(name)

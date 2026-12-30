@@ -188,6 +188,8 @@ def mark(parent,child,plan,line):
     rho=observed/pre['prediction']
     errs=[]
     if observed<=pre['eps']:errs.append('small_or_negative_gain')
+    if line.get('root')=='H0' and line.get('protocol_change'):
+        if min(child['D']-parent['D'],pre['predicted_delta_D'])<=pre['epsilon_D']:errs.append('H0_D_resolution')
     if rho<.10:errs.append('rho')
     if mode=='advance':
         if not (parent['eligible'] and child['eligible']):errs.append('qualification')

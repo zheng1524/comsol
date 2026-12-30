@@ -14,10 +14,16 @@ def info(stage,**more):
     dump(L/'opt_status.json',row)
     print(now(),stage,more,flush=True)
 def save(line):dump(chain_file(line['chain']),line)
+def archived(plan,line):
+    if plan['name'][0]==line['root'][0]:return False
+    assert plan['chain']=='P' and plan['name'][0]=='G' and line['root']=='H0'
+    assert plan['name'] in get_line('P_G0')['history']
+    return True
 def refresh():
     """Incorporate only audited, not-yet-processed plan ids in their actual order."""
     for p in sorted((S/'plans').glob('*.json'),key=lambda f:load_json(f)['time_epoch']):
         plan=load_json(p);name=plan['name'];line=get_line(plan['chain'])
+        if archived(plan,line):continue
         if name in line['history']:continue
         w=JOBS/name
         if not w.exists():continue
@@ -37,9 +43,17 @@ def refresh():
 def outstanding():
     for f in sorted((S/'plans').glob('*.json')):
         plan=load_json(f)
-        if plan['name'] not in get_line(plan['chain'])['history']:return plan
+        line=get_line(plan['chain'])
+        if not archived(plan,line) and plan['name'] not in line['history']:return plan
 def stage(line):
     if line['finished'] or line['pause']:return 99
+    if line['root']=='H0' and line.get('protocol_change'):
+        if not line['probes']:return 0
+        if len(line['accepted'])>=3 or len(line['trials'])>=4:return 99
+        return 7+len(line['trials'])
+    if line['chain']=='S' and line.get('protocol_change'):
+        if len(line['accepted'])>=2 or len(line['trials'])>=3:return 99
+        if line['accepted']:return 12
     for i in range(5):
         if i not in line['probe_axes'] and i not in line['failed_directions']:return i
     if line['repeat'] is None:return 5
@@ -50,7 +64,10 @@ def prepare_one(line,s):
     if s<5:return probe(line,s)
     if s==5:return repeat_case(line)
     if s==6:return prep_check(line)
-    job,diag=offer(line)
+    if line['root']=='H0' and line.get('protocol_change'):
+        from h_rebase import h_offer
+        job,diag=h_offer(line)
+    else:job,diag=offer(line)
     if job is None:
         id0=line['chain']+'_'+str(len(line['history']))
         dump(S/'offline'/(id0+'.json'),diag)
@@ -106,7 +123,7 @@ def dispatch(mode,end):
                 limit=5 if mode=='probes' else (7 if mode=='checks' else 99)
                 if s>=limit:
                     info('DECISION_POINT',P=lines[0]['pause'],S=lines[1]['pause'],next_step=s);return
-                if count()>=cap()['max_launches']-2 and get_line('P')['accepted']:
+                if count()>=cap()['max_launches']-3 and get_line('P')['accepted']:
                     info('CONTROLS_RESERVED');return
                 info('DESIGN',chain=line['chain'],step=s,base=line['parent'])
                 try:job=prepare_one(line,s)

@@ -1,0 +1,53 @@
+{
+ "at": "2026-12-30T14:48:59+08:00",
+ "before_new_H0": "no H0 update started",
+ "new_instruction": "换一个更好的构型，增大改变的步长，要在几轮改变中确实看到效果",
+ "original_budget": "8ec665f6c2ade63db09e717bb16ee825a1560acf11969140f5369c59421a1a90",
+ "used": 15,
+ "remaining": 9,
+ "P": {
+  "old": "G0",
+  "old_last": "G_P_008",
+  "new": "H0",
+  "S6_mm": -0.5281104935742462,
+  "focus": "net",
+  "window_ms": [
+   1125,
+   1162
+  ],
+  "rationale": "Three positive phase segments, one concentrated negative phase, no earlier qualification.",
+  "local_limit_mm": 0.13,
+  "initial_radius": 90.0,
+  "max_radius": 180.0,
+  "angle_cap_deg": 36.0,
+  "probe_fraction": 0.5,
+  "ray_sha": "6ba18193bb19bffc6a45fe102e1b5791931e9a0323b5168829b7a8253b7ff926",
+  "model": "one signed joint ray, latest complete measured secant",
+  "validation": "compare full six turns from same parent; after each measured acceptance refresh the directional slope"
+ },
+ "S": {
+  "new": "C0",
+  "focus": "impact_peak",
+  "initial_radius": 8.0,
+  "max_radius": 12.0,
+  "angle_cap_deg": 2.0,
+  "condition": "require successful original half-step, ascent of S6 and lower continuous and raw peak"
+ },
+ "repeat_references": [
+  "G_P_006",
+  "C_S_006"
+ ],
+ "repeat_transport": "proxy only, no assertion of zero H-line repeat error",
+ "shape_unit_mm": 0.01,
+ "angle_unit_deg": 0.2,
+ "normal_blur_mm": 2.0,
+ "gates_unchanged": true,
+ "available": {
+  "H_joint_measurement": 1,
+  "H_trials": 3,
+  "S_trials": 1,
+  "S_drive_control": 1,
+  "P_cross": 2,
+  "flexible": 1
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "seed": "H0",
+ "source": "fixed-path force to support ratio, contact, magnetic work",
+ "scored_gradient": false,
+ "frames": 300,
+ "risk_phase_ms": [
+  75,
+  112
+ ],
+ "phase_weight": 2.0,
+ "angular_cue": [
+  0.023066346998199955,
+  -0.014895586333426193
+ ],
+ "angular_full_phase": [
+  0.00858726741523704,
+  -0.004970884889202358
+ ],
+ "max_force_residual_N": [
+  1.1931902917927673e-06,
+  5.283253118751677e-06,
+  5.196080761840638e-10
+ ],
+ "peak_to_rms": [
+  5.208299647320256,
+  2.4201375843097797,
+  1.7893529684267178
+ ],
+ "linear_rms_mm": [
+  0.010560068299506975,
+  0.022725980686625274,
+  0.03
+ ],
+ "unit_norm": 90.0,
+ "initial_x": [
+  1.0560068299506975,
+  2.272598068662527,
+  3.0,
+  75.53433423619573,
+  -48.77790994997715
+ ],
+ "hashes": [
+  "a9df5d4eef4497bceb5c7cd5c469bfed130f78dd3d56cd51b2c1857f23d3afc9",
+  "86c40ebf5db24470236318f44fa446e38e0a9e280855b738aa00f25cceed0038",
+  "30b30debd9aeab8e52a28b33e093b4a42b6551d24d5a259d5462cac26eae2adf"
+ ]
+}

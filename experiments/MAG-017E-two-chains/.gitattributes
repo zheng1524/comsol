@@ -7,3 +7,4 @@
 *.png -text
 *.jpg -text
 *.mp4 -text
+*.pdf binary
