@@ -1,0 +1,132 @@
+{
+  "study": "MAG-018",
+  "baseline": "00abcbd50247da9c759fc12bae540e97beb25779",
+  "solver": "COMSOL 6.1 mixed Q1, BDF2, 1 ms. Explicit screening data excluded.",
+  "low": [
+    16,
+    6,
+    5,
+    2
+  ],
+  "high": [
+    32,
+    6,
+    8,
+    6
+  ],
+  "settle": 2,
+  "hardware": "50 mm sphere, Br 1.22 T, axis through (x,-h,z), stationary support, CW about Z. P = parked at +Y, then rotate. Check arm reach separately.",
+  "primary": "PCB heading-integrated signed X,Z per driven cycle. Screen L uses cycles 1–2. Compare H prefix and H cycles 3–6 independently.",
+  "screen": [
+    [
+      "L01",
+      "A",
+      65,
+      50,
+      0,
+      150
+    ],
+    [
+      "L02",
+      "A",
+      75,
+      50,
+      0,
+      150
+    ],
+    [
+      "L00",
+      "A",
+      95,
+      50,
+      0,
+      150
+    ],
+    [
+      "L03",
+      "A",
+      65,
+      65,
+      16,
+      150
+    ],
+    [
+      "L04",
+      "A",
+      65,
+      65,
+      -16,
+      150
+    ],
+    [
+      "L05",
+      "A",
+      65,
+      50,
+      0,
+      120
+    ]
+  ],
+  "reserve": [
+    [
+      "L06",
+      "A",
+      70,
+      60,
+      0,
+      150
+    ],
+    [
+      "L07",
+      "A",
+      72,
+      65,
+      18,
+      150
+    ],
+    [
+      "L08",
+      "A",
+      72,
+      65,
+      -18,
+      150
+    ],
+    [
+      "L09",
+      "A",
+      60,
+      50,
+      0,
+      150
+    ],
+    [
+      "L10",
+      "F",
+      65,
+      50,
+      0,
+      150
+    ],
+    [
+      "L11",
+      "F",
+      70,
+      60,
+      14,
+      150
+    ]
+  ],
+  "limits": {
+    "low": 48,
+    "high": 5,
+    "parallel": 2,
+    "attempts_per_branch": 6,
+    "target_updates": 3,
+    "radius_um": 12,
+    "root_rms_um": 55,
+    "root_peak_um": 360
+  },
+  "observations": "Lock one parent and drive for both branches. First update follows one ray at 0.5,1,2 times nominal and an equal-budget objective-only control. Use signed X, signed Z and each undesired magnitude, alongside total paths, orientation and cyclic consistency. No high/low pooling.",
+  "plan": "Two roots at most. Prefer non-turning positive X with coherent Z, allowing a weaker lateral component if necessary. Require a full mesh baseline before optimization. Capacity for a second or third baseline if transfer is poor. Keep all failures and unaccepted checks."
+}

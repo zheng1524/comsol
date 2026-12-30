@@ -16,7 +16,7 @@ for k in ('common.py','material.py','geometry.py','solid.py','shape.py','config.
 sys.path.insert(0,str(SRC))
 from common import put,read,load,pack,write,digest
 import shape as sh
-from material import Grid
+
 def rows(p):
     with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def savecsv(p,rs):
