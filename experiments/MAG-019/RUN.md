@@ -51,9 +51,13 @@ $env:MPLCONFIGDIR = Join-Path (Get-Location) 'local/mpl'
 & $py -B evidence19.py
 & $py -B coverage19.py
 & $py -B report19.py progress
+& $py -B robust19.py
+& $py -B compare19.py
 ```
 
-复算会在本目录重写图表和摘要。新求解需要有效的 COMSOL 6.1 许可、原生编译器和批处理。COMSOL_ROOT 默认为 D:/comsol/COMSOL61/Multiphysics。MAG019_CACHE 默认为本机 LOCALAPPDATA/MAG019-comsol/pilot1，换机或独立复现应另设空目录。保留结果重建报告时无需该缓存。历史结果和先导的新增输出不混写。
+复算会在本目录重写图表和摘要。report19.py 调用 [diagnostics19.py](diagnostics19.py) 计算取样间隔和探头角度的敏感性。固定倾角下射线方向为 PCB 法线乘角度余弦加机体纵轴乘角度正弦。机体纵轴由每毫秒的俯仰和偏航重建，验证它与 PCB 法线正交，并核对零倾角结果。理想竖直对照不改变中心轨迹。各设置都从相同初始水平原点统计。
+
+新求解需要有效的 COMSOL 6.1 许可、原生编译器和批处理。COMSOL_ROOT 默认为 D:/comsol/COMSOL61/Multiphysics。MAG019_CACHE 默认为本机 LOCALAPPDATA/MAG019-comsol/pilot1，换机或独立复现应另设空目录。保留结果重建报告时无需该缓存。历史结果和先导的新增输出不混写。
 
 ```powershell
 Get-Content -LiteralPath local/state.json

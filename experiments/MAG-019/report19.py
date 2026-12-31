@@ -13,7 +13,7 @@ def chart(m):
     high=[n for n in ['H0','HA','HB'] if n in m]
     names=high if len(high)>=2 else [n for n in ['P01','P02'] if n in m]
     if len(names)<2:return
-    f=plate('相同旋转磁场下，谁能持续向前？',
+    f=plate('共同初形和两支候选分别走向哪里？' if names==high else '相同旋转磁场下，谁能持续向前？',
             '按起转时刻重置质心位移。+X 向前，+Y 向左，+Z 向上。方向、回退和冲击分别报告。',3,'MAG-019  /  COMSOL')
     top=f.add_axes([.092,.204,.39,.51])
     ta=f.add_axes([.585,.534,.352,.183]);roll=f.add_axes([.585,.17,.352,.193])
@@ -71,6 +71,8 @@ def report(stage):
     compile_rows('motion.csv',rr);compile_rows('probe_sensitivity.csv',caps)
     try:chart(d)
     except Exception as e:print('optional plot',repr(e))
+    from diagnostics19 import sensitivity
+    linecheck=sensitivity()
     doc=['# MAG-019　COMSOL 先导试验进度','',f'阶段 {stage}。已归档 {len(names)} 次原生运行，其中 {len(d)} 次具有可复核轨迹。','',
          '[研究计划](IROS.md) · [逐步和分窗结果](results/motion.csv) · [读数灵敏度](results/probe_sensitivity.csv) · [输入](results/native/) · [判据及恢复](RUN.md)','',
          'L2 为粗网格两步，L4 为粗网格四步，H6 为原网格六步。下表 ΔX 和 ΔY 为起转后的地面合计，方向为前和左。后段按 L2 的第二步、L4 的第 3–4 步及 H6 的第 3–6 步统计，分开报告世界前向与机体前、左净位移。所有距离单位为 mm。','',
@@ -83,6 +85,15 @@ def report(stage):
         a,b=d[n]
         doc.append(prefix+f'{a["X"]:+.3f} / {a["Y"]:+.3f}|{b["world_x"]:+.3f} / {b["forward"]:+.3f} / {b["left"]:+.3f}|{a["Ex"]:.1%}|{a["yaw"]:+.2f}°|{a["roll"]:.2f}°|{a["peak"]:.2f}|{a["coverage"]:.3f}|{issue}|')
     doc+=['','风险标签与是否保留用于探索分开。检查时间步与每毫秒输出后，只将通过完整性检查的轨迹纳入。读数为几何代理值，没有进行传感器测量。','']
+    if d:
+        doc+=['## 逐步检查','',
+              '净步长按世界平面位移模长判定。前后摆幅是各圈扣除端点连线后 X 峰峰值的最大值，支撑丢失取起转后的最长连续近零法向力时长。俯仰只统计起转后的运动。','',
+              '|案例|逐圈 X 净位移 mm|最短净步长 mm|毫米级圈数|最大前后摆幅 mm|俯仰峰值|支撑丢失 ms|',
+              '|---|---|---:|---:|---:|---:|---:|']
+        for n,(r,late) in d.items():
+            cycles=' / '.join(f"{a['X']:+.2f}" for a in rr if a['name']==n and a['window'].startswith('cycle'))
+            doc.append(f'|{n}|{cycles}|{r["min_net"]:.3f}|{r["passed_mm"]}/{r["steps"]}|{r["residual_X"]:.3f}|{r["pitch"]:.2f}°|{m[n]["flight_ms"]}|')
+        doc+=['']
     for nm,tag in [('03_first','第一对同场试算'),('04_coverage','第一对几何覆盖'),('03_high','原网格复核')]:
         if (HERE/f'figures/{nm}.png').exists():doc+=['',f'![{tag}](figures/{nm}.png)']
     ch=OUT/'choices'
@@ -131,5 +142,12 @@ def report(stage):
             if m['H0']['fail']:doc+=['','共同初形存在物理风险标签，端点仅作探索。']
             doc+=['','[逐项判定](results/verdict.json)。单个名义位置和少数充磁对照不能证明跨环境优势。']
     doc+=paired(d,ch)
+    doc+=['','## 测量方向和取样敏感性','',
+          '在同一段 PCB 中心轨迹上，只把计算用的光线调成竖直，检验结果对姿态的敏感性。两列都评价从各自起点起前方 30 mm 的固定条带，单位 mm。没有模拟稳定云台或真实读码。','',
+          '|案例|跟随 PCB 法线|假设始终竖直|','|---|---:|---:|']
+    for n in sorted(d):
+        cov={v['ray']:v['coverage'] for v in linecheck if v['batch']=='MAG019' and v['name']==n and v['span']=='strip_30mm'}
+        if cov:doc.append(f'|{n}|{cov["pcb"]:.3f}|{cov["ideal_vertical"]:.3f}|')
+    doc+=['','[方向敏感性](results/sightline.csv) · [取样间隔复算](results/temporal_sampling.csv) · [固定探头倾角](results/mounting.csv)。密集输出用于保留周期内的反向运动。']
     write(HERE/'STATUS.md','\n'.join(doc)+'\n')
 if __name__=='__main__':report(sys.argv[1] if len(sys.argv)>1 else 'progress')
