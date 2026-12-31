@@ -1,6 +1,6 @@
 """Display measured centerline results and separate tuning from validation."""
 from axis_eval18 import *
-from evidence18 import (cached,plate,label,foot,export,TEAL,INK,BLUE,NOTE,RED,GRID,Rectangle,Line2D,decorate)
+from evidence18 import (cached,plate,label,foot,export,TEAL,INK,BLUE,NOTE,RED,GRID,Rectangle,Line2D,decorate,paths)
 from base18 import historic,sh
 from pathlib import Path
 from matplotlib.patches import Circle
@@ -54,9 +54,16 @@ def placement_figure(data):
         for i,n in enumerate(order):
             v=data[n];col=hue(v)
             d=np.asarray(v['cycles'])[:,2]
-            bx.plot(d,[i,i],color=col,lw=1.25,zorder=2)
+            shift=.09 if len(order)>8 else .14
+            bx.plot(d,[i-shift,i+shift],color=col,lw=1.25,zorder=2)
             for j,x in enumerate(d):
-                bx.scatter([x],[i+(j-.5)*.22],s=34 if len(order)<14 else 22,fc=col if j else 'white',ec=col,lw=1.3,zorder=3)
+                y=i+(2*j-1)*shift
+                bx.scatter([x],[y],s=34 if len(order)<14 else 22,fc=col if j else 'white',ec=col,lw=1.3,zorder=3)
+                if len(order)<=6:
+                    right=x>0
+                    bx.annotate(f'{x:+.3f}',(x,y),xytext=(-6 if right else 6,9 if j==0 else -9),textcoords='offset points',
+                         ha='right' if right else 'left',va='center',color=col,fontsize=9.3,
+                         bbox={'fc':'white','ec':'none','alpha':.83,'pad':.35})
         bx.set_ylim(len(order)-.4,-.6);bx.set_yticks(range(len(order)),order,fontsize=9 if len(order)<14 else 8)
         bx.set_xlabel('机体 X    /    mm 每周期',labelpad=6)
         bx.margins(x=.12)
@@ -66,6 +73,73 @@ def placement_figure(data):
         foot(f,'左图为中线纵剖面，球心仅沿 X 和高度移动。右图比较两次同相位的步长，未使用峰峰值。','MAG-018   ·   16 × 6 × 5')
         export(f,stem);saved()
     return ['','![中线球心位置和两步位移](figures/14_centerline.png)']
+
+def first_pair(metrics):
+    from bend18 import record
+    ns=['C01','C02']
+    if not all(n in metrics and metrics[n]['solved'] for n in ns):return []
+    out=[];waves=[];T=180
+    for n in ns:
+        m=metrics[n]
+        assert m['rig']['h']==65 and m['rig']['T']==T and m['rig']['z']==0
+        track=paths(n)
+        stats=record(n,m)
+        traj=OUT/'deformation'/(n+'.csv')
+        if not stats or not traj.is_file():return []
+        bend=np.genfromtxt(traj,delimiter=',',names=True)
+        for j,d in enumerate(stats):
+            t=(2+j)*T;v=track[t:t+T+1]
+            x=v['bx']-v['bx'][0];load=v['N_by_W']
+            # The next cycle resets the reference. Use this cycle's true end.
+            a=np.r_[bend['from_cycle_mm'][t:t+T],d['bend_end']]
+            np.testing.assert_allclose([x[-1],a.max(),load.max()],[d['body_X'],d['bend_peak'],d['load_peak']],atol=1.e-8,rtol=0)
+            waves.append((x,a,load))
+            out.append(dict(case=n,cycle=j+1,preload_X=m['preload'][0],x_min=x.min(),t_min=int(x.argmin()),
+                x_max=x.max(),t_max=int(x.argmax()),x_end=x[-1],z_end=d['body_Z'],return_from_max=x.max()-x[-1],
+                bend_peak=a.max(),bend_ms=int(a.argmax()),contact_peak=load.max(),contact_ms=int(load.argmax())))
+    savecsv(OUT/'axis_first_pair.csv',out)
+    stem='15_cycle_detail'
+    save=cached(stem,[sha(Path(__file__)),sha(OUT/'axis_first_pair.csv')]+[metrics[n]['trace_sha'] for n in ns])
+    u,v,w,q=out
+    if save:
+        f=plate(f"后置磁铁首步一度前进 {u['x_max']:.2f} mm，周期末剩 {u['x_end']:.2f} mm",
+                "每周期起点归零，两步按驱动相位对齐。圆点为周期末净位移，三角形标出峰值载荷。左右两列使用相同纵轴。",15,'COMSOL   /   L')
+        limits=[(-1.55,1.67),(-.03,.92),(-.35,10.7)]
+        for k,left in enumerate([.093,.561]):
+            n=ns[k];m=metrics[n]
+            label(f,left,.802,f"{n}     "+['磁铁在后','磁铁在前'][k]+f"    X = {m['rig']['x']} mm",13,INK,1)
+            label(f,left,.755,f"预加载 ΔX {m['preload'][0]:+.3f} mm    ·    不计入步长",9.8,NOTE)
+            for rowid,(bottom,high) in enumerate([(.514,.205),(.336,.137),(.159,.137)]):
+                ax=f.add_axes([left,bottom,.373,high]);decorate(ax)
+                ax.set_xlim(0,T);ax.set_ylim(*limits[rowid])
+                ax.set_xticks([0,45,90,135,180]);ax.tick_params(labelsize=8.7)
+                if rowid<2:ax.tick_params(labelbottom=False)
+                else:ax.set_xlabel('周期内时间    /    ms',labelpad=5,fontsize=9.5)
+                ax.set_ylabel(['机体 X    /    mm','动态形变    /    mm','载荷    /    自重'][rowid],fontsize=9.6)
+                ax.set_yticks([[-1,0,1],[0,.4,.8],[0,3,6,9]][rowid])
+                if rowid==0:
+                    ax.axhline(0,c=NOTE,lw=.7)
+                    ax.axhline(1,c=TEAL,lw=.8,ls=(0,(3,3)))
+                if rowid==2:ax.axhline(9,c=RED,lw=.8,ls=(0,(3,3)))
+                for j,color in enumerate([BLUE,RED]):
+                    y=waves[2*k+j][rowid]
+                    ax.plot(np.arange(T+1),y,c=color,lw=1.9,ls=(0,(4,2)) if j else '-',label=f"第 {j+1} 周期")
+                    if rowid==0:
+                        ax.scatter(T,y[-1],s=32,color=color,ec='white',lw=.6,clip_on=False,zorder=4)
+                        ax.annotate(f'{y[-1]:+.3f}',(T,y[-1]),xytext=(5,7 if j==0 else -7),
+                           textcoords='offset points',ha='left',va='center',color=color,fontsize=9.4,weight='bold',
+                           bbox={'fc':'white','ec':'none','alpha':.85,'pad':.4})
+                    if rowid==2:
+                        ax.scatter(y.argmax(),y.max(),marker='^',s=36,ec='white',lw=.6,c=color,zorder=4)
+                if rowid==0 and k==1:ax.legend(ncol=2,loc='upper center',frameon=False,fontsize=9.5)
+                if rowid==2 and k==0:
+                    ax.annotate(f"{v['contact_peak']:.2f} 倍   /   {v['contact_ms']} ms",(v['contact_ms'],v['contact_peak']),
+                        xytext=(10,-12),textcoords='offset points',color=RED,fontsize=9,weight='bold')
+        foot(f,'动态形变为扣除整体平移与转动后的质量加权 RMS。虚线标出前进 1 mm 和载荷 9 倍自重。','MAG-018   ·   019 A')
+        export(f,stem);save()
+    return ['','### 同一高度下的周期内变化','','![周期内净位移、动态形变与法向载荷](figures/15_cycle_detail.png)','',
+        f"C01 第一步在 {u['t_max']} ms 到达最远点，随后回缩 {u['return_from_max']:.3f} mm。第二步第 {v['contact_ms']} ms 出现 {v['contact_peak']:.2f} 倍自重的载荷，至第 {v['t_min']} ms 已相对本步起点后退 {abs(v['x_min']):.3f} mm。时序相关不能证明载荷峰值导致后退。",'',
+        f"C02 两步动态形变峰值为 {w['bend_peak']:.3f} 和 {q['bend_peak']:.3f} mm，均高于 C01 的 {u['bend_peak']:.3f} 和 {v['bend_peak']:.3f} mm，结果却是持续后退。仅凭动态形变幅度不能判断前进方向，也不能在改形前推断信赖域是否太小。[首批周期数据](results/axis_first_pair.csv)"]
 
 def report(metrics,stage):
     data=load_axis(metrics,verify=True)
@@ -104,6 +178,7 @@ def report(metrics,stage):
                     else '最短步不足' if not v['millimeter'] else '重复性未过' if not v['repeatable'] else '单点通过')
         ds=' / '.join(f'{x:.3f}' for x in v['world'])
         doc.append(base+f" {ds} | {v['bx']:+.4f} / {v['bz']:+.4f} | {v['drift']:.2f}° | {v['yaw_change']:+.2f}° | {v['peak']:.2f} | {note} |")
+    doc+=first_pair(metrics)
     if full:
         doc+=['','### 中心与前后、上下各 1 mm','',
              '所有邻点都与中心的同序号周期比较，各项取最大差。完整五点均做物理筛选。空间平稳要求净步长相对差 ≤20%，两个坐标系方向差 ≤15°。','',
