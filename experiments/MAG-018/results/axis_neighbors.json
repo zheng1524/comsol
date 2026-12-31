@@ -1,4 +1,145 @@
 {
- "tested": [],
+ "tested": [
+  {
+   "center": "C01",
+   "x": 16,
+   "h": 65,
+   "neighbors": [
+    {
+     "x": 16,
+     "h": 64,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 16,
+     "h": 66,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 15,
+     "h": 65,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 17,
+     "h": 65,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    }
+   ],
+   "tested": 0,
+   "missing": [
+    [
+     16,
+     64
+    ],
+    [
+     16,
+     66
+    ],
+    [
+     15,
+     65
+    ],
+    [
+     17,
+     65
+    ]
+   ],
+   "complete": false,
+   "positive": false,
+   "usable": false,
+   "aligned": false,
+   "spatial": false,
+   "mm": false,
+   "targets": false,
+   "qualified": false,
+   "max_fraction": null,
+   "max_angle": null,
+   "consistent": false,
+   "repeatable": false,
+   "minimum": 0.18589418254857193,
+   "drift": 38.52216179981236,
+   "peak": 9.093596883131378,
+   "max_ratio": 3.9953849269410964
+  },
+  {
+   "center": "C02",
+   "x": 120,
+   "h": 65,
+   "neighbors": [
+    {
+     "x": 120,
+     "h": 64,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 120,
+     "h": 66,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 119,
+     "h": 65,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 121,
+     "h": 65,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    }
+   ],
+   "tested": 0,
+   "missing": [
+    [
+     120,
+     64
+    ],
+    [
+     120,
+     66
+    ],
+    [
+     119,
+     65
+    ],
+    [
+     121,
+     65
+    ]
+   ],
+   "complete": false,
+   "positive": false,
+   "usable": true,
+   "aligned": true,
+   "spatial": false,
+   "mm": false,
+   "targets": false,
+   "qualified": false,
+   "max_fraction": null,
+   "max_angle": null,
+   "consistent": true,
+   "repeatable": true,
+   "minimum": 0.1852426016101775,
+   "drift": 3.2989858890221453,
+   "peak": 1.2302421092717475,
+   "max_ratio": 1.026052674224913
+  }
+ ],
  "rank": []
 }

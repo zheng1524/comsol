@@ -1,27 +1,51 @@
 {
- "history": [],
+ "history": [
+  {
+   "level": "L",
+   "batch": [
+    [
+     "C01",
+     "A",
+     65,
+     16,
+     0,
+     180
+    ],
+    [
+     "C02",
+     "A",
+     65,
+     120,
+     0,
+     180
+    ]
+   ],
+   "focus": null,
+   "reason": "equal offsets fore/aft relative to the initial center of mass"
+  }
+ ],
  "current": {
   "level": "L",
+  "focus": null,
+  "reason": "paired front/rear probes, identical h and T",
   "batch": [
    [
-    "C01",
+    "C03",
     "A",
-    65,
-    16,
+    73,
+    32,
     0,
     180
    ],
    [
-    "C02",
+    "C04",
     "A",
-    65,
-    120,
+    73,
+    105,
     0,
     180
    ]
-  ],
-  "focus": null,
-  "reason": "equal offsets fore/aft relative to the initial center of mass"
+  ]
  },
  "supersedes": "height_plan.json"
 }
