@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-31T17:32:43.554966</dc:date>
+    <dc:date>2026-12-31T17:35:49.495104</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1236,7 +1236,7 @@ L 869.461423 281.173334
 L 859.194937 281.010762 
 L 846.842694 281.040722 
 L 846.842694 281.040722 
-" clip-path="url(#pb05ee03b42)" style="fill: none; stroke: #50677a; stroke-opacity: 0.89; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#pb05ee03b42)" style="fill: none; stroke: #50677a; stroke-opacity: 0.67; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
    <g id="line2d_55">
     <path d="M 604.785723 322.917046 
@@ -1332,7 +1332,7 @@ L 879.51089 317.640545
 L 863.406011 317.550968 
 L 856.990273 317.572761 
 L 856.990273 317.572761 
-" clip-path="url(#pb05ee03b42)" style="fill: none; stroke: #205abb; stroke-opacity: 0.89; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#pb05ee03b42)" style="fill: none; stroke: #205abb; stroke-opacity: 0.67; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
    <g id="line2d_56">
     <path d="M 604.785723 322.917046 
@@ -1489,7 +1489,7 @@ L 846.110755 216.235771
 L 835.673203 215.826799 
 L 823.228096 215.712696 
 L 823.228096 215.712696 
-" clip-path="url(#pb05ee03b42)" style="fill: none; stroke: #007d73; stroke-opacity: 0.89; stroke-width: 1.6; stroke-linecap: square"/>
+" clip-path="url(#pb05ee03b42)" style="fill: none; stroke: #007d73; stroke-opacity: 0.67; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
    <g id="line2d_57">
     <defs>
@@ -1515,16 +1515,7 @@ L 926.3232 360.377723
 " style="fill: none; stroke: #d2dfe5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_37">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #50677a" x="856.842694" y="283.960351" transform="rotate(-0 856.842694 283.960351)">初形</text>
-   </g>
-   <g id="text_38">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #205abb" x="864.990273" y="329.36573" transform="rotate(-0 864.990273 329.36573)">A</text>
-   </g>
-   <g id="text_39">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #007d73" x="833.228096" y="218.505665" transform="rotate(-0 833.228096 218.505665)">B</text>
-   </g>
-   <g id="text_40">
-    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #142c41" x="604.785723" y="311.991015" transform="rotate(-0 604.785723 311.991015)">起点</text>
+    <text style="font-size: 9px; font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #142c41" x="574.348923" y="325.532056" transform="rotate(-0 574.348923 325.532056)">起点</text>
    </g>
    <g id="line2d_58">
     <defs>
@@ -1633,6 +1624,39 @@ z
     <g clip-path="url(#pb05ee03b42)">
      <use xlink:href="#md021d1db58" x="823.228096" y="215.712696" style="fill: #007d73; stroke: #ffffff; stroke-width: 1.2"/>
     </g>
+   </g>
+   <g id="text_38">
+    <g id="patch_13">
+     <path d="M 827.142694 273.194531 
+L 848.542694 273.194531 
+L 848.542694 260.886913 
+L 827.142694 260.886913 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #50677a" x="837.842694" y="269.960351" transform="rotate(-0 837.842694 269.960351)">初形</text>
+   </g>
+   <g id="text_39">
+    <g id="patch_14">
+     <path d="M 870.530117 341.599909 
+L 879.450429 341.599909 
+L 879.450429 329.545612 
+L 870.530117 329.545612 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #205abb" x="874.990273" y="338.36573" transform="rotate(-0 874.990273 338.36573)">A</text>
+   </g>
+   <g id="text_40">
+    <g id="patch_15">
+     <path d="M 804.110128 219.739844 
+L 812.346065 219.739844 
+L 812.346065 207.685547 
+L 804.110128 207.685547 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft YaHei', 'Noto Sans CJK SC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #007d73" x="808.228096" y="216.505665" transform="rotate(-0 808.228096 216.505665)">B</text>
    </g>
   </g>
   <g id="line2d_64">

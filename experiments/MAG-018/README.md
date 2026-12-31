@@ -1,5 +1,7 @@
 # MAG-018　运动选择性形态优化
 
+[新坐标图解与动画](ZUP.md)采用 +X 向前、+Y 向左、+Z 向上。下文原始求解器坐标为 X 向前、Y 向上、Z 向右。
+
 [磁场、原网格和信赖域复核](CHECKPOINT.md) · [历史成果三幅图](FIGURES.md) · [方法及复算](RUN.md) · [方案](protocol.json) · [原生输入清单](results/native/)
 
 ## 已完成的工作

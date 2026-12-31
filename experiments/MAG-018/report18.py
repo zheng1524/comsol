@@ -44,6 +44,7 @@ def main(stage):
          early_x=y.get('bx',''),early_z=y.get('bz',''),cycles=json.dumps(x.get('cycles',[]))))
     if result:savecsv(OUT/'scores.csv',result)
     doc=['# MAG-018　运动选择性形态优化','',
+      '[新坐标图解与动画](ZUP.md)采用 +X 向前、+Y 向左、+Z 向上。下文原始求解器坐标为 X 向前、Y 向上、Z 向右。','',
       '[磁场、原网格和信赖域复核](CHECKPOINT.md) · [历史成果三幅图](FIGURES.md) · [方法及复算](RUN.md) · [方案](protocol.json) · [原生输入清单](results/native/)','',
       '## 已完成的工作','',
       '本轮新实验只用 COMSOL 6.1。低精度 L 为 16 × 6 × 5 网格、两周期预加载和两周期驱动。高精度 H 为 32 × 6 × 8 网格、两周期预加载和六周期驱动。名义内步与输出间隔均为 1 ms。旧显式仿真器只涉及历史材料与图示。']
