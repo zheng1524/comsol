@@ -173,6 +173,9 @@ def main(stage):
                 else:doc+=['','本组证据不足以支持直接放宽信赖域。']
             from final18 import sizes
             doc+=sizes(lock,log)
+            if isaxis:
+                from first_split18 import summarize_split
+                doc+=summarize_split(lock,allrows)
         if (OUT/'endpoints.json').exists():
             from final18 import conclude
             try:
