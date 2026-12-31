@@ -1,0 +1,28 @@
+{
+ "physical_only": [
+  "L00",
+  "L05",
+  "L07",
+  "L08",
+  "L09",
+  "L10",
+  "L12",
+  "L13",
+  "L15",
+  "L16",
+  "L17"
+ ],
+ "forward_mean": [
+  "L01",
+  "L02",
+  "L03",
+  "L04",
+  "L11",
+  "L14"
+ ],
+ "positive_and_pass": [],
+ "off_axis_body_deg": 148.16300187505726,
+ "off_axis_world_deg": 146.3223547214967,
+ "description": "L08 and L09 have different drives, identical design. No morphology inference.",
+ "grade": "First 18 L and 2 H only. See scores.csv for later trials."
+}

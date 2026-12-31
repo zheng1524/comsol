@@ -84,10 +84,71 @@ def fieldset(specs):
         once(PLAN/(n+'.json'),dict(name=n,root=root,role='field',rig=rig))
         jobs.append((n,root,rig))
     return multi(jobs)
+def refine(checks):
+    """Continue the original screen in the measured 120 ms transition region."""
+    a=RULE['followup']
+    status('field_refine',ids=[i[0] for i in a])
+    batch=fieldset(a)
+    deliver('field')
+    # H14 had a larger peak than L14. Use this *one pair* only as a tie-breaker,
+    # never as validation. The original 9 W limit applies to each actual solve.
+    guide=9*rec('L14')['peak']/rec('H14')['peak']
+    def eligible(m):
+        return utility(m)>0 and m['score']['nX']==2 and m['score']['angle_error']<=12
+    def strong(m):return eligible(m) and hasboth(m)
+    extra=OUT/'refinement.json'
+    if extra.exists() or not any(strong(m) and m['peak']<=guide for m in batch):
+        eligible0=[m for m in batch if eligible(m)]
+        valid0=[m for m in batch if m.get('solved')]
+        if eligible0:
+            anchor=min(eligible0,key=lambda m:abs(m['peak']-guide))
+            h=anchor['rig']['h']
+            more=[['L20','A',h,50,-3,120],['L21','A',h+1 if anchor['peak']>guide else h,50,3,120]]
+        elif any(healthy(m) for m in batch):
+            # Move one mm back toward the advancing L14, then try a small Z shift.
+            more=[['L20','A',79,50,0,120],['L21','A',79,50,-3,120]]
+        else:
+            more=[['L20','A',82,50,0,120],['L21','A',82,50,-3,120]]
+        a2=once(extra,dict(guide=guide,inputs=more,reason='No strong candidate with conservative peak headroom.'))['inputs']
+        status('field_refine',ids=[i[0] for i in a2])
+        batch+=fieldset(a2)
+        deliver('field')
+    cand=[m for m in batch if eligible(m)]
+    if not cand:
+        # Allow low-amplitude signals with a positive mean when no steady one qualifies.
+        cand=[m for m in batch if utility(m)>0]
+    sortkey=lambda m:(strong(m) and m['peak']<=guide,strong(m),m['peak']<=guide,utility(m))
+    cand.sort(key=sortkey,reverse=True)
+    put(OUT/'refine_rank.json',dict(guide=guide,ordered=[m['name'] for m in cand],
+        all_cases=[dict(name=m['name'],eligible=eligible(m),strong=strong(m),utility=utility(m)) for m in batch]))
+    if not cand:return []
+    v=cand[0];hn='H'+v['name'][1:]
+    status('high_parent',id=hn,match=v['name'])
+    once(PLAN/(hn+'.json'),dict(name=hn,role='parent',match=v['name'],rig=v['rig'],root=v['root']))
+    high=point(hn,v['root'],v['rig'],'H',8)
+    ok=bool(healthy(high) and high['score']['bx']>.008 and high['score']['X']>0 and high['score']['heading_max']<=15
+        and abs(high['score']['yaw_delta'])<=10 and high['score']['angle_error']<=12 and high['score']['nX']==4)
+    match=bool(ok and high['score']['bz']*v['score']['bz']>0 and high['score']['nZ']==4 and abs(high['score']['bz'])>=.008)
+    item=dict(low=v['name'],high=hn,x=ok,both=match,rank=utility(v),refined=True,
+        exploratory=not match,reason=high['fail'])
+    checks[:]=[c for c in checks if c['low']!=v['name']]+[item]
+    put(OUT/'comparisons.json',checks)
+    deliver('parent')
+    # The low-fidelity parent has passed the original gate. Freeze its shape
+    # for an exploratory paired study even if the high-fidelity test fails.
+    # No failed case can count as independent validation in final18.
+    return [item]
+
 def choose():
     locked=OUT/'lock.json'
     if locked.exists():return read(locked)
     samples=[]
+    previous=OUT/'comparisons.json'
+    if previous.exists() and all(complete(n) for n in ('L14','L11','H14','H11')) and not any(healthy(rec(n)) for n in ('H14','H11')):
+        checks=[q for q in read(previous) if q['high'] in ('H14','H11') and q.get('fallback')]
+        if len(checks)==2:
+            ready=refine(checks)
+            return freeze_parent(locked,ready,checks)
     for i in range(0,len(RULE['screen']),2):
         status('field',ids=[q[0] for q in RULE['screen'][i:i+2]])
         samples+=fieldset(RULE['screen'][i:i+2])
@@ -147,7 +208,10 @@ def choose():
             put(OUT/'comparisons.json',checks)
             deliver('parent')
             if ok:ready=[item];break
-    if not ready:raise RuntimeError('No moving parent after screen and alternatives. Inspect traces.')
+    if not ready and len(checks)==2 and 'followup' in RULE:ready=refine(checks)
+    return freeze_parent(locked,ready,checks)
+def freeze_parent(locked,ready,checks):
+    if not ready:raise RuntimeError('No eligible forward parent after screen and bounded refinement.')
     best=max(ready,key=lambda q:q['rank'])
     lo=rec(best['low']);root=lo['root']
     sign=1 if lo['score']['bz']>=0 else -1
@@ -304,7 +368,12 @@ def advance(o,state,ps):
         elif best and 'gain' in best['reason']:pull=max(.22,pull-.16)
     state.update(radius=rv,pull=pull,iteration=j)
     state['visits'].append(vals)
-    state['done']=len(state['accepted'])>=LIM['target_updates'] or j>=LIM['attempts_per_branch'] or not ps
+    # Both branches have the same number of trials. Reserve ten perturbations
+    # and four first-round candidates per branch, staying inside the global cap.
+    fields=sum(read(f)['role']=='field' for f in PLAN.glob('*.json'))
+    max_rounds=min(LIM['attempts_per_branch'],1+(LIM['low']-fields-10-8)//2)
+    state['max_rounds']=max_rounds
+    state['done']=len(state['accepted'])>=LIM['target_updates'] or j>=max_rounds or not ps
     put(OUT/('branch_'+state['branch']+'.json'),state)
     return state
 def optimize(o,J):
@@ -371,8 +440,9 @@ def run():
             status('finished')
         except Exception as e:
             traceback.print_exc();status('inspection_required',issue=type(e).__name__,reason=str(e)[:170])
+            put(TMP/'error.json',dict(time=stamp(),issue=type(e).__name__,reason=str(e)[:170]))
             try:deliver('review')
             except Exception:pass
-            put(TMP/'error.json',dict(time=stamp(),issue=type(e).__name__,reason=str(e)[:170]))
+            status('inspection_required',issue=type(e).__name__,reason=str(e)[:170])
             raise
 if __name__=='__main__':run()

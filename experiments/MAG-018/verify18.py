@@ -28,6 +28,21 @@ def checks():
         w=direction(J,v,k,1.,.62)
         np.testing.assert_allclose(np.linalg.norm(w),1.,atol=1.e-8)
         assert (J@w)[k]>0 and (J@w)[1-k]<0
+    if (OUT/'checkpoint.json').is_file():
+        c=read(OUT/'checkpoint.json')
+        assert len(c['physical_only'])==11 and len(c['forward_mean'])==6 and not c['positive_and_pass']
+        q=rec('H11')
+        assert q['solved'] and q['observed_steps']==1444 and q['recovery']['substeps']==4 and not q['strict_internal_steps']
+        assert q['recovery']['exact_final_ms']==1441 and q['recovery']['max_display_error_ms']<=.05000001
+        assert q['fail']==rec('H14')['fail']==['impact']
+        data=rows(OUT/'geometry_calibration.csv')
+        assert len(data)==30 and len(set((v['mode'],v['sign'],v['radius_um']) for v in data))==30
+        assert all(v['feasible']=='True' for v in data) and sum(float(v['fraction'])==1. for v in data)==24
+        assert all(float(v['fraction'])==1. for v in data if float(v['radius_um'])<=12)
+        z=read(OUT/'reference_017B.json')
+        np.testing.assert_allclose(z['shape_gain'],np.mean(z['cycle_gains']),rtol=0,atol=1.e-9)
+        assert abs(z['geometry']['rms_um']-14.43843)<.0001 and min(z['cycle_gains'])>0
+        print('pass: 017B control, H11 rounding, impact rejections and geometry sweep')
     print('pass: rigid invariance, body coordinates, turning, oscillation and active correction')
 def files():
     active=sorted(p.stem for p in MET.glob('*.json'))

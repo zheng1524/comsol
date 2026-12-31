@@ -93,8 +93,20 @@ def recovery(raw,strict,last):
     times=np.array([x['t_ms'] for x in found])
     dt=np.array([x['dt_ms'] for x in found])
     if not (abs(times[-1]-last)<=1.01 and times[-1]>=last-.005 and np.all(np.diff(times)>0)
-        and dt.min()>0 and dt.max()<=1.00001 and np.max(abs(np.diff(np.r_[0.,times])-dt))<.011):return {}
-    return dict(final_ms=times[-1],count=len(times),min_step_ms=dt.min(),substeps=int((dt<.99999).sum()),
+        and dt.min()>0 and dt.max()<=1.00001):return {}
+    notes={}
+    if np.max(abs(np.diff(np.r_[0.,times])-dt))>=.011:
+        # At t >= 1 second, COMSOL's five significant digits of time are
+        # printed in increments of 0.1 ms. Compare *each* timestamp to the
+        # exact step sum, only for the unambiguous quarter-ms log format.
+        if not np.all(np.isin(dt,[.25,1.])):return {}
+        exact=np.cumsum(dt)
+        err=abs(times-exact)
+        if not (last<=exact[-1]<=last+1 and np.all(err<=np.where(exact>=1000,.05,.005)+1.e-8)):return {}
+        notes=dict(method='quarter_ms_cumulative',max_display_error_ms=err.max(),
+            exact_final_ms=exact[-1],rounded_rows=int((err>1.e-8).sum()),
+            first_rounded_step=int(np.flatnonzero(err>1.e-8)[0])+1)
+    return dict(**notes,final_ms=times[-1],count=len(times),min_step_ms=dt.min(),substeps=int((dt<.99999).sum()),
                 times_ms=times[dt<.99999],tfail=found[-1]['tfail'],nlfail=found[-1]['nlfail'])
 def audit(n,force=False):
     out=MET/(n+'.json')

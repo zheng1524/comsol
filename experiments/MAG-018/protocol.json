@@ -177,5 +177,24 @@
   },
   "observations": "Lock one parent and drive for both branches. First update follows one ray at 0.5,1,2 times nominal and an equal-budget objective-only control. Use signed X, signed Z and each undesired magnitude, alongside total paths, orientation and cyclic consistency. No high/low pooling.",
   "plan": "Two roots at most. Prefer non-turning positive X with coherent Z, allowing a weaker lateral component if necessary. Require a full mesh baseline before optimization. Capacity for a second or third baseline if transfer is poor. Keep all failures and unaccepted checks.",
-  "amendment": "After solved L01/L02 at h=65/75 exceeded the prespecified 9 W peak screen, keep L00/L03/L04 as controls. Prioritize an h=82 midpoint over the original L05 frequency trial. Reserve h=78–86, horizontal offsets, T=180 and 120, and F only when needed. No changes to existing cases or screen limits."
+  "amendment": "After solved L01/L02 at h=65/75 exceeded the prespecified 9 W peak screen, keep L00/L03/L04 as controls. Prioritize an h=82 midpoint over the original L05 frequency trial. Reserve h=78–86, horizontal offsets, T=180 and 120, and F only when needed. No changes to existing cases or screen limits.",
+  "followup": [
+    [
+      "L18",
+      "A",
+      80,
+      50,
+      0,
+      120
+    ],
+    [
+      "L19",
+      "A",
+      81,
+      50,
+      0,
+      120
+    ]
+  ],
+  "followup_reason": "H14 advanced in both meshes at T=120 ms but failed the unchanged 9 W screen. Increase h by 2 and 3 mm, holding T, position x/z and shape fixed. No more than 48 L or 5 H in total. Only 1 new parent H is available if both endpoint H jobs are reserved."
 }
