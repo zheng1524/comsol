@@ -1,0 +1,17 @@
+{
+ "name": "HB",
+ "role": "endpoint",
+ "branch": "B",
+ "match": "B03",
+ "rig": {
+  "h": 60,
+  "x": 6,
+  "z": 0,
+  "T": 180,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ },
+ "root": "A"
+}
