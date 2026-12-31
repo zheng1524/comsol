@@ -324,13 +324,17 @@
      180
     ]
    ]
+  },
+  {
+   "level": "shape",
+   "center": "C07",
+   "parent": "V01",
+   "exploratory": true
   }
  ],
  "current": {
-  "level": "shape",
-  "center": "C07",
-  "parent": "V01",
-  "exploratory": true
+  "level": "final",
+  "center": "C07"
  },
  "supersedes": "height_plan.json"
 }
