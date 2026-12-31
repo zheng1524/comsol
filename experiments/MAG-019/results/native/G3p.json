@@ -1,0 +1,109 @@
+{
+ "spec": {
+  "name": "G3p",
+  "root": "B03",
+  "pose": {
+   "Q": [
+    [
+     56,
+     5.8,
+     0.0
+    ],
+    [
+     40,
+     5.0,
+     0.0
+    ]
+   ],
+   "tilt_deg": [
+    0.0,
+    0.0
+   ],
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "seed": 17103,
+   "parent": "independent_B03",
+   "symmetric": true
+  },
+  "hashes": [
+   "e3c8890d3b142482e0bd5fbada7e6f26704e323729af1b8103960b9c7cc84993",
+   "7e053cf93f12a6bbb47b24395bb4b716e1bc6b6d3394ca417facc7aa9507e784",
+   "f0921e2de162dc167413368ecd7fea76816f675785c8f05e1c0ea93e1715c223"
+  ],
+  "rig": {
+   "h": 68,
+   "x": 50,
+   "z": 0,
+   "T": 150,
+   "boot": "P",
+   "Br": 1.22,
+   "radius": 25.0,
+   "rotation": "CW +Z view"
+  },
+  "cores": 4,
+  "solver": "hnlin",
+  "level": "L",
+  "step_ms": 1,
+  "readout_ms": 1,
+  "driven": 4,
+  "end_ms": 900
+ },
+ "meta": {
+  "level": "L",
+  "root": "B03",
+  "pose": {
+   "Q": [
+    [
+     56,
+     5.8,
+     0.0
+    ],
+    [
+     40,
+     5.0,
+     0.0
+    ]
+   ],
+   "tilt_deg": [
+    0.0,
+    0.0
+   ],
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "seed": 17103,
+   "parent": "independent_B03",
+   "symmetric": true
+  },
+  "grid": [
+   16,
+   6,
+   5
+  ],
+  "cells": 340,
+  "vertices": 534,
+  "tb": "8d2de529fd3c7457c8ecbf57727608ddd170a200e9b610296c24b724dde054c7",
+  "mass_mg": 17682.799912722938,
+  "cm": [
+   49.5320462561423,
+   8.513845704711292,
+   -0.003974545912035635
+  ],
+  "volume": [
+   10400.00010828341,
+   1400.0000035362234,
+   1399.9998881799513,
+   196.3495408494157,
+   936.0000000000097
+  ],
+  "gap": 1.499999992593025,
+  "inertia_error": 0.0033733718650693816,
+  "lost": 0.0003269338942965599,
+  "lattice": "b8e3460b207b9a00e1e71c0771a894ed4aa9e1998374bc613cf0ff8f14f5cd36"
+ },
+ "mesh_sha": "7227f72ec3907561da45fb055b8bbb8b7cd2d0e5119aefb9942cc327c6f0b309",
+ "java_sha": "ac6b4af7dbd0b3a7ebfe20cfabdd911361f20e394581fad00bb8554feb70417a"
+}
