@@ -91,6 +91,29 @@
      180
     ]
    ]
+  },
+  {
+   "level": "L",
+   "focus": null,
+   "reason": "probe neighboring strength at fixed X or a new radius",
+   "batch": [
+    [
+     "C09",
+     "A",
+     80,
+     48,
+     0,
+     180
+    ],
+    [
+     "C10",
+     "A",
+     80,
+     89,
+     0,
+     180
+    ]
+   ]
   }
  ],
  "current": {
@@ -99,18 +122,18 @@
   "reason": "probe neighboring strength at fixed X or a new radius",
   "batch": [
    [
-    "C09",
+    "C11",
     "A",
-    80,
-    48,
+    62,
+    6,
     0,
     180
    ],
    [
-    "C10",
+    "C12",
     "A",
-    80,
-    89,
+    82,
+    48,
     0,
     180
    ]
