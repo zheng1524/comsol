@@ -189,6 +189,32 @@
      180
     ]
    ]
+  },
+  {
+   "level": "L",
+   "focus": [
+    5,
+    60
+   ],
+   "reason": "measure best remaining center at both offsets of h and X",
+   "batch": [
+    [
+     "C17",
+     "A",
+     59,
+     5,
+     0,
+     180
+    ],
+    [
+     "C18",
+     "A",
+     61,
+     5,
+     0,
+     180
+    ]
+   ]
   }
  ],
  "current": {
@@ -197,21 +223,13 @@
    5,
    60
   ],
-  "reason": "measure best remaining center at both offsets of h and X",
+  "reason": "finish the four single-axis checks",
   "batch": [
    [
-    "C17",
+    "C19",
     "A",
-    59,
-    5,
-    0,
-    180
-   ],
-   [
-    "C18",
-    "A",
-    61,
-    5,
+    60,
+    4,
     0,
     180
    ]
