@@ -1,0 +1,10 @@
+{
+ "name": "W0",
+ "root": "B05",
+ "h": 60,
+ "x": 50,
+ "T": 150,
+ "role": "longer_parent",
+ "level": "L",
+ "cycles": 4
+}
