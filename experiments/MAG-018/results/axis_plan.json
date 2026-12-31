@@ -215,20 +215,35 @@
      180
     ]
    ]
+  },
+  {
+   "level": "L",
+   "focus": [
+    5,
+    60
+   ],
+   "reason": "finish the four single-axis checks",
+   "batch": [
+    [
+     "C19",
+     "A",
+     60,
+     4,
+     0,
+     180
+    ]
+   ]
   }
  ],
  "current": {
   "level": "L",
-  "focus": [
-   5,
-   60
-  ],
-  "reason": "finish the four single-axis checks",
+  "focus": null,
+  "reason": "probe neighboring strength at fixed X or a new radius",
   "batch": [
    [
-    "C19",
+    "C20",
     "A",
-    60,
+    58,
     4,
     0,
     180
