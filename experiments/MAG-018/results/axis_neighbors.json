@@ -428,16 +428,20 @@
     {
      "x": 6,
      "h": 59,
-     "case": null,
-     "observed": false,
-     "smooth": false
+     "case": "C13",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.3731920523996568,
+     "degrees": 4.371284196125231
     },
     {
      "x": 6,
      "h": 61,
-     "case": null,
-     "observed": false,
-     "smooth": false
+     "case": "C14",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.35686108624477686,
+     "degrees": 21.22315957619736
     },
     {
      "x": 5,
@@ -454,16 +458,8 @@
      "smooth": false
     }
    ],
-   "tested": 0,
+   "tested": 2,
    "missing": [
-    [
-     6,
-     59
-    ],
-    [
-     6,
-     61
-    ],
     [
      5,
      60
@@ -474,21 +470,21 @@
     ]
    ],
    "complete": false,
-   "positive": true,
-   "usable": true,
+   "positive": false,
+   "usable": false,
    "aligned": false,
    "spatial": false,
    "mm": false,
    "targets": false,
    "qualified": false,
-   "max_fraction": null,
-   "max_angle": null,
-   "consistent": true,
+   "max_fraction": 0.3731920523996568,
+   "max_angle": 21.22315957619736,
+   "consistent": false,
    "repeatable": false,
-   "minimum": 0.20687445244929648,
-   "drift": 77.45937220045464,
-   "peak": 7.804493997920235,
-   "max_ratio": 7.262845555416237
+   "minimum": 0.1330490106319471,
+   "drift": 82.70925834637436,
+   "peak": 10.768163476216692,
+   "max_ratio": 8.563131846942515
   },
   {
    "center": "C08",
@@ -708,9 +704,11 @@
     {
      "x": 6,
      "h": 61,
-     "case": null,
-     "observed": false,
-     "smooth": false
+     "case": "C14",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.3818636294447497,
+     "degrees": 30.880626707520435
     },
     {
      "x": 6,
@@ -734,12 +732,8 @@
      "smooth": false
     }
    ],
-   "tested": 0,
+   "tested": 1,
    "missing": [
-    [
-     6,
-     61
-    ],
     [
      6,
      63
@@ -761,14 +755,14 @@
    "mm": false,
    "targets": false,
    "qualified": false,
-   "max_fraction": null,
-   "max_angle": null,
+   "max_fraction": 0.3818636294447497,
+   "max_angle": 30.880626707520435,
    "consistent": false,
    "repeatable": false,
    "minimum": 0.10357030910415829,
-   "drift": 51.82863163885392,
-   "peak": 6.811639699938907,
-   "max_ratio": 7.960563694248223
+   "drift": 82.70925834637436,
+   "peak": 8.430731920863382,
+   "max_ratio": 8.563131846942515
   },
   {
    "center": "C12",
@@ -839,6 +833,140 @@
    "drift": 4.254601575957098,
    "peak": 5.3843834650167555,
    "max_ratio": 1.5543974642071168
+  },
+  {
+   "center": "C13",
+   "x": 6,
+   "h": 59,
+   "neighbors": [
+    {
+     "x": 6,
+     "h": 58,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 6,
+     "h": 60,
+     "case": "C07",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.2717697438952569,
+     "degrees": 4.371284196125231
+    },
+    {
+     "x": 5,
+     "h": 59,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 7,
+     "h": 59,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    }
+   ],
+   "tested": 1,
+   "missing": [
+    [
+     6,
+     58
+    ],
+    [
+     5,
+     59
+    ],
+    [
+     7,
+     59
+    ]
+   ],
+   "complete": false,
+   "positive": false,
+   "usable": false,
+   "aligned": false,
+   "spatial": false,
+   "mm": false,
+   "targets": false,
+   "qualified": false,
+   "max_fraction": 0.2717697438952569,
+   "max_angle": 4.371284196125231,
+   "consistent": false,
+   "repeatable": false,
+   "minimum": 0.20687445244929648,
+   "drift": 81.83065639657987,
+   "peak": 10.768163476216692,
+   "max_ratio": 7.262845555416237
+  },
+  {
+   "center": "C14",
+   "x": 6,
+   "h": 61,
+   "neighbors": [
+    {
+     "x": 6,
+     "h": 60,
+     "case": "C07",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.5548740382712982,
+     "degrees": 21.22315957619736
+    },
+    {
+     "x": 6,
+     "h": 62,
+     "case": "C11",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.2763395904689867,
+     "degrees": 30.880626707520435
+    },
+    {
+     "x": 5,
+     "h": 61,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    },
+    {
+     "x": 7,
+     "h": 61,
+     "case": null,
+     "observed": false,
+     "smooth": false
+    }
+   ],
+   "tested": 2,
+   "missing": [
+    [
+     5,
+     61
+    ],
+    [
+     7,
+     61
+    ]
+   ],
+   "complete": false,
+   "positive": false,
+   "usable": false,
+   "aligned": false,
+   "spatial": false,
+   "mm": false,
+   "targets": false,
+   "qualified": false,
+   "max_fraction": 0.5548740382712982,
+   "max_angle": 30.880626707520435,
+   "consistent": false,
+   "repeatable": false,
+   "minimum": 0.10357030910415829,
+   "drift": 82.70925834637436,
+   "peak": 8.430731920863382,
+   "max_ratio": 8.563131846942515
   }
  ],
  "rank": []

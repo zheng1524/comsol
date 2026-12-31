@@ -1,0 +1,46 @@
+{
+ "case": "C13",
+ "source": "a6c3d9fd1ec577dcf4563dbadab1cd0c3d489e6ecaa4ed478a21a77d285fd4bb",
+ "sha": "245a823aecb9bdc355302c009d32dae845c12ed83e9e7e43d288c2b95fb45f5c",
+ "method": "3eb50987ea4cfc7b05a582faa994e3b7f706d565c7ff84419a120bc81a8f9003",
+ "cycles": [
+  {
+   "case": "C13",
+   "level": "L",
+   "cycle": 1,
+   "h": 59,
+   "period": 180,
+   "included": false,
+   "scored": true,
+   "body_X": 1.9245497675900003,
+   "body_Z": -0.10254365589390002,
+   "bend_peak": 0.4517525926864478,
+   "bend_peak_ms": 158,
+   "bend_end": 0.19423625922854398,
+   "bend_rms": 0.2598938505980767,
+   "rest_peak": 0.5003897556583341,
+   "load_peak": 1.65095811928,
+   "roll_peak": 0.459075633944,
+   "yaw_delta": 0.313762984138
+  },
+  {
+   "case": "C13",
+   "level": "L",
+   "cycle": 2,
+   "h": 59,
+   "period": 180,
+   "included": false,
+   "scored": true,
+   "body_X": 0.04096611552999985,
+   "body_Z": -0.28536663998,
+   "bend_peak": 0.5670212662191502,
+   "bend_peak_ms": 101,
+   "bend_end": 0.020823198563246957,
+   "bend_rms": 0.32663483255925396,
+   "rest_peak": 0.529160510992074,
+   "load_peak": 10.7681634762,
+   "roll_peak": 0.875830475755,
+   "yaw_delta": 1.176662638823
+  }
+ ]
+}
