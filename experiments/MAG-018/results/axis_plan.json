@@ -22,6 +22,29 @@
    ],
    "focus": null,
    "reason": "equal offsets fore/aft relative to the initial center of mass"
+  },
+  {
+   "level": "L",
+   "focus": null,
+   "reason": "paired front/rear probes, identical h and T",
+   "batch": [
+    [
+     "C03",
+     "A",
+     73,
+     32,
+     0,
+     180
+    ],
+    [
+     "C04",
+     "A",
+     73,
+     105,
+     0,
+     180
+    ]
+   ]
   }
  ],
  "current": {
@@ -30,18 +53,18 @@
   "reason": "paired front/rear probes, identical h and T",
   "batch": [
    [
-    "C03",
+    "C05",
     "A",
-    73,
-    32,
+    54,
+    6,
     0,
     180
    ],
    [
-    "C04",
+    "C06",
     "A",
-    73,
-    105,
+    54,
+    132,
     0,
     180
    ]
