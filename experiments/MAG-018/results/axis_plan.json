@@ -45,26 +45,49 @@
      180
     ]
    ]
+  },
+  {
+   "level": "L",
+   "focus": null,
+   "reason": "paired front/rear probes, identical h and T",
+   "batch": [
+    [
+     "C05",
+     "A",
+     54,
+     6,
+     0,
+     180
+    ],
+    [
+     "C06",
+     "A",
+     54,
+     132,
+     0,
+     180
+    ]
+   ]
   }
  ],
  "current": {
   "level": "L",
   "focus": null,
-  "reason": "paired front/rear probes, identical h and T",
+  "reason": "probe neighboring strength at fixed X or a new radius",
   "batch": [
    [
-    "C05",
+    "C07",
     "A",
-    54,
+    60,
     6,
     0,
     180
    ],
    [
-    "C06",
+    "C08",
     "A",
-    54,
-    132,
+    68,
+    105,
     0,
     180
    ]
