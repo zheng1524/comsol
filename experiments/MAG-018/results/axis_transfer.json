@@ -4,13 +4,19 @@
  "rank": 1,
  "x": false,
  "both": false,
- "reference_solved": false,
+ "reference_solved": true,
  "high_flags": [
-  "step_audit"
+  "impact",
+  "heading",
+  "yaw",
+  "world_body",
+  "swing",
+  "ratio",
+  "short"
  ],
  "high_forward": false,
  "high_full_mm": false,
- "high_drift": null,
+ "high_drift": 83.29050891104282,
  "high_stable": false,
  "low_cross": {
   "center": "C07",
@@ -76,5 +82,7 @@
  "exploratory": true,
  "high_aligned": false,
  "reason": "diagnostic only: usable center without robust neighborhood",
- "rule": "entire six-cycle high parent vs measured X/h cross"
+ "rule": "entire six-cycle high parent vs measured X/h cross",
+ "review": "fine_review/V01.json",
+ "lock_preserved": true
 }

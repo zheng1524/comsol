@@ -70,6 +70,30 @@ def loadlog(n):
     assert r['java_sha']==spec['java_sha'] and r['log_sha']==sha(w/'batch.log')
     raw=(w/'batch.log').read_bytes().decode('gb18030',errors='replace').splitlines()
     return w,spec,r,raw
+def validate_substeps(found,last):
+    """Independently test the accepted increment, retry counter and displayed
+    timestamp of every step. Repeated 5-digit printed times need not mean
+    repeated physical time. Allow only the exactly logged quarter cascade."""
+    if len(found)<2:return {}
+    steps=np.array([r['step'] for r in found])
+    tau=np.array([r['t_ms'] for r in found])
+    dt=np.array([r['dt_ms'] for r in found])
+    retries=np.diff([0]+[r['nlfail'] for r in found])
+    if not np.array_equal(steps,np.arange(1,len(found)+1)):return {}
+    if any(r['tfail'] for r in found) or not np.isfinite(tau).all():return {}
+    if not np.all((retries>=0)&(retries<=3)):return {}
+    # 1, 1/4, 1/16 and 1/64 ms all have exact decimal and binary representations.
+    if not np.array_equal(dt,4.**(-retries)):return {}
+    exact=np.cumsum(dt)
+    err=abs(tau-exact)
+    tolerance=0.5*10.**(np.floor(np.log10(exact))-4)
+    if not (np.all(np.diff(tau)>=0) and np.all(np.diff(exact)>0) and
+            np.all(err<=tolerance+1e-8) and exact[-2]<last<=exact[-1]<=last+1):return {}
+    return dict(method='quarter_cascade_counter_crosscheck',max_display_error_ms=err.max(),
+        exact_final_ms=exact[-1],rounded_rows=int((err>1.e-8).sum()),
+        repeated_printed_times=int((np.diff(tau)==0).sum()),strictly_increasing_reconstructed=True,
+        dt_counts_ms={str(t):int((dt==t).sum()) for t in np.unique(dt)})
+
 def recovery(raw,strict,last):
     # A successful run can have extra accepted BDF substeps at a nonlinear
     # retry. Record them separately; never describe it as a constant-step run.
@@ -92,10 +116,13 @@ def recovery(raw,strict,last):
     if len(found)!=ev['records'] or not found:return {}
     times=np.array([x['t_ms'] for x in found])
     dt=np.array([x['dt_ms'] for x in found])
-    if not (abs(times[-1]-last)<=1.01 and times[-1]>=last-.005 and np.all(np.diff(times)>0)
+    if not (abs(times[-1]-last)<=1.01 and times[-1]>=last-.005 and np.all(np.diff(times)>=0)
         and dt.min()>0 and dt.max()<=1.00001):return {}
     notes={}
-    if np.max(abs(np.diff(np.r_[0.,times])-dt))>=.011:
+    if np.any(np.diff(times)==0) or np.any(dt<.25):
+        notes=validate_substeps(found,last)
+        if not notes:return {}
+    elif np.max(abs(np.diff(np.r_[0.,times])-dt))>=.011:
         # At t >= 1 second, COMSOL's five significant digits of time are
         # printed in increments of 0.1 ms. Compare *each* timestamp to the
         # exact step sum, only for the unambiguous quarter-ms log format.

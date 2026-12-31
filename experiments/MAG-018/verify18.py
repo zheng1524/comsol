@@ -5,6 +5,17 @@ from bend18 import residual
 from PIL import Image
 import imageio_ffmpeg as ff
 def checks():
+    from observe18 import validate_substeps
+    def series():
+        # Distinct accepted steps can share one five-significant-digit label.
+        d=np.r_[np.ones(1000),.015625,.015625,.0625,.25,1.]
+        c=np.cumsum(d);nf=np.cumsum(-np.log(d)/np.log(4)).astype(int)
+        return [dict(step=i+1,t_ms=round(t,1),dt_ms=float(d[i]),tfail=0,nlfail=int(nf[i])) for i,t in enumerate(c)]
+    assert validate_substeps(series(),1001)
+    for key,value in [('step',1001),('t_ms',1000.1),('dt_ms',.0625),('nlfail',7),('tfail',1)]:
+        trial=series();trial[1001][key]=value
+        assert not validate_substeps(trial,1001)
+    assert not validate_substeps(series()[:-1],1001)
     # Pure rotation and translation of four landmarks must not be counted as bending.
     pts=np.vstack([np.zeros(3),np.eye(3)])
     R=np.eye(3);R[0,0]=R[2,2]=0;R[0,2]=-1;R[2,0]=1
@@ -80,6 +91,18 @@ def files():
                 assert z['hashes']==spec['hashes'] and z['geometry']['ok']
                 assert z['total']['rms_um']<=RULE['limits']['root_rms_um'] and z['total']['peak_um']<=RULE['limits']['root_peak_um']
         if not m.get('solved'):continue
+        if m.get('recovery',{}).get('method')=='quarter_cascade_counter_crosscheck' and m['level']=='H':
+            from observe18 import validate_substeps
+            r=read(OUT/'fine_review'/(n+'.json'))
+            f=OUT/'fine_review'/(n+'.csv')
+            assert r['steps_sha']==sha(f) and r['source']==m['timing']['log_sha'] and r['trajectory_sha']==m['trace_sha']
+            entries=[dict(step=int(e['step']),t_ms=float(e['printed_ms']),dt_ms=float(e['dt_ms']),
+                          tfail=int(e['tfail']),nlfail=int(e['nlfail'])) for e in rows(f)]
+            assert len(entries)==m['observed_steps'] and not m['strict_internal_steps']
+            proof=validate_substeps(entries,spec['end_ms'])
+            assert proof and all(m['recovery'][k]==v for k,v in proof.items())
+            assert all(nout==spec['end_ms']+1 for nout in r['counts'].values())
+            print('pass: retimed full reference',n,len(entries),proof['exact_final_ms'])
         f=OUT/'traces'/(n+'.csv')
         assert sha(f)==m['trace_sha']
         t=np.genfromtxt(f,delimiter=',',names=True)

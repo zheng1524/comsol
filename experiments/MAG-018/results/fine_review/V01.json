@@ -1,0 +1,60 @@
+{
+ "case": "V01",
+ "source": "73aaed42cab1dcfcbd3d09e8d396902e438fc03a1e0113e29baf20b681b657e8",
+ "counts": {
+  "MAG": 1441,
+  "NODE": 1441,
+  "DATA": 1441
+ },
+ "original_strict_check": "retiming",
+ "audit": {
+  "method": "quarter_cascade_counter_crosscheck",
+  "max_display_error_ms": 0.0500000000001819,
+  "exact_final_ms": 1440.90625,
+  "rounded_rows": 280,
+  "repeated_printed_times": 3,
+  "strictly_increasing_reconstructed": true,
+  "dt_counts_ms": {
+   "0.015625": 2,
+   "0.0625": 6,
+   "0.25": 14,
+   "1.0": 1437
+  },
+  "final_ms": 1440.9,
+  "count": 1459,
+  "min_step_ms": 0.015625,
+  "substeps": 22,
+  "times_ms": [
+   554.25,
+   1117.5,
+   1117.6999999999998,
+   1118.0,
+   1295.1999999999998,
+   1296.3,
+   1296.5,
+   1296.8,
+   1298.0,
+   1298.3,
+   1298.5,
+   1298.6,
+   1298.6,
+   1298.7,
+   1299.0,
+   1299.0,
+   1299.0,
+   1299.1,
+   1299.1999999999998,
+   1299.4,
+   1299.7,
+   1299.9
+  ],
+  "tfail": 0,
+  "nlfail": 32
+ },
+ "steps_sha": "bd0e4845c8c5ebedee50469f248eea1a69ac71804efee2b2248900048c42083f",
+ "trajectory_sha": "57386c2cd9e275fccca3d7fd2df9a03f71c456fe87f99aedb9f1093ef048046e",
+ "physics_fail": [
+  "impact"
+ ],
+ "use": "Retimed exploratory evidence only. Original input, solution, screening thresholds and design lock unchanged."
+}

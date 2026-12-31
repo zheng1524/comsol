@@ -198,6 +198,8 @@ def report(metrics,stage):
                  f"V01 六步中的最短步为 {v['min_world']:.4f} mm，最大偏航 {v['max_heading']:.2f}°，最大侧倾 {v['roll']:.2f}°。"
                  +('两级满足本轮前进工况筛选。' if g['both'] else '未同时满足本轮的全部前进筛选条件。')
                  +'仅复核中心，未做原网格邻点验证。[独立验证记录](results/axis_transfer.json)']
+            from fine_trace18 import reference
+            doc+=reference(metrics)
         else:doc+=['','V01 没有完整可信轨迹。原网格不能用于确认该工况。']
     if all(n in data and data[n]['solved'] for n in ('C01','C02')):
         from film18 import animate

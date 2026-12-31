@@ -21,6 +21,11 @@ def fmt(x,d=4):
     return f'{x:+.{d}f}'
 def main(stage):
     def obj(p):return read(OUT/p)
+    # Older live controllers may only recognize quarter-millisecond retries.
+    # Re-read closed logs only. This never starts a solver or changes a design.
+    if (BASE/'axis18.json').is_file():
+        from audit18_fine import refresh
+        refresh()
     legacy=history()
     from evidence18 import history_graph,screen_figure
     history_graph(legacy)
