@@ -151,6 +151,8 @@ def execute(item):
         W.point(n,root,rig,'H',8)
     else:raise ValueError(level)
 def control():
+    if (BASE/'axis18.json').exists() and read(BASE/'axis18.json').get('mode')=='centerline':
+        raise RuntimeError('Offset search superseded. Run axis18.py to resume on the centerline.')
     assert OPT['mode']=='working_height'
     assert not (OUT/'lock.json').exists() and not (OUT/'branch_A.json').exists()
     state=read(TRACK) if TRACK.exists() else dict(history=[],finished=False,

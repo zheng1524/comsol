@@ -45,7 +45,11 @@ def main(stage):
     if result:
         ct=[sum(q['solved'] and q['level']==s for q in result) for s in 'LH']
         doc+=['',f'已复核的原生输出包括 {ct[0]} 次短程与 {ct[1]} 次全程，另有 {len(result)-sum(ct)} 次没有完整可信输出。[逐案汇总](results/scores.csv) · [逐时刻数据](results/traces/) · [姿态与质量核对](results/metrics/)']
-    isheight=(BASE/'distance18.json').exists() and read(BASE/'distance18.json').get('mode')=='working_height'
+    isaxis=(BASE/'axis18.json').is_file() and read(BASE/'axis18.json')['mode']=='centerline'
+    if isaxis:
+        from axis_report18 import report as axis_report
+        doc+=axis_report(allrows,stage)
+    isheight=not isaxis and (BASE/'distance18.json').exists() and read(BASE/'distance18.json').get('mode')=='working_height'
     if isheight:
         from height_report18 import report_height
         doc+=report_height(allrows)
@@ -55,6 +59,8 @@ def main(stage):
           '','[逐周期高低精度对照](CHECKPOINT.md) · [偏置对照动画](animation/offset_pair.mp4) · [30 次几何检查](results/geometry_calibration.csv)']
         if isheight:
             doc+=['','以下为原形态分支的筛选记录。原有前进候选的验证和形态更新已暂停。当前首先检查任意方向的步长及其对空间偏差的敏感性。']
+        elif isaxis:
+            doc+=['','[此前侧偏试验的逐案结果](results/working_height.md)和[偏置对照](figures/13_height_neighbors.png)只作历史参考。W05 与 W06 在低电量中断后已被中线方案取代，未产生有效轨迹。']
         elif not lock:
             if (OUT/'refine_rank.json').exists() and not obj('refine_rank.json')['ordered']:
                 doc+=['','补测后仍没有合格且持续前进的初形，筛选在原预算内结束。双分支均未启动，也未验证端点。']
@@ -68,7 +74,7 @@ def main(stage):
                 doc+=['',f"{key} 在 {r['rig']['h']} mm、球心 Z {r['rig']['z']:+d} mm 下，机体 X / Z 为 {u['bx']:+.5f} / {u['bz']:+.5f} mm/周期，峰值 {r['peak']:.2f} 倍自重。两个周期的 X 分别为 {u['cycles'][0][2]:+.5f} 和 {u['cycles'][1][2]:+.5f} mm。"]
     retimed=[n for n,m in allrows.items() if m.get('solved') and m.get('recovery')]
     if retimed:doc+=['','**有内步缩短的完整输出**　'+ '、'.join(retimed)+'。对这些算例只按实际输出的 1 ms 时间戳计分，标注为探索性证据。涉及这些算例的微小增量需用相同内步再核实。']
-    if not isheight and stage!='final' and not (stage=='review' and (OUT/'refine_rank.json').exists() and not obj('refine_rank.json')['ordered']):
+    if not isaxis and not isheight and stage!='final' and not (stage=='review' and (OUT/'refine_rank.json').exists() and not obj('refine_rank.json')['ordered']):
         doc+=['','**阶段记录。** 双分支最终判断尚未完成。更新只纳入已经复核的输出。']
     doc+=['','## 已有证据能否支持扩大信赖域','',
       '从 017E 的同向尺度试验回读真实表面变化。表中三表面 RMS 是三块各自均方根位移平方平均后再开方。增量相对各自亲本 G0 或 H0。','',
@@ -115,9 +121,9 @@ def main(stage):
         sample=allrows[lock['base']]
         x=sample['score']
         doc+=['',f"初形短程的机体 X 和 Z 分别为 {x['bx']:+.5f} 与 {x['bz']:+.5f} mm/周期。横向净行程比 {x['effZ']:.1%}，有 {x['nZ']} / {x['periods']} 个周期与净横移同号。峰值为自重的 {sample['peak']:.2f} 倍。"]
-        if lock['transfer'].get('fallback') or sample['fail']:
-            doc+=['','该短程初形没有达到常规入选条件，作为补救性试验单独记录。']
-        if not lock['transfer']['both']:doc+=['','**跨网格迁移警告。** 共同起点的运动方向未完全通过配对。两条分支仅作探索，需看原网格端点。']
+        if lock['transfer'].get('fallback') or sample['fail'] or lock['transfer'].get('exploratory'):
+            doc+=['','共同初形或跨网格复核有未达项，两条路线作为探索试验单独记录。']
+        if not lock['transfer']['both']:doc+=['','**跨网格迁移警告。** 共同起点的全部条件未在两级计算中同时通过。两条分支仅作探索，需看原网格端点。']
         if (OUT/'gradient.json').exists():
             g=obj('gradient.json');cos=g['cos']
             doc+=['',f"机体两梯度的夹角 {g['angle']:.2f}°，余弦 {cos:+.4f}，去掉与另一梯度平行的部分后，保留的范数比例为 {np.sqrt(max(0,1-cos*cos)):.1%}。[数值与正反差分](results/gradient.json)"]

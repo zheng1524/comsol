@@ -1,0 +1,27 @@
+{
+ "history": [],
+ "current": {
+  "level": "L",
+  "batch": [
+   [
+    "C01",
+    "A",
+    65,
+    16,
+    0,
+    180
+   ],
+   [
+    "C02",
+    "A",
+    65,
+    120,
+    0,
+    180
+   ]
+  ],
+  "focus": null,
+  "reason": "equal offsets fore/aft relative to the initial center of mass"
+ },
+ "supersedes": "height_plan.json"
+}

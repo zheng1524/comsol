@@ -76,7 +76,7 @@ def animate(names,tag,title,field=False):
     specs=[read(INDEX/(n+'.json'))['spec'] for n in names]
     T=specs[0]['rig']['T'];end=specs[0]['end_ms']
     assert all(x['end_ms']==end and x['level']==specs[0]['level'] for x in specs)
-    dim='z' if field=='offset' else 'h'
+    dim={'offset':'z','axis':'x'}.get(field,'h')
     for x in specs:
         if field=='working':
             assert dict(x['rig'],h=0,z=0)==dict(specs[0]['rig'],h=0,z=0) and x['hashes']==specs[0]['hashes']
@@ -86,6 +86,7 @@ def animate(names,tag,title,field=False):
             assert x['rig']==specs[0]['rig'] and x['pose']==specs[0]['pose']
     keys=[f"球心距地 {s['rig']['h']} mm" for s in specs] if field else ['共同初形','A · 纵向目标','B · 横向目标']
     if field=='offset':keys=[f"球心 Z  {s['rig']['z']:+g} mm" for s in specs]
+    if field=='axis':keys=[f"球心 X  {s['rig']['x']:g} mm" for s in specs]
     if field=='working':keys=[f"h {s['rig']['h']}   Z {s['rig']['z']:+g} mm" for s in specs]
     colors=[BLUE,RED] if len(names)==2 else ([INK,BLUE,RED] if field else [INK,BLUE,TEAL])
     assert 2<=len(names)<=3

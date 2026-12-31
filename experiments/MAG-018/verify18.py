@@ -48,6 +48,24 @@ def files():
     active=sorted(p.stem for p in MET.glob('*.json'))
     solved=0
     lock=read(OUT/'lock.json') if (OUT/'lock.json').exists() else {}
+    if (BASE/'axis18.json').is_file():
+        from axis_eval18 import load_axis,by_place,cross,tag,A
+        data=load_axis(verify=True)
+        centerlines=[n for n in data if tag(n)]
+        assert len(centerlines)<=A['search_cap']
+        assert not set(A['old']['abandoned']) & set(active)
+        if lock:
+            assert lock['base'] in centerlines and lock['ref']=='V01'
+            assert lock['rig']==rec(lock['base'])['rig']==rec('V01')['rig']
+            v=data[lock['base']]
+            g=cross(by_place(data),(v['x'],v['h']))
+            assert g['complete'] and v['physical'] and lock['rig']['z']==0
+            assert g['neighbors']==lock['transfer']['low_cross']['neighbors']
+        new=[read(INDEX/(n+'.json'))['spec'] for n in active if n not in read(OUT/'pause_0935.json')['completed']]
+        assert all(a['rig']['z']==0 and a['rig']['T']==A['T'] and a['root']==A['root'] for a in new)
+        assert sum(a['level']=='H' for a in new)<=A['high_cap']
+        assert sum(a['level']=='L' and not tag(a['name']) for a in new)<=A['branch_cap']
+        print('pass: centerline source, paired parent, launch allocation and saved pause')
     for n in active:
         m=rec(n);native=read(INDEX/(n+'.json'));spec=native['spec']
         assert m['timing']['java_sha']==native['java_sha'] and m['rig']==spec['rig']

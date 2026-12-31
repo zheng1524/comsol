@@ -1,0 +1,105 @@
+{
+  "study": "MAG-018",
+  "mode": "centerline",
+  "baseline": "fc98439baad4df81d34aa8e1d1b30bff80708112",
+  "coordinates": "COMSOL (X, -h, Z) mm. Sweep only X and h. Z=0 at all new sources.",
+  "root": "A",
+  "T": 180,
+  "initial": [
+    [
+      "C01",
+      "A",
+      65,
+      16,
+      0,
+      180
+    ],
+    [
+      "C02",
+      "A",
+      65,
+      120,
+      0,
+      180
+    ]
+  ],
+  "old": {
+    "low": 26,
+    "interrupted": 2,
+    "high": 2,
+    "abandoned": [
+      "W05",
+      "W06"
+    ]
+  },
+  "search_cap": 20,
+  "branch_cap": 28,
+  "high_cap": 3,
+  "drift_deg": 15,
+  "net_mm": 1,
+  "spacing_mm": 1,
+  "neighbor_rel": 0.2,
+  "neighbor_deg": 15,
+  "phase": "P",
+  "bounds": {
+    "x": [
+      -10,
+      146
+    ],
+    "h": [
+      45,
+      95
+    ]
+  },
+  "seeds": [
+    [
+      32,
+      73
+    ],
+    [
+      105,
+      73
+    ],
+    [
+      6,
+      54
+    ],
+    [
+      132,
+      54
+    ],
+    [
+      48,
+      80
+    ],
+    [
+      89,
+      80
+    ],
+    [
+      -2,
+      47
+    ],
+    [
+      139,
+      47
+    ],
+    [
+      24,
+      68
+    ],
+    [
+      113,
+      68
+    ],
+    [
+      65,
+      79
+    ],
+    [
+      97,
+      77
+    ]
+  ],
+  "extra": "48 low starts including interruptions for field search, then 10 low perturbations, 8 first trials and up to 10 low follow-ups. High starts reserved for parent and two endpoints. No side-offset continuation."
+}

@@ -29,7 +29,14 @@ def point(n,src,rig,level='L',cores=4):
         if not (JOB/n/'reserved.json').exists():
             with HOLD:
                 launched=[p for p in INDEX.glob('*.json') if (JOB/p.stem/'reserved.json').exists()]
-                if sum(read(p)['spec']['level']==level for p in launched)>=LIM['low' if level=='L' else 'high']:
+                charged=sum(read(p)['spec']['level']==level for p in launched)
+                if level=='L':charged+=LIM.get('interrupted',0)
+                if LIM.get('centerline'):
+                    assert rig['z']==0 and rig['T']==read(BASE/'axis18.json')['T']
+                    if level=='L' and src not in ('A','F'):
+                        branch=sum(read(PLAN/p.name)['role'] in ('derivative','control','joint') for p in launched)
+                        if branch>=LIM['shape_low']:raise RuntimeError('Shape budget exhausted')
+                if charged>=LIM['low' if level=='L' else 'high']:
                     raise RuntimeError('Campaign cap reached for '+level)
                 if src in ('A','F'):
                     root=src;pose,a=historic(root)
@@ -323,6 +330,12 @@ def compare(opt,p,m):
         consistent=s['n_positive']==s['periods'],gain=delta[k]>tol,reduce=suppressed>tol or (residual<.003 and suppressed>=-tol),
         real_gain=delta[2+k]>-tol,avoid_reverse=y[0]>=-.003 and y[2]>=-.005,trust=eta>=.10,
         lateral=(k==0 or (y[1]>0 and s['nZ']==s['periods'] and y[3]>0)))
+    if opt.get('budgets',{}).get('centerline'):
+        # If only a reverse baseline was found, allow gradual recovery toward
+        # +X. Never increase backward displacement or call it forward motion.
+        tests['avoid_reverse']=y[0]>=min(-.003,base[0]) and y[2]>=min(-.005,base[2])
+        if k==0 and base[0]>0:
+            tests['forward_cycles']=all(c[0]>0 and c[2]>0 for c in s['cycles'])
     out.update(actual=actual,delta=delta,observed=y,rho=eta,suppression=suppressed,eligible=all(tests.values()),
         reason=[f for f,flag in tests.items() if not flag])
     return out
@@ -372,6 +385,8 @@ def advance(o,state,ps):
     # and four first-round candidates per branch, staying inside the global cap.
     fields=sum(read(f)['role']=='field' for f in PLAN.glob('*.json'))
     max_rounds=min(LIM['attempts_per_branch'],1+(LIM['low']-fields-10-8)//2)
+    if LIM.get('centerline'):
+        max_rounds=min(LIM['attempts_per_branch'],1+(LIM['shape_low']-10-8)//2)
     state['max_rounds']=max_rounds
     state['done']=len(state['accepted'])>=LIM['target_updates'] or j>=max_rounds or not ps
     put(OUT/('branch_'+state['branch']+'.json'),state)
@@ -421,12 +436,16 @@ def deliver(stage):
             with (TMP/'delivery.log').open('ab') as f:
                 f.write(('\n'+stamp()+' '+stage+' '+str(run.returncode)+'\n').encode()+run.stdout+run.stderr)
             if run.returncode:
-                print('delivery warning',task[0],stage,flush=True);break
+                print('delivery warning',task[0],stage,flush=True);return False
         except Exception as e:
             print('delivery error',stage,type(e).__name__,flush=True)
-            break
+            return False
+    return True
 def run():
     assert __debug__ and os.name=='nt'
+    if (BASE/'axis18.json').exists() and read(BASE/'axis18.json').get('mode')=='centerline':
+        from axis18 import run as run_axis
+        return run_axis()
     if (BASE/'distance18.json').exists() and read(BASE/'distance18.json').get('mode')=='working_height':
         from height18 import run_height
         return run_height()

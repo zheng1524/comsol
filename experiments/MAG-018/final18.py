@@ -94,7 +94,14 @@ def assessment(ms,names,sign,accepted):
         shrinks(p['bx'],b['bx']) and b['bx']>=-.003 and b['X']>=-.005 and b['nZ']==b['periods'],
         separation=diff>=25. and dw>=25.,amplitude=min(a['net'],b['net'])>=.015,
         direction=a['mode']=='forward' and b['mode']=='lateral')
+    # Keep the launch and all six H cycles visible even when only the last
+    # four are scored for selectivity. The 1 mm goal is an independent test.
+    from axis_eval18 import row
+    complete=[row(q) for q in m]
+    summary=[dict(name=v['name'],world_steps=v['world'],min_world=v['min_world'],full_heading=v['max_heading'],
+                  yaw_delta=v['yaw_change'],roll=v['roll'],all_mm=v['millimeter'],physical=v['physical']) for v in complete]
     return dict(cases=names,tests=tests,all=all(tests.values()),body=diff,world=dw,
+        all_cycles=summary,endpoints_mm=all(v['millimeter'] for v in complete[1:]),
         split=all(v for k,v in tests.items() if k!='direction'),retimed=any(bool(q['recovery']) for q in m),
         deltas=[dict(bx=s['bx']-p['bx'],bz=s['bz']-p['bz'],X=s['X']-p['X'],Z=s['Z']-p['Z']) for s in [a,b]])
 
@@ -160,6 +167,12 @@ def conclude(lock,ms,stage):
             doc.append(f"| {b} · {n} | {d['bx']:+.5f} | {d['bz']:+.5f} | {d['X']:+.5f} | {d['Z']:+.5f} | {s['body_angle']:.2f}° | {s['heading_max']:.2f}° | {s['mode']} |")
         doc+=['','变化相对同级初形，单位为 mm/周期。未通过项为 '+('、'.join([k for k,v in check['tests'].items() if not v]) or '无')+'。','',
               f'![轨迹与偏航](figures/08_motion_{tag}.png)']
+        doc+=['','从起步算起的各周期平面净步长如下。方向分离和每周期 1 mm 分开判定。','',
+              '| 试件 | 逐周期净步长 mm | 偏航峰值 ° | 最大侧倾 ° | 每步均 ≥1 mm |',
+              '|---|---|---:|---:|---|']
+        for v in check['all_cycles']:
+            series=' / '.join(f'{r:.4f}' for r in v['world_steps'])
+            doc.append(f"| {v['name']} | {series} | {v['full_heading']:.2f} | {v['roll']:.2f} | "+('是' if v['all_mm'] else '否')+' |')
         stem='comparison_'+tag
         try:
             animate(names,stem,label0+'    /    '+('共同初形与两条接受路线' if ok else '共同初形与试算候选，含未接受结果'))
