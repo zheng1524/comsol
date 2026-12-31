@@ -1,0 +1,81 @@
+{
+ "L": {
+  "cases": [
+   "C07",
+   "A01d",
+   "B03"
+  ],
+  "tests": {
+   "accepted": true,
+   "physical": true,
+   "heading": true,
+   "forward": true,
+   "side": true,
+   "separation": false,
+   "amplitude": true,
+   "direction": false
+  },
+  "all": false,
+  "body": 26.108072175784287,
+  "world": 24.92635750852085,
+  "all_cycles": [
+   {
+    "name": "C07",
+    "world_steps": [
+     1.5024971975005406,
+     0.20687445244929648
+    ],
+    "min_world": 0.20687445244929648,
+    "full_heading": 1.3974808822313143,
+    "yaw_delta": 1.1465638157239981,
+    "roll": 0.8851825031946395,
+    "all_mm": false,
+    "physical": true
+   },
+   {
+    "name": "A01d",
+    "world_steps": [
+     1.5622079510758107,
+     0.06100392794356194
+    ],
+    "min_world": 0.06100392794356194,
+    "full_heading": 0.13531069025546838,
+    "yaw_delta": 0.13280377312964176,
+    "roll": 0.48750053793897513,
+    "all_mm": false,
+    "physical": true
+   },
+   {
+    "name": "B03",
+    "world_steps": [
+     1.494043555062277,
+     0.6386823098992461
+    ],
+    "min_world": 0.6386823098992461,
+    "full_heading": 3.0171737655197925,
+    "yaw_delta": 2.4272081383908635,
+    "roll": 2.805066104605921,
+    "all_mm": false,
+    "physical": true
+   }
+  ],
+  "endpoints_mm": false,
+  "split": false,
+  "retimed": false,
+  "deltas": [
+   {
+    "bx": 0.035037036486316175,
+    "bz": 0.1236647320635981,
+    "X": 0.03250633983147111,
+    "Z": 0.11702523877058842
+   },
+   {
+    "bx": -0.08554570999281141,
+    "bz": -0.21417900730590944,
+    "X": -0.07564603523707092,
+    "Z": -0.2092691265461513
+   }
+  ]
+ },
+ "H": null
+}

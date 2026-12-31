@@ -1,0 +1,12 @@
+{
+ "A": {
+  "name": "A01d",
+  "accepted": true,
+  "high": "HA"
+ },
+ "B": {
+  "name": "B03",
+  "accepted": true,
+  "high": "HB"
+ }
+}
