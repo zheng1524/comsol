@@ -1,0 +1,38 @@
+{
+ "parent": "W1",
+ "primary": {
+  "name": "W1",
+  "root": "B03",
+  "h": 68,
+  "x": 50,
+  "T": 150,
+  "role": "longer_parent",
+  "level": "L",
+  "cycles": 4
+ },
+ "low_merit": {
+  "name": "W1",
+  "unpenalized": 10.209452303538752,
+  "penalty": 0.12489640810971427,
+  "rank": 10.084555895429038,
+  "peak": 17.9284357096,
+  "yaw": 0.1993971829926,
+  "roll": 0.521897919888,
+  "late": 11.722189634800003,
+  "min_x": 2.096219858400005
+ },
+ "reference": "H0",
+ "reference_merit": {
+  "name": "H0",
+  "unpenalized": 5.388623449803334,
+  "penalty": 0.106799908448,
+  "rank": 5.281823541355334,
+  "peak": 16.3449919892,
+  "yaw": 0.92722018127283,
+  "roll": 2.16527045903,
+  "late": 6.061714584675002,
+  "min_x": 2.508442623200011
+ },
+ "exploratory": true,
+ "method": "same locked design; mild deviations unpenalized"
+}
