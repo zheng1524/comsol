@@ -16,7 +16,7 @@ gp=(1+(2*gc-1)/np.sqrt(3))/2
 N=np.where(gc[None],gp[:,None,:],1-gp[:,None,:]).prod(2)
 OFS=np.array([0.,1.2,0.])
 def placement(h,x=50,z=0,T=150,boot='P'):
-    assert T in (120,150,180) and boot in ('P','R') and h>=45.
+    assert T in (120,150,180,210,240) and boot in ('P','R') and h>=45.
     return dict(h=h,x=x,z=z,T=T,boot=boot,Br=1.22,radius=25.,rotation='CW +Z view')
 def init(n='A'):
     p,a=historic(n)

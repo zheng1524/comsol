@@ -1,0 +1,138 @@
+{
+  "study": "MAG-018",
+  "goal": "Stable working height with >=1 mm of signed-vector net travel per driven cycle in any direction. Pause morphology selection and optimization.",
+  "base_started": {
+    "L": 22,
+    "H": 2
+  },
+  "total_cap": {
+    "L": 48,
+    "H": 5
+  },
+  "height_delta_mm": 1,
+  "threshold_mm": 1,
+  "spatial_fraction": 0.2,
+  "max_cycle_ratio": 1.25,
+  "max_angle_deg": 15,
+  "initial": [
+    [
+      "W01",
+      "A",
+      81,
+      58,
+      12,
+      180
+    ],
+    [
+      "W02",
+      "A",
+      81,
+      58,
+      18,
+      180
+    ]
+  ],
+  "note": "First hold placement x, z, T and design of L15, reduce height by 3 mm. At the same 81 mm compare 18 vs 12 mm lateral offset. Keep original peak, tilt and floor tests. Check every driven cycle including startup and distinguish sideways and turning. Charge all old and new launches.",
+  "mode": "working_height",
+  "angle_limit_yaw": 15,
+  "net_yaw_limit": 10,
+  "max_world_body_angle": 12,
+  "frequencies_ms": [
+    180,
+    210,
+    240
+  ],
+  "range": [
+    75,
+    88
+  ],
+  "max_low_new": 26,
+  "max_high_new": 3,
+  "screen_design": "Prefer same root, x, z, T. Only h changes within a neighborhood; each must independently pass two full driven cycles. Check H for all six starting at launch. Never count a failed impulse or a change in Z as a stable h neighbor.",
+  "backups": [
+    [
+      "A",
+      58,
+      15,
+      180,
+      80
+    ],
+    [
+      "A",
+      58,
+      12,
+      210,
+      83
+    ],
+    [
+      "A",
+      58,
+      15,
+      210,
+      83
+    ],
+    [
+      "F",
+      63,
+      -14,
+      180,
+      82
+    ],
+    [
+      "A",
+      58,
+      12,
+      240,
+      85
+    ],
+    [
+      "A",
+      58,
+      18,
+      210,
+      84
+    ],
+    [
+      "A",
+      64,
+      14,
+      180,
+      82
+    ],
+    [
+      "F",
+      63,
+      -14,
+      210,
+      84
+    ],
+    [
+      "A",
+      54,
+      10,
+      210,
+      81
+    ],
+    [
+      "A",
+      58,
+      18,
+      240,
+      85
+    ],
+    [
+      "A",
+      64,
+      14,
+      240,
+      84
+    ],
+    [
+      "A",
+      58,
+      10,
+      180,
+      78
+    ]
+  ]
+}

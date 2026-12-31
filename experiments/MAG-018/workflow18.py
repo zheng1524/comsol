@@ -427,6 +427,9 @@ def deliver(stage):
             break
 def run():
     assert __debug__ and os.name=='nt'
+    if (BASE/'distance18.json').exists() and read(BASE/'distance18.json').get('mode')=='working_height':
+        from height18 import run_height
+        return run_height()
     import msvcrt
     with (TMP/'controller.lock').open('a+b') as f:
         f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)

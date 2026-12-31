@@ -1,0 +1,15 @@
+{
+ "name": "L21",
+ "root": "A",
+ "role": "field",
+ "rig": {
+  "h": 81,
+  "x": 50,
+  "z": 3,
+  "T": 120,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ }
+}

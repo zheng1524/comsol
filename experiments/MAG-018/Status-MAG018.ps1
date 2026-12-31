@@ -9,7 +9,7 @@ $ctrl=Read-Mag018Record 'local/controller.json'
 $state=Read-Mag018Record 'local/state.json'
 $supervisor=$null
 if($ctrl){$supervisor=Get-CimInstance Win32_Process -Filter "ProcessId = $($ctrl.pid)" -ErrorAction SilentlyContinue}
-$running=$supervisor -and $supervisor.CommandLine -match 'workflow18\.py'
+$running=$supervisor -and $supervisor.CommandLine -match '(workflow18|height18)\.py'
 [pscustomobject]@{controller=$running;process=$ctrl.pid;stage=$state.text;lastTransition=$state.time;branch=(git branch --show-current)} | Format-List
 $cases=@(Get-ChildItem -LiteralPath 'results/native' -Filter '*.json' | ForEach-Object {
     $case=$_.BaseName

@@ -1,0 +1,22 @@
+{
+ "guide": 6.645307008248705,
+ "inputs": [
+  [
+   "L20",
+   "A",
+   80,
+   50,
+   -3,
+   120
+  ],
+  [
+   "L21",
+   "A",
+   81,
+   50,
+   3,
+   120
+  ]
+ ],
+ "reason": "No strong candidate with conservative peak headroom."
+}
