@@ -1,0 +1,49 @@
+{
+ "history": [
+  {
+   "level": "L",
+   "reason": "same A as L15, nearer, two offsets",
+   "batch": [
+    [
+     "W01",
+     "A",
+     81,
+     58,
+     12,
+     180
+    ],
+    [
+     "W02",
+     "A",
+     81,
+     58,
+     18,
+     180
+    ]
+   ]
+  }
+ ],
+ "finished": false,
+ "current": {
+  "level": "L",
+  "reason": "first paired height bracket",
+  "batch": [
+   [
+    "W03",
+    "A",
+    80,
+    58,
+    18,
+    180
+   ],
+   [
+    "W04",
+    "A",
+    82,
+    58,
+    18,
+    180
+   ]
+  ]
+ }
+}

@@ -1,10 +1,12 @@
 {
  "L": {
-  "solved": 22,
+  "solved": 24,
   "min_1mm": [
    "L01",
    "L03",
-   "L04"
+   "L04",
+   "W01",
+   "W02"
   ],
   "candidates": [],
   "neighborhoods": []
