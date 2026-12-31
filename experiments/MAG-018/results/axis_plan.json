@@ -114,26 +114,52 @@
      180
     ]
    ]
+  },
+  {
+   "level": "L",
+   "focus": null,
+   "reason": "probe neighboring strength at fixed X or a new radius",
+   "batch": [
+    [
+     "C11",
+     "A",
+     62,
+     6,
+     0,
+     180
+    ],
+    [
+     "C12",
+     "A",
+     82,
+     48,
+     0,
+     180
+    ]
+   ]
   }
  ],
  "current": {
   "level": "L",
-  "focus": null,
-  "reason": "probe neighboring strength at fixed X or a new radius",
+  "focus": [
+   6,
+   60
+  ],
+  "reason": "measure best remaining center at both offsets of h and X",
   "batch": [
    [
-    "C11",
+    "C13",
     "A",
-    62,
+    59,
     6,
     0,
     180
    ],
    [
-    "C12",
+    "C14",
     "A",
-    82,
-    48,
+    61,
+    6,
     0,
     180
    ]
