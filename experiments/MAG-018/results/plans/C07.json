@@ -1,0 +1,15 @@
+{
+ "name": "C07",
+ "root": "A",
+ "role": "field",
+ "rig": {
+  "h": 60,
+  "x": 6,
+  "z": 0,
+  "T": 180,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ }
+}
