@@ -1,0 +1,80 @@
+{
+ "low": "C07",
+ "high": "V01",
+ "rank": 1,
+ "x": false,
+ "both": false,
+ "reference_solved": false,
+ "high_flags": [
+  "step_audit"
+ ],
+ "high_forward": false,
+ "high_full_mm": false,
+ "high_drift": null,
+ "high_stable": false,
+ "low_cross": {
+  "center": "C07",
+  "x": 6,
+  "h": 60,
+  "neighbors": [
+   {
+    "x": 6,
+    "h": 59,
+    "case": "C13",
+    "observed": true,
+    "smooth": false,
+    "fraction": 0.3731920523996568,
+    "degrees": 4.371284196125231
+   },
+   {
+    "x": 6,
+    "h": 61,
+    "case": "C14",
+    "observed": true,
+    "smooth": false,
+    "fraction": 0.35686108624477686,
+    "degrees": 21.22315957619736
+   },
+   {
+    "x": 5,
+    "h": 60,
+    "case": "C15",
+    "observed": true,
+    "smooth": false,
+    "fraction": 0.3294848415641072,
+    "degrees": 1.1627943911676653
+   },
+   {
+    "x": 7,
+    "h": 60,
+    "case": "C16",
+    "observed": true,
+    "smooth": false,
+    "fraction": 0.2664191782628038,
+    "degrees": 8.63015441793874
+   }
+  ],
+  "tested": 4,
+  "missing": [],
+  "complete": true,
+  "positive": false,
+  "usable": false,
+  "aligned": false,
+  "spatial": false,
+  "mm": false,
+  "targets": false,
+  "qualified": false,
+  "max_fraction": 0.3731920523996568,
+  "max_angle": 21.22315957619736,
+  "consistent": false,
+  "repeatable": false,
+  "minimum": 0.1330490106319471,
+  "drift": 86.08952661839338,
+  "peak": 10.768163476216692,
+  "max_ratio": 9.619125492838336
+ },
+ "exploratory": true,
+ "high_aligned": false,
+ "reason": "diagnostic only: usable center without robust neighborhood",
+ "rule": "entire six-cycle high parent vs measured X/h cross"
+}

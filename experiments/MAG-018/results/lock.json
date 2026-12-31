@@ -1,0 +1,218 @@
+{
+ "base": "C07",
+ "ref": "V01",
+ "root": "A",
+ "rig": {
+  "h": 60,
+  "x": 6,
+  "z": 0,
+  "T": 180,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CW +Z view"
+ },
+ "sign": -1,
+ "transfer": {
+  "low": "C07",
+  "high": "V01",
+  "rank": 1,
+  "x": false,
+  "both": false,
+  "reference_solved": false,
+  "high_flags": [
+   "step_audit"
+  ],
+  "high_forward": false,
+  "high_full_mm": false,
+  "high_drift": null,
+  "high_stable": false,
+  "low_cross": {
+   "center": "C07",
+   "x": 6,
+   "h": 60,
+   "neighbors": [
+    {
+     "x": 6,
+     "h": 59,
+     "case": "C13",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.3731920523996568,
+     "degrees": 4.371284196125231
+    },
+    {
+     "x": 6,
+     "h": 61,
+     "case": "C14",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.35686108624477686,
+     "degrees": 21.22315957619736
+    },
+    {
+     "x": 5,
+     "h": 60,
+     "case": "C15",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.3294848415641072,
+     "degrees": 1.1627943911676653
+    },
+    {
+     "x": 7,
+     "h": 60,
+     "case": "C16",
+     "observed": true,
+     "smooth": false,
+     "fraction": 0.2664191782628038,
+     "degrees": 8.63015441793874
+    }
+   ],
+   "tested": 4,
+   "missing": [],
+   "complete": true,
+   "positive": false,
+   "usable": false,
+   "aligned": false,
+   "spatial": false,
+   "mm": false,
+   "targets": false,
+   "qualified": false,
+   "max_fraction": 0.3731920523996568,
+   "max_angle": 21.22315957619736,
+   "consistent": false,
+   "repeatable": false,
+   "minimum": 0.1330490106319471,
+   "drift": 86.08952661839338,
+   "peak": 10.768163476216692,
+   "max_ratio": 9.619125492838336
+  },
+  "exploratory": true,
+  "high_aligned": false,
+  "reason": "diagnostic only: usable center without robust neighborhood",
+  "rule": "entire six-cycle high parent vs measured X/h cross"
+ },
+ "decision": "2026-12-31T14:22:46+08:00",
+ "paired": [
+  {
+   "low": "C07",
+   "high": "V01",
+   "rank": 1,
+   "x": false,
+   "both": false,
+   "reference_solved": false,
+   "high_flags": [
+    "step_audit"
+   ],
+   "high_forward": false,
+   "high_full_mm": false,
+   "high_drift": null,
+   "high_stable": false,
+   "low_cross": {
+    "center": "C07",
+    "x": 6,
+    "h": 60,
+    "neighbors": [
+     {
+      "x": 6,
+      "h": 59,
+      "case": "C13",
+      "observed": true,
+      "smooth": false,
+      "fraction": 0.3731920523996568,
+      "degrees": 4.371284196125231
+     },
+     {
+      "x": 6,
+      "h": 61,
+      "case": "C14",
+      "observed": true,
+      "smooth": false,
+      "fraction": 0.35686108624477686,
+      "degrees": 21.22315957619736
+     },
+     {
+      "x": 5,
+      "h": 60,
+      "case": "C15",
+      "observed": true,
+      "smooth": false,
+      "fraction": 0.3294848415641072,
+      "degrees": 1.1627943911676653
+     },
+     {
+      "x": 7,
+      "h": 60,
+      "case": "C16",
+      "observed": true,
+      "smooth": false,
+      "fraction": 0.2664191782628038,
+      "degrees": 8.63015441793874
+     }
+    ],
+    "tested": 4,
+    "missing": [],
+    "complete": true,
+    "positive": false,
+    "usable": false,
+    "aligned": false,
+    "spatial": false,
+    "mm": false,
+    "targets": false,
+    "qualified": false,
+    "max_fraction": 0.3731920523996568,
+    "max_angle": 21.22315957619736,
+    "consistent": false,
+    "repeatable": false,
+    "minimum": 0.1330490106319471,
+    "drift": 86.08952661839338,
+    "peak": 10.768163476216692,
+    "max_ratio": 9.619125492838336
+   },
+   "exploratory": true,
+   "high_aligned": false,
+   "reason": "diagnostic only: usable center without robust neighborhood",
+   "rule": "entire six-cycle high parent vs measured X/h cross"
+  }
+ ],
+ "source": [
+  "1f79224d6028c115b0b4d2229e3870fddc5a25565bba666f858c018deec0820a",
+  "7d41f82323f97eda34299b9cd8f07d6f3d4d74358ebd876953dbe28fbeea1e1f",
+  "8a3e6232cfcb7e6e577b98af89a296ebbe9f97f94a0acdd2f81a460f66e02d6e"
+ ],
+ "pose": {
+  "Q": [
+   [
+    30.73200073024139,
+    5.715119798246395,
+    1.650186581668368
+   ],
+   [
+    46.906026274485555,
+    9.203127739870027,
+    -0.8747004327906036
+   ]
+  ],
+  "angles": [
+   44.19795631765649,
+   -152.41499105482006,
+   6.201260863076328
+  ]
+ },
+ "mu": 0.52,
+ "budgets": {
+  "low": 76,
+  "high": 5,
+  "parallel": 2,
+  "attempts_per_branch": 6,
+  "target_updates": 3,
+  "radius_um": 12,
+  "root_rms_um": 55,
+  "root_peak_um": 360,
+  "interrupted": 2,
+  "shape_low": 28,
+  "centerline": true
+ },
+ "score": "mean signed stride in PCB frame"
+}
