@@ -1,15 +1,39 @@
 {
  "L": {
-  "solved": 24,
+  "solved": 26,
   "min_1mm": [
    "L01",
    "L03",
    "L04",
    "W01",
-   "W02"
+   "W02",
+   "W03",
+   "W04"
   ],
   "candidates": [],
-  "neighborhoods": []
+  "neighborhoods": [
+   {
+    "root": "A",
+    "x": 58,
+    "z": 18,
+    "T": 180,
+    "center": 81,
+    "names": [
+     "W03",
+     "W02",
+     "W04"
+    ],
+    "observed": true,
+    "all_mm": true,
+    "spatial": true,
+    "qualified": false,
+    "minimum": 1.6419354981697092,
+    "max_fraction": 0.10648756821184269,
+    "max_angle": 1.697669112201595,
+    "targets": true,
+    "physical": true
+   }
+  ]
  },
  "H": {
   "solved": 2,

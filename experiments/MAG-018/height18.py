@@ -96,7 +96,9 @@ def next_action(data):
     low=index(data,'L');high=index(data,'H')
     count=sum(n.startswith('W') for n in data)
     nh=sum(n.startswith('V') for n in data)
-    free=OPT['max_low_new']-count;slots=OPT['max_high_new']-nh
+    paused=OUT/'pause_0935.json'
+    interrupted=read(paused)['interrupted_launches'] if paused.is_file() else 0
+    free=OPT['max_low_new']-count-interrupted;slots=OPT['max_high_new']-nh
     candidates=vertical(low)
     checked=vertical(high)
     if checked:return 'end',[],'six-cycle height window verified'

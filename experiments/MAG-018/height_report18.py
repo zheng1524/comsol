@@ -178,3 +178,4 @@ def measured_brackets(ds):
         for u,v in zip(h,yaw):b.annotate(f'{v:.2f}°',(u,v),xytext=(0,9),ha='center',textcoords='offset points',fontsize=9.2,c=c,weight='bold')
     foot(f,'浅色带显示 80–82 mm 试验范围。柱顶标注同一工况较短的一步。空白高度没有这组数据。','固定工装   ·   未改形')
     export(f,stem);saved()
+    return header
