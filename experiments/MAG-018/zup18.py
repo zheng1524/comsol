@@ -18,7 +18,12 @@ def audit(n):
     lock=read(OUT/'lock.json')
     assert spec['pose']==init['pose'] and spec['rig']==init['rig']==lock['rig']
     assert spec['root']==init['root']=='A'
-    assert (spec['level']=='H')==(n=='V01')
+    assert (spec['level']=='H')==(n in ('V01','HA','HB'))
+    if n in ('HA','HB'):
+        pair=read(OUT/'endpoints.json')[n[1]]
+        assert pair['accepted'] and pair['high']==n
+        parent=read(OUT/'native'/(pair['name']+'.json'))['spec']
+        assert spec['hashes']==parent['hashes'] and spec['rig']==parent['rig']
     assert (spec['rig']['x'],spec['rig']['z'],spec['rig']['h'],spec['rig']['T'],spec['rig']['boot'])==(6,0,60,T,'P')
     if n=='V01':assert spec['hashes']==init['hashes']
     np.testing.assert_array_equal(t['ms'],np.arange(spec['end_ms']+1))

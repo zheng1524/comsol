@@ -48,6 +48,8 @@ def main(stage):
       '[磁场、原网格和信赖域复核](CHECKPOINT.md) · [历史成果三幅图](FIGURES.md) · [方法及复算](RUN.md) · [方案](protocol.json) · [原生输入清单](results/native/)','',
       '## 已完成的工作','',
       '本轮新实验只用 COMSOL 6.1。低精度 L 为 16 × 6 × 5 网格、两周期预加载和两周期驱动。高精度 H 为 32 × 6 × 8 网格、两周期预加载和六周期驱动。名义内步与输出间隔均为 1 ms。旧显式仿真器只涉及历史材料与图示。']
+    if (BASE/'ZUP_FINAL.md').is_file() and all(n in allrows and allrows[n]['solved'] for n in ('V01','HA','HB')):
+        doc[2:2]=['[六周期高精度验证与同步动画](ZUP_FINAL.md)　A 减小了偏航但连续五步回退。B 每步净位移均超过 1 mm，同时右转 75.57°，未实现稳定横行。下文原网格的方向夹角按第 3 至 6 步计算。','']
     if result:
         ct=[sum(q['solved'] and q['level']==s for q in result) for s in 'LH']
         doc+=['',f'已复核的原生输出包括 {ct[0]} 次短程与 {ct[1]} 次全程，另有 {len(result)-sum(ct)} 次没有完整可信输出。[逐案汇总](results/scores.csv) · [逐时刻数据](results/traces/) · [姿态与质量核对](results/metrics/)']

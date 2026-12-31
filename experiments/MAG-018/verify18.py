@@ -131,12 +131,44 @@ def files():
         q=read(a);movie=a.with_suffix('.mp4')
         assert sha(movie)==q['video_sha']
         assert ff.count_frames_and_secs(str(movie))[0]==len(q['ms'])
+        if 'preview_sha' in q:
+            preview=movie.with_suffix('.gif')
+            assert sha(preview)==q['preview_sha']
+            with Image.open(preview) as g:
+                assert g.n_frames==len(q['ms'][::q['preview_stride']])
+                g.seek(g.n_frames-1);g.load()
         for n,f,t in zip(q['cases'],q['data'],q['traces']):
             assert f==sha(a.parent/(n+'.npz')) and t==sha(OUT/'traces'/(n+'.csv'))
             z=load(a.parent/(n+'.npz'));np.testing.assert_array_equal(z['t'],q['ms'])
             xy=np.genfromtxt(OUT/'traces'/(n+'.csv'),delimiter=',',names=True)[z['t']]
             np.testing.assert_allclose(z['cm'],np.stack([xy[k] for k in 'XYZ'],axis=1),atol=1.e-8)
         print('pass: decoded',movie.name,len(q['ms']),'frames')
+    if (OUT/'zup'/'endpoints_windows.csv').is_file():
+        from zup_end18 import load_high
+        data=load_high()
+        cases=[p.n for p in data]
+        spec=read(BASE/'animation'/'zup_endpoints_H.json')
+        assert spec['cases']==cases and spec['xyz']==['X','-Z','Y']
+        assert spec['ms']==list(range(360,1441,6))
+        detail=rows(OUT/'zup'/'endpoints_cycles.csv')
+        windows=rows(OUT/'zup'/'endpoints_windows.csv')
+        assert len(detail)==18 and len(windows)==9
+        for p in data:
+            rr=[r for r in detail if r['case']==p.n]
+            assert [int(r['cycle']) for r in rr]==list(range(1,7))
+            for r,truth in zip(rr,p.summary):
+                for key,val in truth.items():
+                    if isinstance(val,(str,bool)):assert r[key]==str(val)
+                    else:np.testing.assert_allclose(float(r[key]),val,rtol=0,atol=2e-8)
+            ww=[r for r in windows if r['case']==p.n]
+            assert [(r['first'],r['last']) for r in ww]==[('1','6'),('1','2'),('3','6')]
+            for r,key in zip(ww,['full','early','score']):
+                s=p.m[key]
+                v=[float(r[k]) for k in ('X_net_mm','Y_net_mm','forward_sum_mm','left_sum_mm',
+                    'yaw_change_deg','world_direction_deg','body_direction_deg')]
+                np.testing.assert_allclose(v,[s['Sx'],-s['Sz'],s['bx']*s['periods'],-s['bz']*s['periods'],
+                    -s['yaw_delta'],-s['world_angle'],-s['body_angle']],rtol=0,atol=2e-8)
+        print('pass: Z-up COMSOL pairs, 18 cycles and 9 analysis windows')
 if __name__=='__main__':
     assert __debug__
     checks();files()
