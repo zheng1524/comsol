@@ -21,11 +21,26 @@ if($pending.Count -gt 0){
     if($LASTEXITCODE -ne 0){throw 'commit failed'}
 }
 Set-Location -LiteralPath $repo
-$env:GIT_CONFIG_COUNT='1'
-$env:GIT_CONFIG_KEY_0='http.postBuffer'
-$env:GIT_CONFIG_VALUE_0='67108864'
 $publish=Join-Path (Split-Path -Parent (Get-Location).Path) '.codex/Publish-ComsolRun.ps1'
-if(Test-Path -LiteralPath $publish){& $publish -RepositoryPath (Get-Location).Path}
+if(Test-Path -LiteralPath $publish){
+    # Keep the host Git configuration. A dropped HTTP response may follow a
+    # successful push. Retrying the same non-forced reference is safe.
+    for($attempt=1; $attempt -le 3; $attempt++){
+        try{
+            & $publish -RepositoryPath (Get-Location).Path
+            break
+        }catch{
+            if($attempt -eq 3){throw}
+            Start-Sleep -Seconds (5*$attempt)
+            if($attempt -eq 2){
+                $cfg=[int]$env:GIT_CONFIG_COUNT
+                [Environment]::SetEnvironmentVariable("GIT_CONFIG_KEY_$cfg",'http.postBuffer','Process')
+                [Environment]::SetEnvironmentVariable("GIT_CONFIG_VALUE_$cfg",'67108864','Process')
+                $env:GIT_CONFIG_COUNT=[string]($cfg+1)
+            }
+        }
+    }
+}
 else {
     git push --no-follow-tags origin "refs/heads/$($branch):refs/heads/$branch"
     if($LASTEXITCODE -ne 0){throw 'push failed'}

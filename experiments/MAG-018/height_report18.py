@@ -76,6 +76,7 @@ def report_height(allmetrics):
     detail+=['','[空间测试明细](height_windows.json) · [三个坐标方向](height_neighbors.json) · [逐周期轨迹](height_cycles.csv) · [计算定义](../RUN.md)']
     write(OUT/'working_height.md','\n'.join(detail)+'\n')
     draw_height(low,high)
+    top+=measured_brackets(ds)
     return top
 def draw_height(low,high):
     name='12_height'
@@ -127,3 +128,53 @@ def draw_height(low,high):
         label(f,x,.127,'●  '+txt,10,c,1)
     foot(f,'虚线标示 1 mm。单点达标后仍需原位及相邻位置的复核。每组的 X、Z 偏置、周期与逐步数据见配套表。','固定球磁体  ·  直径 50 mm')
     export(f,name);save()
+
+def measured_brackets(ds):
+    if not all(ds.get(n,{}).get('solved') for n in ['L15','W01','W02']):return []
+    group={z:sorted([v for v in ds.values() if v['solved'] and v['level']=='L' and
+                (v['root'],v['x'],v['z'],v['T'])==('A',58,z,180) and v['h'] in (80,81,82,84)],key=lambda v:v['h']) for z in [12,18]}
+    rates=[ds[n]['mean_world'] for n in ['L15','W01','W02']]
+    header=['','### 保持 019 A 和 180 ms 周期，比较球心位置','',
+        f"固定 X = 58、Z = 12 mm，h 从 84 mm 降到 81 mm，平均每步由 {rates[0]:.3f} 增至 {rates[1]:.3f} mm，增加 {rates[1]/rates[0]-1:.1%}。固定 81 mm 高度再把 Z 增到 18 mm，平均每步为 {rates[2]:.3f} mm。三组均以负 Z 为主并有负 X 分量。",'',
+        '偏航变化以驱动第一帧为起点，区别于相对装配姿态的偏航峰值。81 mm、Z = 12 mm 的两周期偏航变化只比原先 10° 参考线多约 0.017°，不能据此断言发生运动突变。Z = 18 mm 时累计偏航约 16.72°，应检查更长时间是否持续转向。','',
+        '| Z / mm | h / mm | 算例 | 第 1 步 mm | 第 2 步 mm | 偏航变化 ° | 最大绝对偏航 ° | 峰值 / 自重 |','|---:|---:|---|---:|---:|---:|---:|---:|']
+    for z in group:
+        for a in group[z]:
+            header.append(f"| {z} | {a['h']} | {a['name']} | {a['world'][0]:.4f} | {a['world'][1]:.4f} | {a['yaw_change']:+.3f} | {a['max_heading']:.3f} | {a['peak']:.2f} |")
+    if (BASE/'animation/height_offset.mp4').exists():header+=['','[三组同步俯视视频](animation/height_offset.mp4) · [原始节点和帧校验](animation/height_offset.json)']
+    stem='13_height_neighbors'
+    if not any({80,81,82}.issubset({v['h'] for v in q}) for q in group.values()):return header
+    header+=['','![相同工况只改变垂直距离](figures/13_height_neighbors.png)']
+    saved=cached(stem,[sha(Path(__file__))]+[sha(OUT/'metrics'/(a['name']+'.json')) for rows in group.values() for a in rows])
+    if not saved:return header
+    f=plate('球心上下移动 1 mm，机器人能否保持原有运动？','同一 019 A，球心 X = 58 mm，旋转周期 180 ms。每点来自独立的两周期 COMSOL 短程，虚线分别为 1 mm 和 10° 参考线。',13,'工作高度   /   L')
+    lines=[(12,BLUE,'侧向偏置  +12 mm'),(18,TEAL,'侧向偏置  +18 mm')]
+    vmax=max(max(v['world']) for rows in group.values() for v in rows)
+    yawmax=max(abs(v['yaw_change']) for rows in group.values() for v in rows)
+    for j,(s,c,title) in enumerate(lines):
+        x=.088+.469*j
+        label(f,x,.796,title,14,c,1)
+        vs=group[s]
+        if not vs:continue
+        h=np.array([v['h'] for v in vs])
+        z=np.array([v['world'] for v in vs])
+        yaw=np.array([abs(v['yaw_change']) for v in vs])
+        a=f.add_axes([x,.478,.365,.255]);b=f.add_axes([x,.193,.365,.199])
+        for ax,th in [(a,1),(b,10)]:
+            decorate(ax)
+            ax.set_xlim(79.50,84.50);ax.set_xticks([80,81,82,83,84])
+            ax.axhline(th,c=RED,ls=(0,(4,3)),lw=1.05)
+            ax.axvspan(79.94,82.06,fc='#edf4f8',zorder=-2,lw=0)
+        a.set_ylim(0,max(2.45,vmax*1.30));b.set_ylim(0,max(22,yawmax*1.22))
+        a.set_ylabel('净步长   /   mm');b.set_ylabel('累计偏航变化绝对值   /   °')
+        b.set_xlabel('球心距地面 h   /   mm',labelpad=6)
+        for p,(txt,col) in enumerate([('第 1 步',INK),('第 2 步',c)]):
+            u=h+(p-.5)*.23
+            a.bar(u,z[:,p],width=.213,color=col,alpha=.96,label=txt,zorder=3)
+        for a0,r in zip(h,z):
+            a.text(a0,r.max()+vmax*.042,f'{r.min():.2f}',ha='center',fontsize=9.5,c=c,weight='bold')
+        a.legend(ncol=2,loc='upper right',frameon=False,fontsize=8.5)
+        b.scatter(h,yaw,c=c,s=40,zorder=4)
+        for u,v in zip(h,yaw):b.annotate(f'{v:.2f}°',(u,v),xytext=(0,9),ha='center',textcoords='offset points',fontsize=9.2,c=c,weight='bold')
+    foot(f,'浅色带显示 80–82 mm 试验范围。柱顶标注同一工况较短的一步。空白高度没有这组数据。','固定工装   ·   未改形')
+    export(f,stem);saved()

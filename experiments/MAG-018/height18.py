@@ -50,6 +50,12 @@ def consider(low,high,count):
         key=max(early,key=lambda u:margin(low[u]))
         pair(*key)
         if suggestions:return suggestions,'first paired height bracket'
+        # W01 and W02 each cleared the distance floor with both cycles.
+        # Retain both spreads even when one heading flag is marginal.
+        for probe in early:
+            if low[probe]['physical'] and low[probe]['millimeter']:
+                pair(*probe)
+                if suggestions:return suggestions,'measure second offset with the same matched height bracket'
     # Bracket every viable center unless a known neighbor has already failed.
     ranked=sorted([p for p,a in low.items() if a['name'].startswith('W') and a['solved']],
         key=lambda p:margin(low[p]),reverse=True)
@@ -94,6 +100,12 @@ def next_action(data):
     candidates=vertical(low)
     checked=vertical(high)
     if checked:return 'end',[],'six-cycle height window verified'
+    # Respect the two measurement commitments before new timing/position scans.
+    if 4<=count<6 and free>=2:
+        for kk,rr in low.items():
+            if rr['name'] in ('W01','W02') and rr['physical'] and rr['millimeter']:
+                todo=[(kk[0],kk[1]+dh) for dh in (-1,1) if (kk[0],kk[1]+dh) not in low]
+                if todo:return 'L',todo,'matched height bracket at second offset'
     # First assess the full time history at the center of a triple. Only a
     # qualified center merits two separate 6-cycle height-neighbor checks.
     for key in candidates:

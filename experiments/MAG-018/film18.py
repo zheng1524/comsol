@@ -78,12 +78,15 @@ def animate(names,tag,title,field=False):
     assert all(x['end_ms']==end and x['level']==specs[0]['level'] for x in specs)
     dim='z' if field=='offset' else 'h'
     for x in specs:
-        if field:
+        if field=='working':
+            assert dict(x['rig'],h=0,z=0)==dict(specs[0]['rig'],h=0,z=0) and x['hashes']==specs[0]['hashes']
+        elif field:
             assert {**x['rig'],dim:0}=={**specs[0]['rig'],dim:0} and x['hashes']==specs[0]['hashes']
         else:
             assert x['rig']==specs[0]['rig'] and x['pose']==specs[0]['pose']
     keys=[f"球心距地 {s['rig']['h']} mm" for s in specs] if field else ['共同初形','A · 纵向目标','B · 横向目标']
     if field=='offset':keys=[f"球心 Z  {s['rig']['z']:+g} mm" for s in specs]
+    if field=='working':keys=[f"h {s['rig']['h']}   Z {s['rig']['z']:+g} mm" for s in specs]
     colors=[BLUE,RED] if len(names)==2 else ([INK,BLUE,RED] if field else [INK,BLUE,TEAL])
     assert 2<=len(names)<=3
     dims=(1600,1008 if len(names)==3 else 720)
@@ -134,6 +137,8 @@ def animate(names,tag,title,field=False):
         traces=[sha(OUT/'traces'/(n+'.csv')) for n in names],
         video_sha=sha(VID/(tag+'.mp4')),data=[sha(VID/(n+'.npz')) for n in names]))
 if __name__=='__main__':
+    if all((OUT/'metrics'/(n+'.json')).exists() and read(OUT/'metrics'/(n+'.json'))['solved'] for n in ['L15','W01','W02']):
+        animate(['L15','W01','W02'],'height_offset','球心高度和偏置如何改变步长    /    019 A 同形、同周期','working')
     if all((OUT/'metrics'/(n+'.json')).exists() and read(OUT/'metrics'/(n+'.json'))['solved'] for n in ['L08','L09']):
         animate(['L08','L09'],'offset_pair','同一初形，磁铁偏置相反    /    横移方向改变，两组均向后退','offset')
     animate(['L02','L01'],'field_pair','同一初形，改变球心高度    /    两组均超过冲击筛选线',True)
