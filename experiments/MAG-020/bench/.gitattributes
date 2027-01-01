@@ -1,0 +1,6 @@
+*.stl binary
+*.csv -text whitespace=cr-at-eol
+*.gif binary
+*.pdf binary
+*.npz binary
+*.png binary

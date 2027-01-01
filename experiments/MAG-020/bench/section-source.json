@@ -1,0 +1,13 @@
+{
+  "log_sha256": "2828e9f791d81502ee8a43e3cc1347a2fa51aa212f770cb8c37d8f5577ba8903",
+  "mesh_sha256": "c13bb68edae4d0b8c230850d4952ca53f538b4360b9f40d65381d0808f9da395",
+  "source_field_hashes": [
+    "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+    "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+    "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+  ],
+  "frames": 97,
+  "section_snapshot": "475125d9d9c7c022faed7b97a943206da2bab8055ecffdc017f0d9683414121a",
+  "cm_gain_pre_mm": 12.67123437598412,
+  "cm_gain_run_mm": 19.089157384288868
+}

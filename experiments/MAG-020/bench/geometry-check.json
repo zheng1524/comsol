@@ -1,0 +1,196 @@
+{
+  "nominal_cavity_volumes_mm3": {
+    "body": 14345.631908866832,
+    "rear": 1403.9732390071943,
+    "board": 936.0,
+    "cell": 196.287243144012,
+    "front": 1404.3907759375422
+  },
+  "net_body_silicone_mm3": 10404.980650778083,
+  "insert_gaps_mm_capped_at_10": {
+    "outside_rear": 1.606779802946007,
+    "outside_board": 1.5399999618530273,
+    "outside_cell": 2.180000114440918,
+    "outside_front": 1.7511946692107463,
+    "rear_board": 2.75,
+    "rear_cell": 10.0,
+    "rear_front": 10.0,
+    "board_cell": 2.0,
+    "board_front": 10.0,
+    "cell_front": 6.0
+  },
+  "split_Z_design_mm": 6.0,
+  "split_height_from_soles_mm": 5.35,
+  "pin_bore_mm": 3.2,
+  "bolt_bore_mm": 3.6,
+  "pocket_xy_allowance_per_side_mm": 0.12,
+  "press_clearance_to_cavity_surface_mm": 1.5399999618530273,
+  "first_pour_mm3_excl_overflow": 4661.095658600101,
+  "second_pour_mm3_excl_overflow": 5743.884992177982,
+  "lattice_max_abs_error_mm": [
+    0.0,
+    3.552713678800501e-15,
+    0.0
+  ],
+  "source_sha256": "5dd812f0ea1ca81f9aec9044f60b754d7bebb5b144cd3210612cf3208938eb98",
+  "STL": {
+    "A0_coupon": {
+      "xy_slices_at_50um": 120,
+      "min_slice_area_mm2": 1070.044518,
+      "size_mm": [
+        64.0,
+        28.0,
+        6.0
+      ],
+      "volume_mm3": 8996.267105296925,
+      "faces": 1624,
+      "one_connected_closed_mesh": true,
+      "sha256": "7997c99917e9ad9fe3f4fe425b499430103400683306107fa7f8eb360505e284"
+    },
+    "B1_core_base": {
+      "xy_slices_at_50um": 160,
+      "min_slice_area_mm2": 1442.49412,
+      "size_mm": [
+        60.0,
+        32.0,
+        8.0
+      ],
+      "volume_mm3": 13502.14764388574,
+      "faces": 5192,
+      "one_connected_closed_mesh": true,
+      "sha256": "834acec17bf0b766d884a8f256a05611afb65183064f7fb0e70ebe81d44455dc"
+    },
+    "B2_core_lid": {
+      "xy_slices_at_50um": 160,
+      "min_slice_area_mm2": 1442.49412,
+      "size_mm": [
+        60.0,
+        32.0,
+        8.0
+      ],
+      "volume_mm3": 13311.266200238979,
+      "faces": 6752,
+      "one_connected_closed_mesh": true,
+      "sha256": "b8032f0257be9e029e8887d63fd0d96d23c3ea324ff73be6af73a25854040cce"
+    },
+    "C1_sole": {
+      "xy_slices_at_50um": 220,
+      "min_slice_area_mm2": 2534.872729,
+      "size_mm": [
+        100.0,
+        40.0,
+        11.0
+      ],
+      "volume_mm3": 36533.259913420494,
+      "faces": 13300,
+      "one_connected_closed_mesh": true,
+      "sha256": "1667fabe1de86ec112ddeb218cc518f5fabffec89cb4acd6b838675d63b619ca"
+    },
+    "C2_pocket_former": {
+      "xy_slices_at_50um": 200,
+      "min_slice_area_mm2": 241.497593,
+      "size_mm": [
+        100.0,
+        40.0,
+        10.0
+      ],
+      "volume_mm3": 29344.93813945974,
+      "faces": 7862,
+      "one_connected_closed_mesh": true,
+      "sha256": "03eda3d7542159e1b5ad0df1eb06da4e6db017f77ceb44cbedb53c90f66c626f"
+    },
+    "C3_back_lid": {
+      "xy_slices_at_50um": 220,
+      "min_slice_area_mm2": 2534.872721,
+      "size_mm": [
+        100.0,
+        40.0,
+        11.0
+      ],
+      "volume_mm3": 35293.59125001581,
+      "faces": 16530,
+      "one_connected_closed_mesh": true,
+      "sha256": "7602c749005e841b394bbb20967233d3422d87f86893ab2a5db5572eb25735ca"
+    },
+    "D1_start_frame": {
+      "xy_slices_at_50um": 70,
+      "min_slice_area_mm2": 2400.358716,
+      "size_mm": [
+        100.0,
+        40.0,
+        3.5
+      ],
+      "volume_mm3": 8401.255507545493,
+      "faces": 488,
+      "one_connected_closed_mesh": true,
+      "sha256": "101a1fb48dc7b1048910be97e0e93d23d5aba085824c9210310980e52ba01f06"
+    }
+  },
+  "reference": {
+    "body": {
+      "xy_slices_at_50um": 227,
+      "min_slice_area_mm2": 421.25399,
+      "size_mm": [
+        78.0,
+        18.98,
+        11.34213
+      ],
+      "volume_mm3": 14345.631908848058,
+      "faces": 22386,
+      "one_connected_closed_mesh": true,
+      "sha256": "24f68aa5e9050a1ee10d734de25058549739f8ffe91a319f2a80ef7eeba1af90"
+    },
+    "rear": {
+      "xy_slices_at_50um": 145,
+      "min_slice_area_mm2": 134.61232,
+      "size_mm": [
+        14.5,
+        13.9,
+        7.22799
+      ],
+      "volume_mm3": 1403.9732390071943,
+      "faces": 3372,
+      "one_connected_closed_mesh": true,
+      "sha256": "7fe7a6ec59c950e75ab43904733c72cab86f2959d759de967f7bcc810ea3de05"
+    },
+    "board": {
+      "xy_slices_at_50um": 80,
+      "min_slice_area_mm2": 234.0,
+      "size_mm": [
+        18.0,
+        13.0,
+        4.0
+      ],
+      "volume_mm3": 936.0,
+      "faces": 12,
+      "one_connected_closed_mesh": true,
+      "sha256": "dc84059ef145c1ade2ce058823932699b9858cee70c44f11602b36f9c6c1c5b9"
+    },
+    "cell": {
+      "xy_slices_at_50um": 50,
+      "min_slice_area_mm2": 78.514898,
+      "size_mm": [
+        10.0,
+        10.0,
+        2.5
+      ],
+      "volume_mm3": 196.28724485615805,
+      "faces": 572,
+      "one_connected_closed_mesh": true,
+      "sha256": "f27bb61f69ab27b77c7c49f31cdd58ed12f02d9f9f25265d297d93e68cfb80e5"
+    },
+    "front": {
+      "xy_slices_at_50um": 131,
+      "min_slice_area_mm2": 161.311009,
+      "size_mm": [
+        16.0,
+        13.9,
+        6.55813
+      ],
+      "volume_mm3": 1404.3907759375422,
+      "faces": 3372,
+      "one_connected_closed_mesh": true,
+      "sha256": "e5b32599f8bfbd65fd6b3f68829f33041619514915c12420b711ff2bc16c896c"
+    }
+  }
+}
