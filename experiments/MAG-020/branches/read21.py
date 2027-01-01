@@ -21,6 +21,9 @@ def record(n):
     np.testing.assert_array_equal(raw['ms'],np.arange(1+s['end_ms']))
     return raw[240:],120,r,q
 m.record=record;m.NATIVE=B/'support';m.JOB=JOB
+# This adapter reads only LC/HC or cases from the branch run. The legacy
+# MAG-019 reference names (including its own G1p) do not apply here.
+m.REF=()
 m.NATIVE.mkdir(exist_ok=True)
 def raw(n):
     if n not in REF:return m.support(n)

@@ -30,4 +30,17 @@ def test():
             dirs=s.directions(branch,f,dict(accepted=False,selected='LC'))
             np.testing.assert_allclose(np.array(dirs)@np.array(dirs).T,np.eye(2),atol=1e-7)
             print('passed',branch)
-if __name__=='__main__':test()
+def test_cache_namespace():
+    # G1p is also a reference from MAG-019. A fresh branch replay must
+    # resolve the local record even if that earlier cache is present.
+    assert 'G1p' not in s.m.REF
+    assert s.m.JOB==s.JOB and s.m.NATIVE==s.B/'support'
+    if s.solved('G1p'):
+        s.raw('G1p')
+        saved=s.read(s.m.NATIVE/'G1p.json')
+        assert saved['log']==s.get('G1p')['timing']['log_sha']
+        assert saved['log']!=s.read(s.OLD/'support/G1p.json')['log']
+        print('passed branch and archive G1p isolation')
+if __name__=='__main__':
+    test_cache_namespace()
+    test()
