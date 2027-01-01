@@ -1,0 +1,31 @@
+{
+ "HA": {
+  "no_physics_flags": false,
+  "orientation": true,
+  "consistent": true,
+  "all_mm": true,
+  "ratio": true,
+  "improved": true,
+  "cross": false,
+  "eff": true
+ },
+ "HB": {
+  "no_physics_flags": false,
+  "orientation": true,
+  "consistent": false,
+  "all_mm": true,
+  "ratio": false,
+  "improved": false,
+  "cross": true,
+  "eff": false
+ },
+ "separation": {
+  "world_deg": 38.78104154907502,
+  "body_deg": 34.75208424810396,
+  "passed": false,
+  "reference_flags": [
+   "flight",
+   "impact"
+  ]
+ }
+}
