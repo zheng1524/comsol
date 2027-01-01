@@ -42,6 +42,8 @@ def draw(key,chosen):
         label='保留初形' if n==parent else ('送检结果' if high else '本轮保留')
         assert spec(n)['spec']['level']==('H' if high else 'L')
         rows.append((n,title,label,c))
+    if key=='firstpair':
+        rows=[('LC','初形','K1',film.NOTE),('G0p','正扰动','RMS 35.9 μm',film.TEAL),('G0m','负扰动','RMS 35.8 μm',film.RED)]
     ids=[r[0] for r in rows]
     if len(rows)<2 or len(set(ids))==1:return
     old=A/(key+'.json')
@@ -53,9 +55,13 @@ def draw(key,chosen):
     lim=mov.limits(list(dict.fromkeys(ids)))
     title='K1    三分支六圈复核' if high else f'K1    第 {key[-1]} 轮保留构型'
     sub='COMSOL 6.1    /    同一磁源与充磁    /    '+('原网格 32 × 6 × 8' if high else '粗网格 16 × 6 × 5')+'    /    名称代表目标'
+    if key=='firstpair':
+        title='K1    首对联合形态扰动'
+        sub='COMSOL 6.1    /    粗网格四圈    /    转向、磁源与充磁相同    /    尚未选为分支'
     film.SCENES[key]=(title,sub,lim,rows)
     film.Plate=basic;film.encode(key)
 if __name__=='__main__':
+    if all(solved(n) for n in ['G0p','G0m']):draw('firstpair',{})
     for k in (1,2,3):
         f=DATA/f'round{k}.json'
         if f.exists():draw('round'+str(k),read(f)['parents'])

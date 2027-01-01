@@ -7,12 +7,12 @@ if ((git branch --show-current) -ne 'experiment/mag-020-stable-start' -or (git r
     throw 'Unexpected repository or branch'
 }
 if (@(git diff --cached --name-only).Count -gt 0) {throw 'Preserving existing staging area'}
-foreach($p in @('results','STATUS.md','animation')){
+foreach($p in @('results','STATUS.md','animation','figures')){
     if(Test-Path -LiteralPath $p){git add -- $p;if ($LASTEXITCODE -ne 0) {throw "Could not stage $p"}}
 }
 $pending=@(git diff --cached --name-only)
 if($pending.Count -gt 0){
-    if($pending | Where-Object { $_ -notmatch '^experiments/MAG-020/branches/(results/|animation/|STATUS\.md)' -or $_ -notmatch '\.(json|csv|gif|mp4|md|npz)$' }){throw 'Unexpected file in staging area'}
+    if($pending | Where-Object { $_ -notmatch '^experiments/MAG-020/branches/(results/|animation/|figures/|STATUS\.md)' -or $_ -notmatch '\.(json|csv|gif|mp4|md|npz|png)$' }){throw 'Unexpected file in staging area'}
     git diff --cached --check
     if($LASTEXITCODE -ne 0){throw 'Staged check failed'}
     git commit -q -m "MAG-020 K1: COMSOL single-robot $Stage evidence"

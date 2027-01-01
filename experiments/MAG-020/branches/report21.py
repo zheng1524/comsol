@@ -51,6 +51,16 @@ def status(stage,names):
     out+=['','[实验定义](README.md) · [逐圈记录](results/motion.csv) · [原生输入](results/native/) · [选择记录](results/choices/) · [初形参数](../results/design/K1.json)','',
          '运动和板面摆角取第 3 圈至末圈。位移单位为 mm/圈。偏航为全程净变化。力峰值为支撑力除以自重，近零为最长连续近零支撑。粗网格四圈和原网格六圈使用各自初形为基线。','',*headline()]
     for n in REF:out.append(f'|{n}|'+values(n))
+    if all(solved(n) for n in ['G0p','G0m']):
+        group=read(DATA/'00_probes.json');group['pairs']=group['pairs'][:1]
+        fit=model(group)
+        put(DATA/'first_pair.json',fit)
+        d=fit['measured']['G0']
+        out+=['','### 第一对正负扰动','',
+          f"LC、G0p、G0m 的四圈 X 分别为 {summary('LC')['full']['X']:.3f}、{summary('G0p')['full']['X']:.3f}、{summary('G0m')['full']['X']:.3f} mm。后两圈机体前进的中点漂移与半差之比为 {d['relative_curvature'][0]:.3f}，高于 0.50 的本轮筛查值，暂不据此预测前进增量。可保留实际观测用于候选比较。",'',
+          '[线性检验记录](results/choices/first_pair.json) · [正负试件形态幅度](results/choices/00_probes.json)']
+        if (HERE/'figures/firstpair.png').exists():out+=['','![第一对形态差分](figures/firstpair.png)']
+        if (HERE/'animation/firstpair.gif').exists():out+=['','![第一对联合形态扰动](animation/firstpair.gif)']
     proposals=[]
     labels={'corrected':'修正','primary':'仅主梯度','probe':'实测扰动','hold':'未更新'}
     for j in (1,2,3):
@@ -86,6 +96,7 @@ def status(stage,names):
             if act=='':continue
             unit='°' if idx=='jitter' else ' mm/圈'
             out.append(f"\n- {row['branch']} {labels[row['role']]} {row['case']} 的目标变化预计 {pred:+.4f}{unit}，实测 {act:+.4f}{unit}，表面 RMS {row['step_rms_um']:.1f} μm。")
+        if (HERE/f'figures/round{j}.png').exists():out+=['',f'![第 {j} 轮几何比较](figures/round{j}.png)']
         if (HERE/f'animation/round{j}.gif').exists():out+=['',f'![第 {j} 轮保留构型](animation/round{j}.gif)']
     if proposals:
         savecsv(B/'predictions.csv',proposals)
@@ -107,6 +118,8 @@ def status(stage,names):
 def generate(stage):
     names=datafiles()
     if stage.startswith('round') or stage=='final':
+        try:subprocess.run([sys.executable,'-B',str(HERE/'geometry21.py')],cwd=HERE,check=True,timeout=400)
+        except Exception:traceback.print_exc()
         # Rendering is isolated so errors cannot invalidate completed physical evidence.
         try:subprocess.run([sys.executable,'-B',str(HERE/'replay21.py')],cwd=HERE,check=True,timeout=1550)
         except Exception:traceback.print_exc()

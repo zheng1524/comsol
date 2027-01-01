@@ -1,6 +1,6 @@
 # K1 运动选择性联合更新
 
-**已获批准的下一步**　只做单机。使用 MAG-020 的 K1 原装配，反转球磁源，球心 (50, 0, −79) mm，120 ms/圈。粗网格以 LC 为基线，原网格以 HC 为基线。独立于初形筛选目录，所有分支从同一个 K1 出发。[单机方案](../NEXT.md) · [基线](../README.md) · [试件与更新记录](results/choices/)
+**已获批准的下一步**　只做单机。使用 MAG-020 的 K1 原装配，反转球磁源，球心 (50, 0, −79) mm，120 ms/圈。粗网格以 LC 为基线，原网格以 HC 为基线。独立于初形筛选目录，所有分支从同一个 K1 出发。[实验进度和动图](STATUS.md) · [单机方案](../NEXT.md) · [基线](../README.md) · [试件与更新记录](results/choices/)
 
 ## 设计和验收
 
@@ -25,4 +25,4 @@ python -B -u run21.py
 
 [决策](results/choices/)和 [计划](results/plans/)保留首轮基准及后续状态。运行中查看 `../local/branches/state.json` 和 `../local/triple.out`。每组正负试件并行，各 4 核。原网格独占 8 核。若电脑重启，在原工作树和原 Python 环境重跑最后一行，自动利用已有结果。若原生运行中途断电且没有正式返回记录，先检查同名目录和进程。对确实不完整的单个中断案例，保留其原目录备份，再以同一计划复算。不要在旧进程仍在时清除工作目录。
 
-归档后的重绘命令为 `python -B report21.py progress` 和 `python -B replay21.py`。进度报告写到 STATUS.md。若有实际保留的新设计，将提供多视角同步回放及其导出的节点。自动发布只提交本目录生成的结果、动图和状态，不发布求解器缓存。最终远端 SHA 会记录在 `../local/branches/publication.log`。
+在本目录依次使用 `python -B geometry21.py`、`python -B replay21.py` 和 `python -B report21.py progress` 检查和重建图表。进度报告写到 STATUS.md。若有实际保留的新设计，将提供多视角同步回放及其导出的节点。自动发布只提交本目录生成的结果、图表、动图和状态，不发布求解器缓存。最终远端 SHA 会记录在 `../local/branches/publication.log`。
