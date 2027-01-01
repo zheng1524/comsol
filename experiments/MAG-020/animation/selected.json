@@ -1,0 +1,71 @@
+{
+ "title": "K1    运动、板面倾角与前后支撑",
+ "solver": "COMSOL 6.1",
+ "runs": [
+  {
+   "id": "HC",
+   "description": "原网格",
+   "detail": "32 × 6 × 8",
+   "source": {
+    "file_sha": "d2b477afcf6f697fab0a0b5f2057b0bf8cc10b4278d727fb552422c78a4fc204",
+    "trace_sha": "32f42ac24e44d2718e6bdb52a72b350484463334653c14a2141d936d99818018",
+    "mesh_sha": "c13bb68edae4d0b8c230850d4952ca53f538b4360b9f40d65381d0808f9da395",
+    "log_sha": "2828e9f791d81502ee8a43e3cc1347a2fa51aa212f770cb8c37d8f5577ba8903",
+    "shape": [
+     "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+     "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+     "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+    ],
+    "frames": 145,
+    "start": 240,
+    "end": 960
+   }
+  }
+ ],
+ "field_period_ms": 120,
+ "cycles": 6,
+ "raw_start_ms": 240,
+ "relative_to": "start of drive after two preload periods",
+ "world_axes": [
+  "X",
+  "-Z",
+  "Y"
+ ],
+ "XY_XZ_limits_mm": [
+  [
+   15,
+   130,
+   -22,
+   22
+  ],
+  [
+   15,
+   130,
+   -4,
+   40
+  ]
+ ],
+ "px_per_mm": 6.086956521739131,
+ "playback_slowdown": 10,
+ "trajectory_stride_ms": 1,
+ "mp4": {
+  "frames": 145,
+  "fps": 20,
+  "dt_ms": 5,
+  "size": [
+   1760,
+   996
+  ],
+  "sha": "58b8a5861eff17ba7e3746c2f7e5ed7586794a3006bab4a882ade19a3504ea36"
+ },
+ "gif": {
+  "frames": 73,
+  "dt_ms": 10,
+  "last_hold_ms": 1600,
+  "size": [
+   1144,
+   647
+  ],
+  "sha": "cca71fe595466d29e3fdcd01d0b77dfbd92fd33e7abc470dabcfff28de27a033"
+ }
+}

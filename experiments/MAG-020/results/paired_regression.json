@@ -1,0 +1,91 @@
+{
+  "at": [
+    11.722188136100002,
+    0.02928271141585,
+    11.722189634800003,
+    0.050507267997499994
+  ],
+  "excluded": {
+    "G1": "missing_or_invalid_sign",
+    "G3": "missing_or_invalid_sign"
+  },
+  "measured": {
+    "G0": {
+      "plus": "G0p",
+      "minus": "G0m",
+      "radius": 0.72,
+      "odd": [
+        -1.1194071355250017,
+        0.7098732657675,
+        -0.5001932066500032,
+        -0.40359838226
+      ],
+      "midpoint_shift": [
+        -3.1321720082750026,
+        2.72613488769165,
+        -2.8510167215000024,
+        3.0306140437724998
+      ],
+      "relative_curvature": [
+        2.7980632862466206,
+        3.840312093940051,
+        5.6998309525121655,
+        7.50898461684161
+      ],
+      "usable": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "G2": {
+      "plus": "G2p",
+      "minus": "G2m",
+      "radius": 0.72,
+      "odd": [
+        -1.1609505266749984,
+        -0.5849221266400002,
+        -0.5705329077750001,
+        0.5297790050242501
+      ],
+      "midpoint_shift": [
+        -3.183238112625002,
+        -2.4674249949958504,
+        -2.891572555425004,
+        -2.80516313912825
+      ],
+      "relative_curvature": [
+        2.7419240006220624,
+        4.21838204201577,
+        5.06819592002456,
+        5.294968491625761
+      ],
+      "usable": [
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  "cutoff": 0.5,
+  "full_pair_rank": 2,
+  "models": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "archive": "MAG-019",
+  "response": [
+    "forward",
+    "left",
+    "world_x",
+    "world_y"
+  ],
+  "baseline": "W1",
+  "units": "mm/cycle",
+  "floor": 0.05,
+  "action": "request paired resampling before prediction; no new probes"
+}

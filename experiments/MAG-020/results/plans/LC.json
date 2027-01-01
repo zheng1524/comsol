@@ -1,0 +1,10 @@
+{
+ "name": "LC",
+ "root": "K1",
+ "h": 79,
+ "T": 120,
+ "x": 50,
+ "level": "L",
+ "cycles": 4,
+ "turn": "CCW"
+}

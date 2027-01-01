@@ -1,0 +1,90 @@
+{
+ "title": "K1    球心深度对运动的影响",
+ "solver": "COMSOL 6.1",
+ "runs": [
+  {
+   "id": "L76",
+   "description": "深 76 mm",
+   "detail": "粗网格",
+   "source": {
+    "file_sha": "43653acc0ff99a6819677f6b5dcc572421620e5bf0e53502f7e2f6fd72189710",
+    "trace_sha": "cff076298733508567f8ae005eadc1e5b70bc9e10184ffb3be514f2fb1ef9340",
+    "mesh_sha": "223c42c25a9c1407f7df8e14bde0bcfd94aa8c1e8cd08c322e969b45a6f98e96",
+    "log_sha": "f02f0bdd6277d67e54204ab4617ed04f53edbd7ae307bceb80e776dfeb8a93bc",
+    "shape": [
+     "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+     "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+     "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+    ],
+    "frames": 97,
+    "start": 240,
+    "end": 720
+   }
+  },
+  {
+   "id": "L79",
+   "description": "深 79 mm",
+   "detail": "粗网格",
+   "source": {
+    "file_sha": "f8be9d7cdba2db6b10112e68c6b0b6687d25f4337e9c7c8caf707a3a6e307ce3",
+    "trace_sha": "800ba863d372bcf1f139489790e0ec1d3a12d7429a26022ee909d54264f39c1a",
+    "mesh_sha": "223c42c25a9c1407f7df8e14bde0bcfd94aa8c1e8cd08c322e969b45a6f98e96",
+    "log_sha": "4dc229be40b525a757071c22030857d8ba4f7cc71e745f1ec10275267a7758cb",
+    "shape": [
+     "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+     "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+     "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+    ],
+    "frames": 97,
+    "start": 240,
+    "end": 720
+   }
+  }
+ ],
+ "field_period_ms": 120,
+ "cycles": 4,
+ "raw_start_ms": 240,
+ "relative_to": "start of drive after two preload periods",
+ "world_axes": [
+  "X",
+  "-Z",
+  "Y"
+ ],
+ "XY_XZ_limits_mm": [
+  [
+   10,
+   120,
+   -21,
+   21
+  ],
+  [
+   10,
+   120,
+   -4,
+   38
+  ]
+ ],
+ "px_per_mm": 6.363636363636363,
+ "playback_slowdown": 10,
+ "trajectory_stride_ms": 1,
+ "mp4": {
+  "frames": 97,
+  "fps": 20,
+  "dt_ms": 5,
+  "size": [
+   1760,
+   872
+  ],
+  "sha": "076ba4479720895743b9e4a8c8e888c9bcf73fbda207ee13f0faae3b5dc5e776"
+ },
+ "gif": {
+  "frames": 49,
+  "dt_ms": 10,
+  "last_hold_ms": 1600,
+  "size": [
+   1144,
+   567
+  ],
+  "sha": "f1850367c4eaf355d6e47e2e4b3ee70eedfdf7c41a947eb2cc991b1c6fac7610"
+ }
+}

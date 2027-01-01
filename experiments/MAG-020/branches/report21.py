@@ -1,0 +1,114 @@
+"""Refresh audited results without replacing a held parent with an untested proposal."""
+from search21 import *
+import subprocess,traceback,math
+def datafiles():
+    names=list(REF)+[p.stem for p in sorted(MET.glob('*.json'))]
+    rows=[];ok={}
+    for n in names:
+        if not solved(n):continue
+        v=checkpoint(n);r=get(n)
+        ok[n]=dict(sha=r['trace_sha'],physical=physical(n),fail=r['fail'],hashes=spec(n)['spec']['hashes'])
+        for tag,fields in v.items():
+            rows.append(dict(name=n,window=tag,level=r['level'],physical=physical(n),
+                  flags=' '.join(r['fail']),**fields))
+    savecsv(B/'motion.csv',rows)
+    put(B/'audit.json',ok)
+    return names
+def values(n):
+    f=summary(n)['full'];a=summary(n)['late']
+    return (f"{a['forward']:.3f} | {a['left']:+.3f} | {a['world_x']:.3f} | {a['world_y']:+.3f} | "
+            f"{a['jitter']:.3f} | {f['yaw']:+.2f} | {f['peak']:.2f} | {f['zero_run']} |")
+def headline():
+    return ['|工况|机体前|机体左|世界 X|世界 Y|板面摆角 °|偏航 °|力峰值|近零 ms|',
+            '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+def endpoint(n,b):
+    if not solved(n):return '未解出完整轨迹'
+    f=summary(n)['full'];w=summary(n)['late'];ref=summary('HC')['late']
+    ratio=min(w['forward'],w['world_x'])/max(1.e-8,min(ref['forward'],ref['world_x']))
+    status='通过本轮改善检查' if admissible(n,'HC',b) and benefit(n,b)>benefit('HC',b) else '未通过本轮改善检查'
+    if n=='HC':status='没有接受新候选，留在初形'
+    elif not physical(n):status='有物理或姿态告警，不作有效改善'
+    if b=='A':
+        return f"{status}。机体前进变化 {w['forward']-ref['forward']:+.3f} mm/圈，机体左移 {w['left']:+.3f} mm/圈。"
+    if b=='B':
+        angle=math.degrees(math.atan2(w['left'],w['forward']))
+        world=math.degrees(math.atan2(w['world_y'],w['world_x']))
+        cycles=[summary(n)['c'+str(i)] for i in range(3,7)]
+        lateral=all(r['left']>0 and r['world_y']>0 and r['min_net']>=1 for r in cycles)
+        true=(lateral and min(w['left'],w['world_y'])>=2*max(abs(w['forward']),abs(w['world_x'])) and
+              f['heading']<=12 and abs(f['yaw'])<=10 and abs(world-angle)<12 and physical(n))
+        label='满足本轮横行定义' if true else '未达到稳定横行'
+        return f"{status}。机体运动方向 {angle:+.2f}°，世界方向 {world:+.2f}°，{label}。"
+    return f"{status}。后段前进保留 {100*ratio:.1f}%，板面摆角变化 {w['jitter']-ref['jitter']:+.3f}°。"
+def status(stage,names):
+    valid=[n for n in names if n not in REF and solved(n)]
+    outstanding=[p.stem for p in sorted(PLAN.glob('*.json')) if not (MET/p.name).exists()]
+    out=['# K1 单机三分支进度','',f"更新于 {stamp()}。已解出 {len(valid)} 份新轨迹，含原网格 {sum(get(n)['level']=='H' for n in valid)} 份。求解或审计失败 {len(names)-2-len(valid)} 份。"]
+    if outstanding:
+        out+=['','已有输入、待完成的案例为 '+ '、'.join(outstanding)+'。']
+    if (DATA/'round1.json').exists():out+=['','[各轮保留设计](results/design/)']
+    if stage=='final':out+=['','计划内计算已结束。实际接受次数以各轮记录为准。']
+    out+=['','[实验定义](README.md) · [逐圈记录](results/motion.csv) · [原生输入](results/native/) · [选择记录](results/choices/) · [初形参数](../results/design/K1.json)','',
+         '运动和板面摆角取第 3 圈至末圈。位移单位为 mm/圈。偏航为全程净变化。力峰值为支撑力除以自重，近零为最长连续近零支撑。粗网格四圈和原网格六圈使用各自初形为基线。','',*headline()]
+    for n in REF:out.append(f'|{n}|'+values(n))
+    proposals=[]
+    labels={'corrected':'修正','primary':'仅主梯度','probe':'实测扰动','hold':'未更新'}
+    for j in (1,2,3):
+        marker=DATA/f'round{j}.json'
+        if not marker.exists():continue
+        out+=['',f'## 第 {j} 轮','',*headline()]
+        for b in BR:
+            d=read(DATA/f'{j}{b}_decision.json')
+            q=read(DATA/f'{j}{b}_fit.json')
+            parent=d['parent']
+            n=d['selected']
+            assert n==read(marker)['parents'][b]
+            des=read(B/'design'/f'{b}{j}.json')
+            assert des['source']==n
+            arr=load(B/'design'/f'{b}{j}.npz')['a']
+            assert [hasharray(k) for k in arr]==des['hashes']==spec(n)['spec']['hashes']
+            method='两提案相同' if d['same_as_primary'] and d['role']=='corrected' else labels[d['role']]
+            out.append(f"|{b} {parent} → {n}，{method}|"+values(n))
+            for row in read(DATA/f'{j}{b}_updates.json'):
+                name=row['input']['name']
+                x=dict(round=j,branch=b,parent=parent,role=row['input']['role'],case=name,
+                       selected=name==n and d['role']==row['input']['role'],physical=physical(name),
+                       step_rms_um=row['geometry']['step']['rms_um'],from_start_um=row['geometry']['total']['rms_um'],
+                       independent_directions=len(common(q['fit'],b)[1]))
+                for i,key in enumerate(KEYS):
+                    x['pred_'+key]=row['prediction'][key]-response(parent)[i] if key in row['prediction'] else ''
+                    x['actual_'+key]=response(name)[i]-response(parent)[i] if solved(name) else ''
+                proposals.append(x)
+        out+=['','仅主梯度和实测扰动入选时单列，不能记作修正梯度成功。']
+        for row in [v for v in proposals if v['round']==j]:
+            idx={'A':'F','B':'L','C':'jitter'}[row['branch']]
+            pred,act=row['pred_'+idx],row['actual_'+idx]
+            if act=='':continue
+            unit='°' if idx=='jitter' else ' mm/圈'
+            out.append(f"\n- {row['branch']} {labels[row['role']]} {row['case']} 的目标变化预计 {pred:+.4f}{unit}，实测 {act:+.4f}{unit}，表面 RMS {row['step_rms_um']:.1f} μm。")
+        if (HERE/f'animation/round{j}.gif').exists():out+=['',f'![第 {j} 轮保留构型](animation/round{j}.gif)']
+    if proposals:
+        savecsv(B/'predictions.csv',proposals)
+        out+=['','[每轮预测与正算差值](results/predictions.csv)']
+    last=DATA/'endpoints.json'
+    if last.exists():
+        high=read(last)['high']
+        out+=['','## 原网格六圈验证','',*headline(),'|HC|'+values('HC')]
+        for b,n in high.items():
+            if solved(n):out.append(f'|{b} {n}|'+values(n))
+        for b,n in high.items():out+=['',b+'　'+endpoint(n,b)]
+        if (HERE/'animation/validated.gif').exists():out+=['','![三分支原网格复核](animation/validated.gif)']
+    if len(names)>2:out+=['','## 全部新求解','',*headline()]
+    for n in names[2:]:
+        if solved(n):out.append(f"|[{n}](results/metrics/{n}.json) {' '.join(get(n)['fail'])}|"+values(n))
+        else:out+=['',n+' 缺完整轨迹。']
+    out+=['','支撑良好并不证明局部无滑动。COMSOL 两种网格的同向变化仅属于数值证据，不能替代实物验证。']
+    write(HERE/'STATUS.md','\n'.join(out)+'\n')
+def generate(stage):
+    names=datafiles()
+    if stage.startswith('round') or stage=='final':
+        # Rendering is isolated so errors cannot invalidate completed physical evidence.
+        try:subprocess.run([sys.executable,'-B',str(HERE/'replay21.py')],cwd=HERE,check=True,timeout=1550)
+        except Exception:traceback.print_exc()
+    status(stage,names)
+if __name__=='__main__':generate(sys.argv[1] if len(sys.argv)>1 else 'progress')

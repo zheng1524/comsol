@@ -1,0 +1,24 @@
+{
+ "LC": {
+  "sha": "690b3a5ee86051dd205a9dcc190cd34643cab87306b161cc6f8842461b45145b",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+   "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+   "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+  ]
+ },
+ "HC": {
+  "sha": "32f42ac24e44d2718e6bdb52a72b350484463334653c14a2141d936d99818018",
+  "physical": false,
+  "fail": [
+   "impact"
+  ],
+  "hashes": [
+   "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+   "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+   "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+  ]
+ }
+}

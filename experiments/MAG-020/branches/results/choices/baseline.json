@@ -1,0 +1,154 @@
+{
+ "source": {
+  "LC": {
+   "solved": true,
+   "physical": true,
+   "nominal": true,
+   "response": [
+    4.9699750895,
+    0.0017479614134399998,
+    4.969975187899998,
+    0.0015434956646449998,
+    2.1281416606478505,
+    2.513937702019885,
+    -0.0003487947790500002,
+    0.00788381646353,
+    4.45169518932
+   ],
+   "keys": [
+    "F",
+    "L",
+    "X",
+    "Y",
+    "jitter",
+    "tilt",
+    "yaw",
+    "roll",
+    "force"
+   ],
+   "trace": "690b3a5ee86051dd205a9dcc190cd34643cab87306b161cc6f8842461b45145b",
+   "rig": {
+    "h": 79,
+    "x": 50,
+    "z": 0,
+    "T": 120,
+    "boot": "P",
+    "Br": 1.22,
+    "radius": 25.0,
+    "rotation": "CCW +Z view"
+   },
+   "pose": {
+    "Q": [
+     [
+      56.0,
+      5.8,
+      0.0
+     ],
+     [
+      40.0,
+      5.0,
+      0.0
+     ]
+    ],
+    "tilt_deg": [
+     0.0,
+     0.0
+    ],
+    "angles": [
+     44.19795631765649,
+     -152.41499105482006
+    ],
+    "parent": "K1",
+    "symmetric": true
+   },
+   "hashes": [
+    "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+    "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+    "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+   ]
+  },
+  "HC": {
+   "solved": true,
+   "physical": false,
+   "nominal": false,
+   "response": [
+    3.260923497375,
+    0.0037757460715500003,
+    3.260918893825,
+    0.00678794417245,
+    2.8770037919501035,
+    3.6505280755796945,
+    0.0611914553855,
+    0.0288964444641,
+    9.22695335347
+   ],
+   "keys": [
+    "F",
+    "L",
+    "X",
+    "Y",
+    "jitter",
+    "tilt",
+    "yaw",
+    "roll",
+    "force"
+   ],
+   "trace": "32f42ac24e44d2718e6bdb52a72b350484463334653c14a2141d936d99818018",
+   "rig": {
+    "h": 79,
+    "x": 50,
+    "z": 0,
+    "T": 120,
+    "boot": "P",
+    "Br": 1.22,
+    "radius": 25.0,
+    "rotation": "CCW +Z view"
+   },
+   "pose": {
+    "Q": [
+     [
+      56.0,
+      5.8,
+      0.0
+     ],
+     [
+      40.0,
+      5.0,
+      0.0
+     ]
+    ],
+    "tilt_deg": [
+     0.0,
+     0.0
+    ],
+    "angles": [
+     44.19795631765649,
+     -152.41499105482006
+    ],
+    "parent": "K1",
+    "symmetric": true
+   },
+   "hashes": [
+    "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+    "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+    "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+   ]
+  }
+ },
+ "rounds": 3,
+ "forward_fraction_C": 0.9,
+ "shape_axes": [
+  "pad_differential",
+  "pad_span",
+  "bridge",
+  "lateral",
+  "diagonal"
+ ],
+ "scales": [
+  0.735,
+  0.708,
+  0.892,
+  0.752,
+  0.752
+ ]
+}

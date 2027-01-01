@@ -1,0 +1,81 @@
+{
+ "spec": {
+  "name": "HC",
+  "root": "K1",
+  "pose": {
+   "Q": [
+    [
+     56.0,
+     5.8,
+     0.0
+    ],
+    [
+     40.0,
+     5.0,
+     0.0
+    ]
+   ],
+   "tilt_deg": [
+    0.0,
+    0.0
+   ],
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "parent": "K1",
+   "symmetric": true
+  },
+  "hashes": [
+   "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+   "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+   "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+  ],
+  "rig": {
+   "h": 79,
+   "x": 50,
+   "z": 0,
+   "T": 120,
+   "boot": "P",
+   "Br": 1.22,
+   "radius": 25.0,
+   "rotation": "CCW +Z view"
+  },
+  "cores": 8,
+  "solver": "hnlin",
+  "level": "H",
+  "step_ms": 1,
+  "readout_ms": 1,
+  "driven": 6,
+  "end_ms": 960
+ },
+ "meta": {
+  "root": "K1",
+  "grid": [
+   32,
+   6,
+   8
+  ],
+  "volume": [
+   10399.999999986752,
+   1400.0000000117082,
+   1400.0000000013838,
+   196.34954084939304,
+   936.0000000000034
+  ],
+  "mass_mg": 17682.800000010444,
+  "cm": [
+   49.97056646277835,
+   7.654377337205925,
+   -0.00020278496631775668
+  ],
+  "inertia_error": 0.0011756594312619735,
+  "tb": "ccda2d746b9eaf02fc6928724c544ae305074e713df7a6973bb31e4cfac23eef",
+  "cells": 976,
+  "vertices": 1407,
+  "gap": 1.54,
+  "omitted": 0.0001720447175926505
+ },
+ "mesh_sha": "c13bb68edae4d0b8c230850d4952ca53f538b4360b9f40d65381d0808f9da395",
+ "java_sha": "cbcd8f2ff0e3706faa11bb2b38fea42aeedceb9427b899558a13b1cc9372565c"
+}
