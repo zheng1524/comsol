@@ -1,0 +1,109 @@
+{
+ "title": "直接形态更新",
+ "solver": "COMSOL 6.1",
+ "runs": [
+  {
+   "id": "W1",
+   "description": "共同初形",
+   "detail": "B03",
+   "source": {
+    "file_sha": "60bdb98785b94b92a0e7fe0e2bf6daac8a86886be7f0356ceb13e5805fe8f1a9",
+    "trace_sha": "79aacf14af8fe138cf80984f9592f7eb30e0709770f895deef11173ad6430446",
+    "mesh_sha": "e63983f161dbd421009c682dad7f91e168cfe7fa16e1afc18421022aca736dc9",
+    "log_sha": "f99a2d876c8a8d12a4476ab8ff069950d41253765a9f666af1272005cebdd89d",
+    "shape": [
+     "cdf830036e0564fa3234dcff3062f6b1eadf4cf2f2f1e33b503e1b3882f948d7",
+     "ce129aa5c43c0789815ea1576fdc53226e34fea99ebc2711a6c43ec5de54816e",
+     "5458b985a8a044a438f851ca55cd8b38d9dab2eb7f4f4540c3503c202c2a4fe3"
+    ],
+    "frames": 121,
+    "start": 300,
+    "end": 900
+   }
+  },
+  {
+   "id": "TA",
+   "description": "前进提案",
+   "detail": "A  ·  目标 +X",
+   "source": {
+    "file_sha": "9625a718d891527e962d00977efc602670ab788653e0e866c61f623185309509",
+    "trace_sha": "72a069b3b0fb40baf834398e2efb1efb135ec3d594261775829d3385154379e6",
+    "mesh_sha": "32cda87e79e9365767592fbd59936262c51fbb24cffed9b4df6941860da3289d",
+    "log_sha": "6cb309e1d81b65aa741d73cbc1ae5caffc5b2f67345645fb8fdf42c6f996bba6",
+    "shape": [
+     "47c152aeb69d03e539e8d0733db49d075f7a06180db908920256a2bb6b390584",
+     "a2189b6c28a5b1c6b6da5daba5c09e43749ad8ff64c3285ec0ab4c9d98ada5a1",
+     "d4023fda143d0f6affadfa69a64c2cb92977bfe8c33e385b178e669fba1d622c"
+    ],
+    "frames": 121,
+    "start": 300,
+    "end": 900
+   }
+  },
+  {
+   "id": "TB",
+   "description": "左移提案",
+   "detail": "B  ·  目标 +Y",
+   "source": {
+    "file_sha": "b87849633eb6dc8a7e76be52e1abd132fc017350b444893328a8106c3cb19b12",
+    "trace_sha": "77cafc4bc8a43bc93889d52978421e523afab9a39c7d6d8e147fad1a0d3fa145",
+    "mesh_sha": "026377463c79e52b3fffbf68903e87a29e1fa7c48751c76ce6ace5bacfc93df2",
+    "log_sha": "77d8c2d716e486561a925776e6794974a31ae53363fbf3a3a220c2333de2f9d1",
+    "shape": [
+     "f45e45c0f83cf46962cc3c2150bcb07b16f945792fcb179fde2256e66ca04391",
+     "aef310557722f084f6e205cbaa118b4b8f70bf860c047aa0274a8d57934804aa",
+     "24cb161f0d81254ae98bc50fd293d8161cd9668cc5ead26323c9d9d5cda86b0f"
+    ],
+    "frames": 121,
+    "start": 300,
+    "end": 900
+   }
+  }
+ ],
+ "field_period_ms": 150,
+ "cycles": 4,
+ "raw_start_ms": 300,
+ "relative_to": "start of drive after two preload periods",
+ "world_axes": [
+  "X",
+  "-Z",
+  "Y"
+ ],
+ "XY_XZ_limits_mm": [
+  [
+   25,
+   165,
+   -42,
+   20
+  ],
+  [
+   25,
+   165,
+   -8,
+   54
+  ]
+ ],
+ "px_per_mm": 5.0,
+ "playback_slowdown": 10,
+ "trajectory_stride_ms": 1,
+ "mp4": {
+  "frames": 121,
+  "fps": 20,
+  "dt_ms": 5,
+  "size": [
+   1760,
+   1294
+  ],
+  "sha": "04cf67607617db051e71429fe96cd68951daf9faad669de71cf472372d71d4c0"
+ },
+ "gif": {
+  "frames": 61,
+  "dt_ms": 10,
+  "last_hold_ms": 1600,
+  "size": [
+   1144,
+   841
+  ],
+  "sha": "a644cdc77eaf8f4750ddeae85fb6112435d4a693c6db4a5ce4f7b2edbfa673e5"
+ }
+}

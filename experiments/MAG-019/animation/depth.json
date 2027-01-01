@@ -1,0 +1,109 @@
+{
+ "title": "球心深度与起步",
+ "solver": "COMSOL 6.1",
+ "runs": [
+  {
+   "id": "P04",
+   "description": "深度 76 mm",
+   "detail": "较远",
+   "source": {
+    "file_sha": "60d96881864ea1bbd8499cae99234e4aed9a2057e9eba6547787dbb7e8b2d856",
+    "trace_sha": "b8ccac92bc4bf704be1788d4d099e4fb82ae61a97c3cb5ec78c2d001521c4c25",
+    "mesh_sha": "e63983f161dbd421009c682dad7f91e168cfe7fa16e1afc18421022aca736dc9",
+    "log_sha": "5616687d0ca37bf2cac1398806b6cbbbef06cab114553ee62e7cf436893ee0aa",
+    "shape": [
+     "cdf830036e0564fa3234dcff3062f6b1eadf4cf2f2f1e33b503e1b3882f948d7",
+     "ce129aa5c43c0789815ea1576fdc53226e34fea99ebc2711a6c43ec5de54816e",
+     "5458b985a8a044a438f851ca55cd8b38d9dab2eb7f4f4540c3503c202c2a4fe3"
+    ],
+    "frames": 49,
+    "start": 240,
+    "end": 480
+   }
+  },
+  {
+   "id": "P02",
+   "description": "深度 68 mm",
+   "detail": "中间",
+   "source": {
+    "file_sha": "9f2a493dca8eb774faa5cb0ea272b4fbcc371a610e5f148440903ae498058e83",
+    "trace_sha": "70abcc73ceeafe07a5c823c8129b55a05129baf11fd8d751bef15e742896a79d",
+    "mesh_sha": "e63983f161dbd421009c682dad7f91e168cfe7fa16e1afc18421022aca736dc9",
+    "log_sha": "705ac1eb47300df2f6e9eee3e0bb22f6e647f657bb79bd19af94f9a8e1951d71",
+    "shape": [
+     "cdf830036e0564fa3234dcff3062f6b1eadf4cf2f2f1e33b503e1b3882f948d7",
+     "ce129aa5c43c0789815ea1576fdc53226e34fea99ebc2711a6c43ec5de54816e",
+     "5458b985a8a044a438f851ca55cd8b38d9dab2eb7f4f4540c3503c202c2a4fe3"
+    ],
+    "frames": 49,
+    "start": 240,
+    "end": 480
+   }
+  },
+  {
+   "id": "P06",
+   "description": "深度 60 mm",
+   "detail": "失稳案例",
+   "source": {
+    "file_sha": "786503e47532777c347e28441b29c088734a6319037607d3f2cff8c64a715ce3",
+    "trace_sha": "f17f34e2c80f2e35a88657fca5fa618b6a4fd1a3bc651bdc0245cb861b7ff431",
+    "mesh_sha": "e63983f161dbd421009c682dad7f91e168cfe7fa16e1afc18421022aca736dc9",
+    "log_sha": "ae2861e117266f7ab7b799d9c4d3cb9c39b97064b3349c9fccabf0cd7555491b",
+    "shape": [
+     "cdf830036e0564fa3234dcff3062f6b1eadf4cf2f2f1e33b503e1b3882f948d7",
+     "ce129aa5c43c0789815ea1576fdc53226e34fea99ebc2711a6c43ec5de54816e",
+     "5458b985a8a044a438f851ca55cd8b38d9dab2eb7f4f4540c3503c202c2a4fe3"
+    ],
+    "frames": 49,
+    "start": 240,
+    "end": 480
+   }
+  }
+ ],
+ "field_period_ms": 120,
+ "cycles": 2,
+ "raw_start_ms": 240,
+ "relative_to": "start of drive after two preload periods",
+ "world_axes": [
+  "X",
+  "-Z",
+  "Y"
+ ],
+ "XY_XZ_limits_mm": [
+  [
+   10,
+   150,
+   -40,
+   44
+  ],
+  [
+   10,
+   150,
+   -6,
+   78
+  ]
+ ],
+ "px_per_mm": 5.0,
+ "playback_slowdown": 10,
+ "trajectory_stride_ms": 1,
+ "mp4": {
+  "frames": 49,
+  "fps": 20,
+  "dt_ms": 5,
+  "size": [
+   1760,
+   1624
+  ],
+  "sha": "03061474bb59ae42a182c688a861506ef4a8ad302e856a8e6a87f11fb6aee0d6"
+ },
+ "gif": {
+  "frames": 25,
+  "dt_ms": 10,
+  "last_hold_ms": 1600,
+  "size": [
+   1144,
+   1056
+  ],
+  "sha": "a81b91d89a192f78deda952aada08cffd0f48e3e02b49b00f7bb3a98bac3884f"
+ }
+}

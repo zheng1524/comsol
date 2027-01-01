@@ -6,4 +6,5 @@
 *.npz -text
 *.png -text
 *.mp4 -text
+*.gif binary
 *.pdf binary

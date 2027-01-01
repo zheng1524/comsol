@@ -1,0 +1,90 @@
+{
+ "title": "同一构型的两种网格",
+ "solver": "COMSOL 6.1",
+ "runs": [
+  {
+   "id": "G1p",
+   "description": "粗网格",
+   "detail": "16 × 6 × 5",
+   "source": {
+    "file_sha": "f2fb3d62e09ad92bf764501c2355c8f56bda87381ab954f5abdad0847f88d656",
+    "trace_sha": "0f8adb7d1ca2105a63bc2eb4d9e73fe5371d04d36137849faa56da763a9e0c1e",
+    "mesh_sha": "40b0e80650c90a0d3763c77dfec91bf68b82483ff34fb631ca5ea7fc578a88fe",
+    "log_sha": "b529f97ad5590c2fa1cd3d14be003a6fbff53981691ab76f773b5fa04735a91b",
+    "shape": [
+     "6660264d02fcb2238b67eb1ac9e7fc537b1088ba64b11330a31c6e73d11158dc",
+     "367e161c1b6ab5e6a2115836a7f6f73bee84c8c8f90743a11a504d3748b8e7f5",
+     "2f095c3dbdcfe48b2e1e579799fdeb4ea12c403c0d4a74e6a6b3cfb2b9ba182b"
+    ],
+    "frames": 121,
+    "start": 300,
+    "end": 900
+   }
+  },
+  {
+   "id": "HB",
+   "description": "原网格",
+   "detail": "32 × 6 × 8",
+   "source": {
+    "file_sha": "893ba9ec157609126c8973941af2022c186213411b0b0c046e7bd30936134af3",
+    "trace_sha": "1bed919ea430f540549c936329d713df4ac129575b0de847fcddfa1cd3512cd4",
+    "mesh_sha": "2ed49ea6f66cf6191cbd506d2cfbdde3119f5e51341ff294b6c7377c92a17135",
+    "log_sha": "a3375d3582c4613ea918ba33564580fe51c978f5f5338c6fcab59ca5537f2cdc",
+    "shape": [
+     "6660264d02fcb2238b67eb1ac9e7fc537b1088ba64b11330a31c6e73d11158dc",
+     "367e161c1b6ab5e6a2115836a7f6f73bee84c8c8f90743a11a504d3748b8e7f5",
+     "2f095c3dbdcfe48b2e1e579799fdeb4ea12c403c0d4a74e6a6b3cfb2b9ba182b"
+    ],
+    "frames": 181,
+    "start": 300,
+    "end": 1200
+   }
+  }
+ ],
+ "field_period_ms": 150,
+ "cycles": 4,
+ "raw_start_ms": 300,
+ "relative_to": "start of drive after two preload periods",
+ "world_axes": [
+  "X",
+  "-Z",
+  "Y"
+ ],
+ "XY_XZ_limits_mm": [
+  [
+   25,
+   165,
+   -39,
+   33
+  ],
+  [
+   25,
+   165,
+   -10,
+   62
+  ]
+ ],
+ "px_per_mm": 5.0,
+ "playback_slowdown": 10,
+ "trajectory_stride_ms": 1,
+ "mp4": {
+  "frames": 121,
+  "fps": 20,
+  "dt_ms": 5,
+  "size": [
+   1760,
+   1058
+  ],
+  "sha": "08a3d92fc70e612ef0e0c3ff1a9e6eb25849c9460c6b9c3fe7179f48d341eef8"
+ },
+ "gif": {
+  "frames": 61,
+  "dt_ms": 10,
+  "last_hold_ms": 1600,
+  "size": [
+   1144,
+   688
+  ],
+  "sha": "7ce4194b329badd900377674778902aef78e3a11d916216cbfb7f71519e6b583"
+ }
+}
