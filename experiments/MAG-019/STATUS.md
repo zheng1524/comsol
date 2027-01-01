@@ -1,6 +1,6 @@
 # MAG-019　COMSOL 先导试验进度
 
-阶段 validation。已归档 27 次原生运行，其中 27 次具有可复核轨迹。
+阶段 final。已归档 27 次原生运行，其中 27 次具有可复核轨迹。
 
 [研究计划](IROS.md) · [逐步和分窗结果](results/motion.csv) · [读数灵敏度](results/probe_sensitivity.csv) · [输入](results/native/) · [判据及恢复](RUN.md)
 
