@@ -76,6 +76,64 @@ def endpoint(n,b):
         label='满足本轮横行定义' if true else '未达到稳定横行'
         return f"{status}。机体运动方向 {angle:+.2f}°，世界方向 {world:+.2f}°，{label}。"
     return f"{status}。后段前进保留 {100*ratio:.2f}%，板面摆角变化 {w['jitter']-ref['jitter']:+.3f}°（{v['pct_jitter']:+.2f}%），均方根倾角由 {ref['tilt']:.3f}° 变为 {w['tilt']:.3f}°。"
+def paired_effect(b,n,ref,window):
+    s=summary(n)[window];r=summary(ref)[window]
+    assert spec(n)['spec']['level']==spec(ref)['spec']['level'] and s['steps']==r['steps']
+    return dict(branch=b,case=n,reference=ref,cycles='3–'+str(2+s['steps']),
+        level=spec(ref)['spec']['level'],body_forward=s['forward'],body_left=s['left'],
+        world_X=s['world_x'],world_Y=s['world_y'],delta_forward=s['forward']-r['forward'],
+        delta_left=s['left']-r['left'],forward_change_pct=100*(s['forward']/r['forward']-1),
+        forward_kept_pct=100*min(s['forward'],s['world_x'])/min(r['forward'],r['world_x']),
+        board_jitter_deg=s['jitter'],board_change_pct=100*(s['jitter']/r['jitter']-1),
+        board_tilt_rms_deg=s['tilt'],body_direction_deg=math.degrees(math.atan2(s['left'],s['forward'])),
+        world_direction_deg=math.degrees(math.atan2(s['world_y'],s['world_x'])),
+        physical_full=physical(n),flags=' '.join(get(n)['fail']))
+def final_overview():
+    ep=read(DATA/'endpoints.json')
+    low,high=ep['low'],ep['high']
+    if set(high)!=set(BR) or not all(solved(n) for n in high.values()):
+        return ['','部分终点缺完整轨迹，见下方各支记录。']
+    assert low==read(DATA/'round3.json')['parents']
+    for b in BR:
+        ls,hs=spec(low[b])['spec'],spec(high[b])['spec']
+        assert ls['hashes']==hs['hashes']==read(B/'design'/f'{b}3.json')['hashes']
+        assert ls['pose']==hs['pose']==POSE and ls['rig']==hs['rig']==RIG
+        assert ls['level']=='L' and hs['level']=='H' and ls['driven']==4 and hs['driven']==6
+    out=['','## 三个终点的六周期验证','',
+        '以原网格 K1 为对照。累计位移从起转计至 720 ms，机体前进、左移和 PCB 摆角取第 3–6 圈。正 X 向前，正 Y 向左，正 Z 向上。','',
+        '|构型|累计 X / mm|累计 Y / mm|前进 / mm 每圈|左移 / mm 每圈|偏航变化|PCB 摆角|支撑峰值 / 自重|',
+        '|---|---:|---:|---:|---:|---:|---:|---:|']
+    for b,n in [('初形','HC')]+list(high.items()):
+        f,a=summary(n)['full'],summary(n)['late']
+        out.append(f"|{b} {n}|{f['X']:.3f}|{f['Y']:+.3f}|{a['forward']:.3f}|{a['left']:+.3f}|{f['yaw']:+.2f}°|{a['jitter']:.3f}°|{f['peak']:.2f}|")
+    for b in BR:out+=['',f'**{b}**　'+endpoint(high[b],b)]
+    flags=[f"{n}（{', '.join(get(n)['fail']) or '姿态或支撑异常'}）" for n in dict.fromkeys(['HC',*high.values()]) if not physical(n)]
+    if flags:out+=['','全程筛查告警涉及 '+ '、'.join(flags)+'。impact 表示支撑峰值超过自重的 9 倍。']
+    m=HERE/'animation/validated.json'
+    if m.is_file():
+        movie=read(m)
+        assert [v['id'] for v in movie['runs']]==['HC']+[high[b] for b in BR]
+        assert movie['cycles']==6 and movie['field_period_ms']==120 and movie['playback_slowdown']==10
+        for k in ('gif','mp4'):assert sha(m.with_suffix('.'+k))==movie[k]['sha']
+        for row in movie['runs']:
+            assert row['source']['trace_sha']==get(row['id'])['trace_sha']
+        out+=['','![初形与三个终点的六周期同步回放](animation/validated.gif)','',
+            '[高清 MP4](animation/validated.mp4) · [节点与轨迹来源](animation/validated.json) · [粗网格第三轮](animation/round3.gif)','',
+            '各行使用同一时轴、视角和比例。右侧读数为近 6 ms 内 PCB 法线的最大夹角，表中为后段所有完整窗口的第 90 百分位。']
+    out+=['','### 对齐时间窗后的网格比较','',
+       '各值均与对应网格、同一时间段的初形比较。前两列只改变网格，后两列显示延长观察时间的影响。','',
+       '|指标|粗网格第 3–4 圈|原网格第 3–4 圈|原网格第 3–6 圈|','|---|---:|---:|---:|']
+    paired={b:[paired_effect(b,low[b],'LC','common'),paired_effect(b,high[b],'HC','common'),
+               paired_effect(b,high[b],'HC','late')] for b in BR}
+    savecsv(B/'validation.csv',[r for b in BR for r in paired[b]])
+    for b,k,label,fmt in [('A','forward_change_pct','A 机体推进变化','+.2f'),
+                           ('B','delta_left','B 机体左移变化，mm/圈','+.3f'),
+                           ('C','forward_kept_pct','C 推进保留率','.2f'),
+                           ('C','board_change_pct','C 板面摆角变化','+.2f')]:
+        out.append('|'+label+'|'+'|'.join(format(r[k],fmt)+('' if b=='B' else '%') for r in paired[b])+'|')
+    out+=['','[同网格配对数据](results/validation.csv) · [逐圈原始指标](results/motion.csv)','',
+        '稳定横行要求后四圈每圈的机体与世界左移均为正，净运动每圈至少 1 mm，两系的较小平均左移至少为较大绝对前进的两倍，并通过航向、姿态与物理检查。C 取机体前进与世界 X 均值中较小者计算推进保留率。']
+    return out
 def status(stage,names):
     valid=[n for n in names if n not in REF and solved(n)]
     outstanding=[p.stem for p in sorted(PLAN.glob('*.json')) if not (MET/p.name).exists()]
@@ -83,7 +141,10 @@ def status(stage,names):
     if outstanding:
         out+=['','已有输入、待完成的案例为 '+ '、'.join(outstanding)+'。']
     if (DATA/'round1.json').exists():out+=['','[各轮保留设计](results/design/)']
-    if stage=='final':out+=['','计划内计算已结束。实际接受次数以各轮记录为准。']
+    if stage=='final':
+        out[0]='# K1 单机三分支形态更新与六周期 COMSOL 验证'
+        out+=final_overview()
+        out+=['','## 基线与粗网格更新过程']
     out+=['','[实验定义](README.md) · [逐圈记录](results/motion.csv) · [原生输入](results/native/) · [选择记录](results/choices/) · [初形参数](../results/design/K1.json)','',
          '运动和板面摆角取第 3 圈至末圈。位移单位为 mm/圈。偏航为全程净变化。力峰值为支撑力除以自重，近零为最长连续近零支撑。粗网格四圈和原网格六圈使用各自初形为基线。','',*headline()]
     for n in REF:out.append(f'|{n}|'+values(n))
@@ -152,7 +213,7 @@ def status(stage,names):
         savecsv(B/'predictions.csv',proposals)
         out+=['','[每轮预测与正算差值](results/predictions.csv)']
     last=DATA/'endpoints.json'
-    if last.exists():
+    if last.exists() and (stage!='final' or not all(solved(n) for n in read(last)['high'].values())):
         high=read(last)['high']
         out+=['','## 原网格六圈验证','',*headline(),'|HC|'+values('HC')]
         for b,n in high.items():
