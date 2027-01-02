@@ -1,0 +1,30 @@
+{
+  "cases": [
+    "LC",
+    "Z3A0p",
+    "Z3B0p",
+    "G2C1m"
+  ],
+  "source_sha256": [
+    "690b3a5ee86051dd205a9dcc190cd34643cab87306b161cc6f8842461b45145b",
+    "1c2d3f6be18ebf3b157c1fe4c9dfc795bebcf5da77be27910094a2271113fb75",
+    "3bc116da59c063441175feae363ae38e868f4cbbc512935959549b914e92b20c",
+    "da9b5b7531a042868eea792da03650407f297468074bb1d6cc4db0af361191ef"
+  ],
+  "renderer_sha256": "5f236fa80ce40e5427e59f798e87dfc178fd569a919c08a27aee45fbf3a5c45b",
+  "origin_ms": 240,
+  "world_axes": [
+    "X",
+    "-Z",
+    "Y"
+  ],
+  "step_ms": 1,
+  "gif_stride_ms": 10,
+  "playback_slowdown": 10,
+  "period_ms": 120,
+  "cycles": 4,
+  "frames": 49,
+  "data_sha256": "4272a854731d5eedaa70a38d995bb23d35a9c7fc9f17ab8b2748376c05279979",
+  "gif_sha256": "3a99dbe32cac7f318b4501ac07c215df85af17eaedb19273fa74711a276b87f0",
+  "png_sha256": "94de22ca3ab2b9704cb47f44e407757ed67db7ad2e607aa5613bba9d4e851f69"
+}
