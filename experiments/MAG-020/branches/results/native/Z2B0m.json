@@ -1,0 +1,107 @@
+{
+ "spec": {
+  "name": "Z2B0m",
+  "root": "K1",
+  "pose": {
+   "Q": [
+    [
+     56.0,
+     5.8,
+     0.0
+    ],
+    [
+     40.0,
+     5.0,
+     0.0
+    ]
+   ],
+   "tilt_deg": [
+    0.0,
+    0.0
+   ],
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "parent": "K1",
+   "symmetric": true
+  },
+  "rig": {
+   "h": 79,
+   "x": 50,
+   "z": 0,
+   "T": 120,
+   "boot": "P",
+   "Br": 1.22,
+   "radius": 25.0,
+   "rotation": "CCW +Z view"
+  },
+  "hashes": [
+   "e1c2b3e9d3d2650cadf8e0cab7688aba82bbbcdb8b2cb742e2a2aaed8cc522a4",
+   "749754f6de7e3f0e838661575c319511d201db53951afbaf48b2e960da9e802d",
+   "fdab796ec3f4087e00472f9187bc738a19ff3612df325bf4dec8ecc5a7592f99"
+  ],
+  "level": "L",
+  "driven": 4,
+  "cores": 4,
+  "step_ms": 1,
+  "readout_ms": 1,
+  "solver": "hnlin",
+  "end_ms": 720
+ },
+ "meta": {
+  "grid": [
+   16,
+   6,
+   5
+  ],
+  "tb": "21e36f51f2d6c13232508bfd58cd6922be3798a03eb8d14b1f005fb89c9bda0e",
+  "mass_mg": 17682.800000007082,
+  "volume": [
+   10399.999999991336,
+   1400.000000006429,
+   1400.0000000021882,
+   196.34954084941546,
+   936.0000000000098
+  ],
+  "cells": 346,
+  "vertices": 538,
+  "gap": 1.5399999999884662,
+  "cm": [
+   49.971881618612244,
+   7.653962411914455,
+   0.003712192185181949
+  ],
+  "omitted": 3.834920658127549e-05,
+  "inertia_error": 0.0038056463849744275,
+  "lattice": "36cdc14f4a71804c194a6b15dbef9a818ceccb5b14364a5f69dd9224f45161a2"
+ },
+ "mesh_sha": "d5e624689afa45bdd32481da46356009c1b2730e7047171454c14563f2aee6f9",
+ "java_sha": "be9a40d6b07af8a745ea7a2faee3ba0a02f38854ba56fadfeeace6f4a1e0333d",
+ "geometry": {
+  "total": {
+   "by_surface_um": [
+    4.29147522231091,
+    6.61436149707904,
+    2.363837690135276
+   ],
+   "rms_um": 4.752342097080632,
+   "peak_um": 22.42422273909264
+  },
+  "step": {
+   "by_surface_um": [
+    4.29147522231091,
+    6.61436149707904,
+    2.363837690135276
+   ],
+   "rms_um": 4.752342097080632,
+   "peak_um": 22.42422273909264
+  },
+  "gap": 1.5399999999884662,
+  "hashes": [
+   "e1c2b3e9d3d2650cadf8e0cab7688aba82bbbcdb8b2cb742e2a2aaed8cc522a4",
+   "749754f6de7e3f0e838661575c319511d201db53951afbaf48b2e960da9e802d",
+   "fdab796ec3f4087e00472f9187bc738a19ff3612df325bf4dec8ecc5a7592f99"
+  ]
+ }
+}

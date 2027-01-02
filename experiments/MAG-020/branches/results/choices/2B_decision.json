@@ -1,0 +1,53 @@
+{
+ "parent": "Z1B0m",
+ "selected": "G2B1m",
+ "accepted": true,
+ "role": "corrected",
+ "same_as_primary": true,
+ "candidates": [
+  {
+   "case": "G2B1m",
+   "role": "primary",
+   "usable": true,
+   "benefit": -0.5461517488371898,
+   "gain": 0.018713121409800082
+  },
+  {
+   "case": "G2B1m",
+   "role": "corrected",
+   "usable": true,
+   "benefit": -0.5461517488371898,
+   "gain": 0.018713121409800082
+  },
+  {
+   "case": "G2B1p",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.5824517085799104,
+   "gain": -0.017586838332920518
+  },
+  {
+   "case": "G2B1m",
+   "role": "probe",
+   "usable": true,
+   "benefit": -0.5461517488371898,
+   "gain": 0.018713121409800082
+  },
+  {
+   "case": "Z2B0p",
+   "role": "probe",
+   "usable": true,
+   "benefit": -0.18711954284040008,
+   "gain": 0.3777453274065897
+  },
+  {
+   "case": "Z2B0m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.8856065902884577,
+   "gain": -0.32074172004146784
+  }
+ ],
+ "ratio": 0.9508799690341916,
+ "next_radius": 0.9936
+}
