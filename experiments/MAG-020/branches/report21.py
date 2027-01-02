@@ -120,6 +120,11 @@ def final_overview():
         out+=['','![初形与三个终点的六周期同步回放](animation/validated.gif)','',
             '[高清 MP4](animation/validated.mp4) · [节点与轨迹来源](animation/validated.json) · [粗网格第三轮](animation/round3.gif)','',
             '各行使用同一时轴、视角和比例。右侧读数为近 6 ms 内 PCB 法线的最大夹角，表中为后段所有完整窗口的第 90 百分位。']
+    if (HERE/'animation/com_high.gif').is_file():
+        out+=['','### 三轴质心运动','',
+            '以每台机器人起转时刻的质心为零点。三行曲线采用不同纵轴，右上俯视图保持 X 与 Y 等比例。Z 表示质心的高度变化，是否失去地面支撑另看支撑力。右下角把 B 的世界 Y 和逐毫秒投影的机体左移放在同一标尺上。','',
+            '![高精度质心分解](animation/com_high.gif)','',
+            '[高清静帧](animation/com_high.png) · [1 ms 数据](results/com_high.csv) · [粗网格对照](animation/com_low.gif)']
     out+=['','### 对齐时间窗后的网格比较','',
        '各值均与对应网格、同一时间段的初形比较。前两列只改变网格，后两列显示延长观察时间的影响。','',
        '|指标|粗网格第 3–4 圈|原网格第 3–4 圈|原网格第 3–6 圈|','|---|---:|---:|---:|']
@@ -143,6 +148,8 @@ def status(stage,names):
     if (DATA/'round1.json').exists():out+=['','[各轮保留设计](results/design/)']
     if stage=='final':
         out[0]='# K1 单机三分支形态更新与六周期 COMSOL 验证'
+        if (HERE/'K1.html').is_file():
+            out+=['','[交互回放](K1.html)　下载后与 animation 目录放在一起，用浏览器打开。可拖动时间轴、切换网格和机体分量，也可直接查看相对初形的差值。']
         out+=final_overview()
         out+=['','## 基线与粗网格更新过程']
     out+=['','[实验定义](README.md) · [逐圈记录](results/motion.csv) · [原生输入](results/native/) · [选择记录](results/choices/) · [初形参数](../results/design/K1.json)','',
@@ -209,6 +216,8 @@ def status(stage,names):
             out.append(f"\n- {row['branch']} {labels[row['role']]} {row['case']} 的目标变化预计 {pred:+.4f}{unit}，实测 {act:+.4f}{unit}，表面 RMS {row['step_rms_um']:.1f} μm。")
         if (HERE/f'figures/round{j}.png').exists():out+=['',f'![第 {j} 轮几何比较](figures/round{j}.png)']
         if (HERE/f'animation/round{j}.gif').exists():out+=['',f'![第 {j} 轮保留构型](animation/round{j}.gif)']
+        if j==3 and (HERE/'animation/com_low.gif').is_file():
+            out+=['','[第三轮质心分解动图](animation/com_low.gif) · [高清静帧](animation/com_low.png) · [四圈 1 ms 轨迹](results/com_low.csv)']
     if proposals:
         savecsv(B/'predictions.csv',proposals)
         out+=['','[每轮预测与正算差值](results/predictions.csv)']
@@ -234,5 +243,12 @@ def generate(stage):
         # Rendering is isolated so errors cannot invalidate completed physical evidence.
         try:subprocess.run([sys.executable,'-B',str(HERE/'replay21.py')],cwd=HERE,check=True,timeout=1550)
         except Exception:traceback.print_exc()
+        if stage in ('round3','final'):
+            for arg in (['--low','--high'] if stage=='final' else ['--low']):
+                try:subprocess.run([sys.executable,'-B',str(HERE/'com21.py'),arg],cwd=HERE,check=True,timeout=400)
+                except Exception:traceback.print_exc()
+            if stage=='final' and (HERE/'animation/validated.json').is_file():
+                try:subprocess.run([sys.executable,'-B',str(HERE/'viewer21.py')],cwd=HERE,check=True,timeout=180)
+                except Exception:traceback.print_exc()
     status(stage,names)
 if __name__=='__main__':generate(sys.argv[1] if len(sys.argv)>1 else 'progress')

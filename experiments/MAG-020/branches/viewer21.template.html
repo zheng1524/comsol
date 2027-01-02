@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K1｜形变与质心运动</title>
+<style>
+:root{color-scheme:light;--ink:#112f47;--note:#536b80;--teal:#007b70;--line:#d6e1e9;--grid:#eef4f7}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.5 "Microsoft Yahei",system-ui,sans-serif;background:#f3f7f9;font-variant-numeric:tabular-nums}
+main{max-width:1760px;margin:auto;padding:16px clamp(12px,2.4vw,46px) 28px}
+header,.row,nav,.controls,.series,.tabs,.plots h3,.numbers,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.plots h3,footer{justify-content:space-between}
+header{padding-bottom:13px}h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,2vw,32px);letter-spacing:.02em} h1 b{font-size:.61em;margin-right:16px;color:var(--teal);letter-spacing:.04em}
+h2{font-size:18px}h3{font-size:15px}p,small,footer{font-size:13px;color:var(--note)}
+button,select{font:inherit;font-size:14px;font-weight:600;border-radius:6px;border:1px solid var(--line);padding:7px 12px;color:var(--ink);background:white;cursor:pointer}
+button:hover,select:hover{background:var(--grid)}button:focus-visible,input:focus-visible{outline:3px solid #81c9ff}
+.tabs{background:#e5edf2;padding:3px;gap:2px;border-radius:8px}
+.tabs button{background:transparent;color:var(--note);border:none;padding:6px 12px}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #193d5919;color:var(--teal)}
+.box{background:white;border:1px solid var(--line);border-radius:12px}
+.controls{gap:8px;padding:11px 15px;margin:0 0 12px}
+#play{background:var(--teal);color:white;border-color:var(--teal);min-width:74px}
+#scrub{flex:1;min-width:150px;accent-color:var(--teal);cursor:pointer}
+#clock{font-weight:700;min-width:146px;text-align:right}
+.compare{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:stretch}
+.movie{display:grid;place-items:center;min-width:0;overflow:hidden;padding:3px}
+video{width:100%;display:block;aspect-ratio:1.2;object-fit:contain;background:white}
+.plots{display:flex;flex-flow:column;min-width:0;padding:15px 18px;gap:8px}
+.series{gap:8px;justify-content:space-between}
+.series button{display:flex;gap:6px;align-items:center;border:none;padding:2px;background:white;text-decoration-thickness:2px}
+.series button[aria-pressed=false]{text-decoration:line-through;opacity:.44}
+.series i{width:10px;height:10px;border-radius:50%;background:currentColor}
+.charts{display:flex;flex:1;flex-flow:column;gap:6px}.chart{flex:1;display:flex;flex-flow:column;min-height:120px;gap:4px}
+.canvasbox{flex:1;position:relative;min-height:94px}
+canvas{position:absolute;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.numbers{flex-wrap:nowrap;gap:10px;font-size:13px}
+.numbers span{min-width:46px;text-align:right}
+.details{margin-top:12px;padding:13px 18px 16px}
+#table{overflow-x:auto}table{width:100%;min-width:530px;margin-top:6px;border-collapse:collapse;text-align:right}
+td,th{padding:6px 12px;border-bottom:1px solid var(--grid)}
+th{font-size:14px}td:first-child,th:first-child{text-align:left}
+th button{font-size:13px;border:0;padding:4px 8px;color:var(--note)}
+td.hot,th.hot,th.hot button{background:#e3f5f0;color:#006a61;font-weight:700}
+footer{padding:12px 1px 0}#error{color:#ab3300;padding:8px}
+@media(max-width:1040px){.compare{grid-template-columns:1fr}.plots{min-height:610px}.controls{position:sticky;top:0;z-index:2}.numbers{gap:4px}.controls #scrub{order:5;flex-basis:100%}#clock{margin-left:auto}.tabs button{font-size:13px;padding:6px}.series button{font-size:12px}.plots{padding:12px}.plots h3{gap:4px}.chart{min-height:150px}}
+@media(max-width:560px){.controls{padding:8px;gap:4px}#clock{min-width:0;font-size:11px}#play{min-width:50px}button,select{padding:6px;font-size:12px}.series{gap:3px}.numbers{width:100%;justify-content:space-between}.series button{font-size:12px}.series i{width:7px;height:7px}.tabs{gap:0}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1><b>MAG–020</b>K1 形变与质心运动</h1><p id="setup"></p></div><nav class="tabs" id="level" aria-label="精度"></nav></header>
+<div class="controls box">
+<button id="play">播放</button><button id="back" aria-label="前一帧">−5 ms</button><button id="next" aria-label="后一帧">+5 ms</button>
+<input id="scrub" aria-label="起转后毫秒" type="range" min="0" value="0" step="5">
+<div id="clock"></div>
+<select id="speed" aria-label="播放速度"><option value="1">慢放 10 倍</option><option value=".5">慢放 20 倍</option><option value="2">慢放 5 倍</option></select>
+</div>
+<section class="compare">
+<div class="box movie"><video muted playsinline preload="auto" id="film" aria-label="K1 与 A、B、C 的真实节点同步回放"></video><p id="error" hidden>请保留与本页同目录的 animation 文件夹，或使用离线版。</p></div>
+<div class="box plots">
+<div class="row"><h2>质心位移 · mm</h2><nav class="tabs" id="mode" aria-label="分解方式"></nav></div>
+<div class="series" id="series"></div>
+<div class="charts" id="charts"></div>
+<p id="hint"></p></div>
+</section>
+<section class="box details">
+<div class="row"><h2 id="table-title">每圈净位移 · mm</h2><div class="tabs" id="channels" aria-label="分量"></div></div>
+<div id="table"></div>
+</section>
+<footer><span>点图例可隐藏曲线。拖动时间轴或点曲线定位到同一帧。点表头可跳到该圈末尾。</span>
+<span>COMSOL 仿真 · 轨迹每 1 ms 采样 · 形变帧间隔 5 ms</span></footer>
+</main>
+<script>
+'use strict'
+const runs=__SIMULATIONS__
+const el=id=>document.getElementById(id),film=el('film')
+const colors=['#41586c','#1763cf','#c9501c','#8542a0']
+const names=['K1','A 推进','B 左移','C 稳板']
+const captions=[['X 前进','Y 向左','Z 向上'],['机体前进','机体左移','Z 向上'],['前进差值','左移差值','高度差值']]
+const notes=['以每台机器人起转时的质心为零点。各图纵轴独立，竖线为当前时刻，圆点为每圈终点。','逐毫秒沿机体朝向投影后累积，用于区分横移和转向。Z 仍为世界坐标高度变化。','逐时刻减去 K1 的位移。正值表示更靠前、更偏左或更高，零线表示与初形相同。']
+let run=runs[0],ms=0,mode=0,chan=0,visible=[true,true,true,true],pts=[],ranges=[],lastCycle=-1
+function tabs(id,items,on){
+  el(id).replaceChildren(...items.map((item,i)=>{
+    const b=document.createElement('button')
+    b.textContent=item;b.onclick=()=>on(i);return b
+  }))
+}
+function mark(id,i){Array.from(el(id).children).forEach((e,j)=>e.setAttribute('aria-pressed',i===j))}
+function num(x){return Math.abs(x)<.005?'0.00':(x>0?'+':'−')+Math.abs(x).toFixed(2)}
+function cycle(){return Math.max(1,Math.ceil(ms/120))}
+function prepare(){
+  const m=run.motion
+  pts=[0,1,2].map(c=>m.map(row=>row.map((v,i)=>mode===2?v[c]-m[0][i][c]:v[mode===1&&c<2?c+3:c])))
+  ranges=pts.map(g=>{
+    const z=g.flat(),lo=Math.min(0,...z),hi=Math.max(0,...z),p=Math.max(.002,(hi-lo)*.07)
+    return [lo-p,hi+p]
+  })
+  mark('mode',mode)
+  el('hint').textContent='横轴为起转后时间（ms）。'+notes[mode]
+  el('table-title').textContent=(mode===2?'相对初形的每圈净位移差':'每圈净位移')+' · mm'
+  tabs('channels',captions[mode],v=>{chan=v;table()})
+  table(); refresh()
+}
+function table(){
+  mark('channels',chan)
+  const count=run.duration/120
+  let html='<table><thead><tr><th>构型</th>'
+  for(let i=1;i<=count;i++)html+='<th><button data-ms="'+i*120+'">第 '+i+' 圈</button></th>'
+  html+='<th>累计</th></tr></thead><tbody>'
+  pts[chan].forEach((row,j)=>{
+    html+='<tr><th style="color:'+colors[j]+'">'+names[j]+'</th>'
+    for(let i=1;i<=count;i++)html+='<td>'+num(row[i*120]-row[(i-1)*120])+'</td>'
+    html+='<td><b>'+num(row[run.duration])+'</b></td></tr>'
+  })
+  el('table').innerHTML=html+'</tbody></table>'
+  el('table').querySelectorAll('button').forEach(b=>b.onclick=()=>seek(Number(b.dataset.ms)))
+  lastCycle=-1;highlight()
+}
+function highlight(){
+  if(cycle()===lastCycle)return
+  lastCycle=cycle()
+  el('table').querySelectorAll('tr').forEach(row=>Array.from(row.cells).forEach((c,i)=>c.classList.toggle('hot',i===lastCycle)))
+}
+function graph(k){
+  const c=el('graph'+k),w=c.clientWidth,h=c.clientHeight
+  if(!w||!h)return
+  const dpr=window.devicePixelRatio<2?2:window.devicePixelRatio
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+  const ctx=c.getContext('2d'),[low,high]=ranges[k],x=i=>43+i*(w-62)/run.duration,y=v=>5+(high-v)*(h-26)/(high-low)
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h)
+  ctx.fillStyle='#f5f9fc';ctx.fillRect(43,5,w-62,h-26)
+  function line(x1,y1,x2,y2,col){ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+  ctx.fillStyle='#526b80';ctx.font='12px system-ui';ctx.textAlign='center'
+  for(let i=0;i<=run.duration;i+=120){
+    line(x(i),5,x(i),h-21,'#dce6ed');ctx.fillText(i,x(i),h-5)
+  }
+  ctx.textAlign='right'
+  const span=(high-low)/3.6,p=10**Math.floor(Math.log10(span)),step=[1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*p>=span)*p
+  for(let i=Math.ceil(low/step);i<=Math.floor(high/step);i++){
+    const q=i*step;line(43,y(q),w-19,y(q),i?'#dce6ed':'#95abba')
+    ctx.fillText(Number(q.toFixed(3)).toString(),38,y(q)+4)
+  }
+  line(x(ms),4,x(ms),h-20,'#688495')
+  for(const j of [0,3,1,2]){
+    if(!visible[j])continue
+    const a=pts[k][j]
+    ctx.beginPath();ctx.strokeStyle=colors[j];ctx.lineWidth=1.9;ctx.lineJoin='round'
+    for(let t=0;t<a.length;t++)ctx.lineTo(x(t),y(a[t]))
+    ctx.stroke()
+    for(let t=120;t<a.length;t+=120){ctx.beginPath();ctx.fillStyle=colors[j];ctx.arc(x(t),y(a[t]),2.2,0,Math.PI*2);ctx.fill()}
+    ctx.lineWidth=1.2;ctx.strokeStyle='white';ctx.fillStyle=colors[j];ctx.beginPath();ctx.arc(x(ms),y(a[ms]),4.4,0,Math.PI*2);ctx.fill();ctx.stroke()
+  }
+}
+function refresh(){
+  el('scrub').value=ms
+  el('clock').textContent='第 '+cycle()+' 圈  ·  '+ms+' / '+run.duration+' ms'
+  for(const k of [0,1,2]){
+    el('caption'+k).textContent=captions[mode][k]
+    el('vals'+k).innerHTML=pts[k].map((v,j)=>'<span style="color:'+colors[j]+'">'+(visible[j]?num(v[ms]):'—')+'</span>').join('')
+    graph(k)
+  }
+  highlight()
+}
+function seek(t){
+  film.pause()
+  ms=Math.max(0,Math.min(run.duration,Math.round(t/5)*5))
+  film.currentTime=ms/100+.001
+  refresh()
+}
+function load(i){
+  const was=!film.paused
+  film.pause();run=runs[i];mark('level',i)
+  el('scrub').max=run.duration
+  ms=Math.min(ms,run.duration)
+  el('setup').textContent='COMSOL 6.1  ·  '+run.mesh+'  ·  球心 (50, 0, −79) mm，反转  ·  每周期 120 ms  ·  同一初形与充磁方向'
+  el('error').hidden=true
+  film.onloadedmetadata=()=>{film.currentTime=ms/100+.001;film.playbackRate=Number(el('speed').value);if(was)film.play()}
+  film.src=run.src
+  prepare()
+}
+for(let k=0;k<3;k++){
+  const panel=document.createElement('div')
+  panel.className='chart'
+  panel.innerHTML='<h3><span id="caption'+k+'"></span><span class="numbers" id="vals'+k+'"></span></h3><div class="canvasbox"><canvas id="graph'+k+'"></canvas></div>'
+  el('charts').appendChild(panel)
+  const c=el('graph'+k)
+  const jump=e=>seek((e.clientX-c.getBoundingClientRect().left-43)*run.duration/(c.clientWidth-62))
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);jump(e)}
+  c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))jump(e)}
+}
+tabs('level',runs.map(q=>q.level),load)
+tabs('mode',['世界坐标','机体分量','相对初形'],i=>{mode=i;prepare()})
+tabs('series',names,i=>{
+  visible[i]=!visible[i];el('series').children[i].setAttribute('aria-pressed',visible[i]);refresh()
+})
+Array.from(el('series').children).forEach((b,i)=>{b.style.color=colors[i];b.setAttribute('aria-pressed','true');b.prepend(document.createElement('i'))})
+el('scrub').oninput=e=>seek(Number(e.target.value))
+el('speed').onchange=e=>film.playbackRate=Number(e.target.value)
+el('back').onclick=()=>seek(ms-5)
+el('next').onclick=()=>seek(ms+5)
+el('play').onclick=()=>{if(!film.paused)film.pause();else{if(ms>=run.duration)seek(0);film.play()}}
+film.onclick=el('play').onclick
+film.onpause=()=>el('play').textContent='播放'
+film.onplay=()=>el('play').textContent='暂停'
+film.onended=()=>{ms=run.duration;refresh();el('play').textContent='重播'}
+film.onerror=()=>el('error').hidden=false
+function update(t){
+  if(!film.paused){
+    const frameTime=Math.min(run.duration,Math.floor(t*20+.0001)*5)
+    if(frameTime!==ms){ms=frameTime;refresh()}
+  }
+}
+if('requestVideoFrameCallback' in film){
+  function sync(now,meta){update(meta.mediaTime);film.requestVideoFrameCallback(sync)}
+  film.requestVideoFrameCallback(sync)
+}else{
+  function fallback(){update(film.currentTime);requestAnimationFrame(fallback)}
+  requestAnimationFrame(fallback)
+}
+window.addEventListener('resize',refresh)
+load(0)
+</script>
+</body>
+</html>
