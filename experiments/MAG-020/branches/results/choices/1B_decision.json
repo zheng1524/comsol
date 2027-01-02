@@ -1,0 +1,95 @@
+{
+ "parent": "LC",
+ "selected": "Z1B0m",
+ "accepted": true,
+ "role": "probe",
+ "same_as_primary": false,
+ "candidates": [
+  {
+   "case": "G2p",
+   "role": "primary",
+   "usable": false,
+   "benefit": -0.9020665024527659,
+   "gain": -0.009133066828112213
+  },
+  {
+   "case": "T1BC",
+   "role": "corrected",
+   "usable": false,
+   "benefit": -0.8951213112336536,
+   "gain": -0.002187875608999912
+  },
+  {
+   "case": "G0p",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.9358129914140579,
+   "gain": -0.04287955578940428
+  },
+  {
+   "case": "G0m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.7558920332984932,
+   "gain": 0.13704140232616047
+  },
+  {
+   "case": "G1p",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.7918436546467225,
+   "gain": 0.1010897809779312
+  },
+  {
+   "case": "G1m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.8873919507685006,
+   "gain": 0.005541484856153023
+  },
+  {
+   "case": "G2p",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.9020665024527659,
+   "gain": -0.009133066828112213
+  },
+  {
+   "case": "G2m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.8827298881148776,
+   "gain": 0.010203547509776034
+  },
+  {
+   "case": "G3p",
+   "role": "probe",
+   "usable": true,
+   "benefit": -0.7272372178574709,
+   "gain": 0.1656962177671828
+  },
+  {
+   "case": "G3m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -1.0819148515210077,
+   "gain": -0.1889814158963541
+  },
+  {
+   "case": "Z1B0p",
+   "role": "probe",
+   "usable": false,
+   "benefit": -1.2214549899203502,
+   "gain": -0.3285215542956965
+  },
+  {
+   "case": "Z1B0m",
+   "role": "probe",
+   "usable": true,
+   "benefit": -0.5648648702469898,
+   "gain": 0.3280685653776638
+  }
+ ],
+ "ratio": null,
+ "next_radius": 0.8280000000000001
+}

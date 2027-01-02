@@ -1,0 +1,50 @@
+{
+ "source": "Z1B0m",
+ "accepted": true,
+ "pose": {
+  "Q": [
+   [
+    56.0,
+    5.8,
+    0.0
+   ],
+   [
+    40.0,
+    5.0,
+    0.0
+   ]
+  ],
+  "tilt_deg": [
+   0.0,
+   0.0
+  ],
+  "angles": [
+   44.19795631765649,
+   -152.41499105482006
+  ],
+  "parent": "K1",
+  "symmetric": true
+ },
+ "rig": {
+  "h": 79,
+  "x": 50,
+  "z": 0,
+  "T": 120,
+  "boot": "P",
+  "Br": 1.22,
+  "radius": 25.0,
+  "rotation": "CCW +Z view"
+ },
+ "shape": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  -0.3384
+ ],
+ "hashes": [
+  "a088ee20ebcc0581a1beea533eb8d82804a0a026bb82db7a121548f5e8bf9e09",
+  "b515d45f270ef1b7fe07f1edf8e1ac667df65c7d6a6d8b91402ba0fd4d910ab8",
+  "6650308d191b9536545bfdc48a8e121a85c061800dd9d923c53cb47f010ee78d"
+ ]
+}
