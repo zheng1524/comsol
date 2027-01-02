@@ -1,5 +1,6 @@
 """End-of-round and final animations from verified COMSOL node samples."""
 from read21 import *
+from search21 import choose, BR
 import movies20 as mov
 from movies20 import rep,ren,film,basic
 import shutil
@@ -44,6 +45,15 @@ def draw(key,chosen):
         rows.append((n,title,label,c))
     if key=='firstpair':
         rows=[('LC','初形','K1',film.NOTE),('G0p','正扰动','RMS 35.9 μm',film.TEAL),('G0m','负扰动','RMS 35.8 μm',film.RED)]
+    if key=='shared':
+        # Use the original feasibility checks and objectives on the same 10
+        # probes, without writing any search decision or changing any parent.
+        g=read(DATA/'00_probes.json')
+        assert all(physical(r[k]['input']['name']) for r in g['pairs'] for k in ('plus','minus'))
+        f,l,c=[choose('LC',b,g,[])['selected'] for b in BR]
+        rows=[('LC','初形','K1',film.NOTE),(f,'A  推进','共用试件预选',film.BLUE),
+              (l,'B  左移','共用试件预选',film.RED),
+              (c,'C  稳板','共用试件预选','#8050a2')]
     ids=[r[0] for r in rows]
     if len(rows)<2 or len(set(ids))==1:return
     old=A/(key+'.json')
@@ -58,9 +68,15 @@ def draw(key,chosen):
     if key=='firstpair':
         title='K1    首对联合形态扰动'
         sub='COMSOL 6.1    /    粗网格四圈    /    转向、磁源与充磁相同    /    尚未选为分支'
+    if key=='shared':
+        title='K1    三分支预选对照，正式更新前'
+        sub='COMSOL 粗网格    /    球心 (50, 0, −79) mm，反转    /    按各分支约束与得分筛选'
     film.SCENES[key]=(title,sub,lim,rows)
     film.Plate=basic;film.encode(key)
 if __name__=='__main__':
+    if sys.argv[1:]==['--shared']:
+        draw('shared',{})
+        sys.exit(0)
     if all(solved(n) for n in ['G0p','G0m']):draw('firstpair',{})
     for k in (1,2,3):
         f=DATA/f'round{k}.json'

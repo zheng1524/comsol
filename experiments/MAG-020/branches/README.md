@@ -25,4 +25,10 @@ python -B -u run21.py
 
 [决策](results/choices/)和 [计划](results/plans/)保留首轮基准及后续状态。运行中查看 `../local/branches/state.json` 和 `../local/triple.out`。每组正负试件并行，各 4 核。原网格独占 8 核。若电脑重启，在原工作树和原 Python 环境重跑最后一行，自动利用已有结果。若原生运行中途断电且没有正式返回记录，先检查同名目录和进程。对确实不完整的单个中断案例，保留其原目录备份，再以同一计划复算。不要在旧进程仍在时清除工作目录。
 
-在本目录依次使用 `python -B geometry21.py`、`python -B replay21.py` 和 `python -B report21.py progress` 检查和重建图表。进度报告写到 STATUS.md。若有实际保留的新设计，将提供多视角同步回放及其导出的节点。自动发布只提交本目录生成的结果、图表、动图和状态，不发布求解器缓存。最终远端 SHA 会记录在 `../local/branches/publication.log`。
+在本目录依次使用 `python -B geometry21.py`、`python -B replay21.py --shared`、`python -B replay21.py` 和 `python -B report21.py progress` 检查和重建图表。进度报告写到 STATUS.md。若有实际保留的新设计，将提供多视角同步回放及其导出的节点。自动发布只提交本目录生成的结果、图表、动图和状态，不发布求解器缓存。最终远端 SHA 会记录在 `../local/branches/publication.log`。
+
+## 首批计算复核
+
+三支的[预选动图](animation/shared.gif)使用同一批十个粗网格试件，只按各自的可行条件和得分挑选，候选表中不放入梯度提案。此处只做对照，不写入任何轮次决策。[得分与相对初形变化](results/shared_screen.json)另列全部试件，含摆角降幅较大但推进低于 90% 的 G1p。正式决策另见每轮的 `*_decision.json`。动图从 COMSOL 节点和质心轨迹生成，固定视角、统一比例，X 前进、Y 向左、Z 向上，慢放 10 倍。图中累计量从起转算起，表中后段均值排除头两圈。
+
+2027-01-02 检查发现，首批后处理把本次 G1p 与 MAG-019 的同名参考算例混淆，日志哈希校验拦截了读取。已限制本次后处理的取数范围，按原始求解记录复查日志、支撑力与轨迹哈希，复用十个已完成的求解。未改动求解输入、验收阈值或优化分数。恢复时的标准输出和错误输出位于本地 `../local/resume21.out` 和 `../local/resume21.err`，当前状态以 `../local/branches/state.json` 为准。

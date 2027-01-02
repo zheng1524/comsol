@@ -1,0 +1,128 @@
+{
+ "title": "K1    三分支预选对照，正式更新前",
+ "solver": "COMSOL 6.1",
+ "runs": [
+  {
+   "id": "LC",
+   "description": "初形",
+   "detail": "K1",
+   "source": {
+    "file_sha": "86cf4f80cea86911de4f3542356d39ab5c7e24e79a6872babfb96c910f0b609f",
+    "trace_sha": "690b3a5ee86051dd205a9dcc190cd34643cab87306b161cc6f8842461b45145b",
+    "mesh_sha": "223c42c25a9c1407f7df8e14bde0bcfd94aa8c1e8cd08c322e969b45a6f98e96",
+    "log_sha": "1db24a273cba39262aa74de3d4f8fe501481e168be3624cd742d6a3349f5a6ca",
+    "shape": [
+     "0f05ba187f86fa729ae0f340c98e1e1bc2cdb11a29432c1e5984ebe196f91cb1",
+     "4d285b13a6e63c52004e012bf7162bafe5e4ecde4c955de7a79805d45b3da48a",
+     "e02158bf6b7995b6ef54f6062166297ceaf85abbffe0dcc28519c96d3d4bf5ec"
+    ],
+    "frames": 97,
+    "start": 240,
+    "end": 720
+   }
+  },
+  {
+   "id": "G0p",
+   "description": "A  推进",
+   "detail": "共用试件预选",
+   "source": {
+    "file_sha": "9d969ec3f78c7c5ffae5ce2e469398d507828092c8261a108275994f3f76e0a1",
+    "trace_sha": "acf88037929401b0b57da6a7b1128e2d6c9c0e35326d19ff1e411634a382d8b0",
+    "mesh_sha": "117c0f228ca6903bac0f56a149c03a6a7a1d6ecb75ec6aadb58425cd980f3b73",
+    "log_sha": "62d4cbe16cc3e8b55fc3f565d69c7917b2a094296003b53878ce1ae1e3363f49",
+    "shape": [
+     "c7b0762a312a93dee706f9e79795fd7c97d1b2f71b7900730e6fe78a492a3e48",
+     "549c775a2883eb12395abf4bd7ec4456bcc33ed24fac05e1d63277dbedce9233",
+     "f911a28f40c6aa255c1cf79d8ec251ed4cd46b0ca3d79c5db676fe9b498c6a56"
+    ],
+    "frames": 97,
+    "start": 240,
+    "end": 720
+   }
+  },
+  {
+   "id": "G4m",
+   "description": "B  左移",
+   "detail": "共用试件预选",
+   "source": {
+    "file_sha": "72e8267e8649b0decf74fd7374d17453462aa507e731f70d3c03f6a51e3c1d4d",
+    "trace_sha": "d086a9978165696357ae8f75d6b943d58c43467ce9450d98ce869dc9e3daf882",
+    "mesh_sha": "acbb0c72204535c33ea0d156476ecd6033cd31f80a58b2f7e51460f59c8cf487",
+    "log_sha": "237593801441a0ebe140ba70be6fe274762d2c1ca312d5085c3361f5cb4ddb9d",
+    "shape": [
+     "ba591fc85bb265af7cef5aa8be14a344eae77692497603fbc7981265cf09de49",
+     "25645ab32dbbc386a99c9fec82870043aab9321aa8cbf6ef0c733f9aa49527a8",
+     "158ebd733a337678a9f182d20c110082bcac6777ccd4d2c05cd15f8cffa8d406"
+    ],
+    "frames": 97,
+    "start": 240,
+    "end": 720
+   }
+  },
+  {
+   "id": "G2m",
+   "description": "C  稳板",
+   "detail": "共用试件预选",
+   "source": {
+    "file_sha": "ebb51397749193c336b157fb459a30526c93b1a9a5a947e7e33fc0147a7f6875",
+    "trace_sha": "b1928840fd90ed2ec3d64795579097b7893172f0f5ea44e210e317f507fd204a",
+    "mesh_sha": "eecc01c655f35f59eaca3690429c3fa8cad6f4dd769b14362e0ac93e35462bce",
+    "log_sha": "5a67a4e2d549329d8b8146bb652934af4f3a558641325cf4c56248c8d0b5526b",
+    "shape": [
+     "244e3bb55d48e9b042baf37df4fd3ae7fc97c27a89ac8107f4aa35c9ca896bb1",
+     "0ef74614f5c05a9d663efc4ff8803395c803f8e269f212f0b0459185e9aab397",
+     "6927fa889b4a815dd60c83f3baf0d6046e0e4b22f8184e1b91fcaf2a85742c81"
+    ],
+    "frames": 97,
+    "start": 240,
+    "end": 720
+   }
+  }
+ ],
+ "field_period_ms": 120,
+ "cycles": 4,
+ "raw_start_ms": 240,
+ "relative_to": "start of drive after two preload periods",
+ "world_axes": [
+  "X",
+  "-Z",
+  "Y"
+ ],
+ "XY_XZ_limits_mm": [
+  [
+   15,
+   130,
+   -22,
+   22
+  ],
+  [
+   15,
+   130,
+   -4,
+   40
+  ]
+ ],
+ "px_per_mm": 6.086956521739131,
+ "playback_slowdown": 10,
+ "trajectory_stride_ms": 1,
+ "mp4": {
+  "frames": 97,
+  "fps": 20,
+  "dt_ms": 5,
+  "size": [
+   1760,
+   1462
+  ],
+  "sha": "879dc5777da0a2517ab7a925ea427ddff63495026ea108aff79899519ff69245"
+ },
+ "gif": {
+  "frames": 49,
+  "dt_ms": 10,
+  "last_hold_ms": 1600,
+  "size": [
+   1144,
+   950
+  ],
+  "sha": "dba607dfc54120dec9125f4976cda75436f14e5b11ae3e00ff7631427707961d"
+ }
+}

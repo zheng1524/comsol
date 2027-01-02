@@ -21,6 +21,41 @@ def values(n):
 def headline():
     return ['|工况|机体前|机体左|世界 X|世界 Y|板面摆角 °|偏航 °|力峰值|近零 ms|',
             '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+def forward_floor(n):
+    a=summary(n)['late']
+    return min(a['forward'],a['world_x'])
+def comparison(n,base):
+    a=summary(n)['late'];s=summary(base)['late']
+    return dict(case=n,baseline=base,pct_progress=100*forward_floor(n)/forward_floor(base),
+                pct_body_forward=100*(a['forward']/s['forward']-1),
+                body_angle=math.degrees(math.atan2(a['left'],a['forward'])),
+                world_angle=math.degrees(math.atan2(a['world_y'],a['world_x'])),
+                pct_jitter=100*(a['jitter']/s['jitter']-1),
+                X=summary(n)['full']['X'],jitter=a['jitter'],tilt=a['tilt'])
+def preview():
+    # A diagnostic on a frozen common pool. No writes to choices or parents.
+    g=read(DATA/'00_probes.json')
+    if len(g['pairs'])!=D or not all(physical(r['name']) for r in items(g)):return []
+    decisions={b:choose('LC',b,g,[]) for b in BR}
+    picked={b:r['selected'] for b,r in decisions.items()}
+    rows=[comparison(n,'LC') for n in ['LC']+[r['name'] for r in items(g)]]
+    put(B/'shared_screen.json',dict(stage='pre_update',round_decision=False,
+        scores=decisions,comparisons=rows))
+    a,b,c=[comparison(picked[k],'LC') for k in BR]
+    raw=min(rows[1:],key=lambda x:x['jitter'])
+    lines=['','### 共用试件预选 · 正式更新前','',
+           '只在同一批十个正负试件中按各分支原有约束和得分预选。不计作第一轮接受或独立验证。位置与速度均源于 COMSOL。','',
+           *headline(),'|初形 LC|'+values('LC')]
+    for branch,n in picked.items():lines.append(f'|{branch} {n}|'+values(n))
+    lines+=['',f"- A 的后两圈机体推进变化 {a['pct_body_forward']:+.2f}%，四圈累计 X 变化 {a['X']-rows[0]['X']:+.3f} mm。",
+        f"- B 的后两圈机体与世界运动方向分别为 {b['body_angle']:+.2f}° 和 {b['world_angle']:+.2f}°。0° 向前，+90° 向左。",
+        f"- C 保留 {c['pct_progress']:.2f}% 推进，板面摆角变化 {c['pct_jitter']:+.2f}%。仅按摆角选择的 {raw['case']} 保留 {raw['pct_progress']:.2f}% 推进，摆角变化 {raw['pct_jitter']:+.2f}%。",'',
+        '[预选依据与全部得分](results/shared_screen.json)']
+    meta=HERE/'animation/shared.json'
+    if meta.exists() and [r['id'] for r in read(meta)['runs']]==['LC',*picked.values()]:
+        lines+=['','![初形与三支预选试件，四圈同步回放](animation/shared.gif)','',
+                '[同步回放 MP4](animation/shared.mp4) · [节点来源和哈希](animation/shared.json)']
+    return lines
 def endpoint(n,b):
     if not solved(n):return '未解出完整轨迹'
     f=summary(n)['full'];w=summary(n)['late'];ref=summary('HC')['late']
@@ -28,8 +63,9 @@ def endpoint(n,b):
     status='通过本轮改善检查' if admissible(n,'HC',b) and benefit(n,b)>benefit('HC',b) else '未通过本轮改善检查'
     if n=='HC':status='没有接受新候选，留在初形'
     elif not physical(n):status='有物理或姿态告警，不作有效改善'
+    v=comparison(n,'HC')
     if b=='A':
-        return f"{status}。机体前进变化 {w['forward']-ref['forward']:+.3f} mm/圈，机体左移 {w['left']:+.3f} mm/圈。"
+        return f"{status}。机体前进变化 {w['forward']-ref['forward']:+.3f} mm/圈（{v['pct_body_forward']:+.2f}%），六圈累计 X 为 {f['X']:.3f} mm，机体左移 {w['left']:+.3f} mm/圈。"
     if b=='B':
         angle=math.degrees(math.atan2(w['left'],w['forward']))
         world=math.degrees(math.atan2(w['world_y'],w['world_x']))
@@ -39,7 +75,7 @@ def endpoint(n,b):
               f['heading']<=12 and abs(f['yaw'])<=10 and abs(world-angle)<12 and physical(n))
         label='满足本轮横行定义' if true else '未达到稳定横行'
         return f"{status}。机体运动方向 {angle:+.2f}°，世界方向 {world:+.2f}°，{label}。"
-    return f"{status}。后段前进保留 {100*ratio:.1f}%，板面摆角变化 {w['jitter']-ref['jitter']:+.3f}°。"
+    return f"{status}。后段前进保留 {100*ratio:.2f}%，板面摆角变化 {w['jitter']-ref['jitter']:+.3f}°（{v['pct_jitter']:+.2f}%），均方根倾角由 {ref['tilt']:.3f}° 变为 {w['tilt']:.3f}°。"
 def status(stage,names):
     valid=[n for n in names if n not in REF and solved(n)]
     outstanding=[p.stem for p in sorted(PLAN.glob('*.json')) if not (MET/p.name).exists()]
@@ -51,6 +87,12 @@ def status(stage,names):
     out+=['','[实验定义](README.md) · [逐圈记录](results/motion.csv) · [原生输入](results/native/) · [选择记录](results/choices/) · [初形参数](../results/design/K1.json)','',
          '运动和板面摆角取第 3 圈至末圈。位移单位为 mm/圈。偏航为全程净变化。力峰值为支撑力除以自重，近零为最长连续近零支撑。粗网格四圈和原网格六圈使用各自初形为基线。','',*headline()]
     for n in REF:out.append(f'|{n}|'+values(n))
+    hc=summary('HC')
+    out+=['',f"初形 HC 六圈累计 X 为 {hc['full']['X']:.3f} mm。第 3–6 圈推进的 90% 为 {0.90*forward_floor('HC'):.3f} mm/圈，板面摆角为 {hc['late']['jitter']:.3f}°。"]
+    if 'impact' in get('HC')['fail']:
+        out+=['',f"HC 峰值支撑力为自重的 {hc['full']['peak']:.3f} 倍，超过 9 倍筛查值。保留该基线作同网格对照，单独标记接触冲击告警。"]
+    out+=['','[初形原网格六圈动图](../animation/selected.gif)']
+    out+=preview()
     if all(solved(n) for n in ['G0p','G0m']):
         group=read(DATA/'00_probes.json');group['pairs']=group['pairs'][:1]
         fit=model(group)
@@ -90,6 +132,14 @@ def status(stage,names):
                     x['actual_'+key]=response(name)[i]-response(parent)[i] if solved(name) else ''
                 proposals.append(x)
         out+=['','仅主梯度和实测扰动入选时单列，不能记作修正梯度成功。']
+        for b,n in read(marker)['parents'].items():
+            v=comparison(n,'LC')
+            prev=read(DATA/f'{j}{b}_decision.json')['parent']
+            w=comparison(n,prev)
+            if b=='A':msg=f"机体推进比上轮变化 {w['pct_body_forward']:+.2f}%，相对初形 {v['pct_body_forward']:+.2f}%，四圈累计 X 为 {v['X']:.3f} mm。"
+            elif b=='B':msg=f"机体左移比上轮变化 {summary(n)['late']['left']-summary(prev)['late']['left']:+.3f} mm/圈，机体方向 {v['body_angle']:+.2f}°，世界方向 {v['world_angle']:+.2f}°。"
+            else:msg=f"保留初形推进的 {v['pct_progress']:.2f}%，板面摆角比上轮变化 {w['pct_jitter']:+.2f}%，相对初形 {v['pct_jitter']:+.2f}%。"
+            out.append(f"\n- {b}　{msg}")
         for row in [v for v in proposals if v['round']==j]:
             idx={'A':'F','B':'L','C':'jitter'}[row['branch']]
             pred,act=row['pred_'+idx],row['actual_'+idx]
