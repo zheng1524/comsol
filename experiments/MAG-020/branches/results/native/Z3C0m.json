@@ -1,0 +1,107 @@
+{
+ "spec": {
+  "name": "Z3C0m",
+  "root": "K1",
+  "pose": {
+   "Q": [
+    [
+     56.0,
+     5.8,
+     0.0
+    ],
+    [
+     40.0,
+     5.0,
+     0.0
+    ]
+   ],
+   "tilt_deg": [
+    0.0,
+    0.0
+   ],
+   "angles": [
+    44.19795631765649,
+    -152.41499105482006
+   ],
+   "parent": "K1",
+   "symmetric": true
+  },
+  "rig": {
+   "h": 79,
+   "x": 50,
+   "z": 0,
+   "T": 120,
+   "boot": "P",
+   "Br": 1.22,
+   "radius": 25.0,
+   "rotation": "CCW +Z view"
+  },
+  "hashes": [
+   "9b2d4810ff65f84ae9f1bfbbcf0799854ad9fc42d1fb9add840fe28c5ebc0a1c",
+   "42fc732ccc7c7a10f2f1e9c763dec4cdccabcdb345f4f60aadd622f22bfb116d",
+   "5c36ecf989ccaa35c415888ab7a4b4a02e644bcdc773207f456c857c9434f02a"
+  ],
+  "level": "L",
+  "driven": 4,
+  "cores": 4,
+  "step_ms": 1,
+  "readout_ms": 1,
+  "solver": "hnlin",
+  "end_ms": 720
+ },
+ "meta": {
+  "grid": [
+   16,
+   6,
+   5
+  ],
+  "tb": "c6bb228767d20f2ecedf79525cd8f13863d2a6f1e5caea3b39831f428c69f478",
+  "mass_mg": 17682.800000007486,
+  "volume": [
+   10399.999999990818,
+   1399.9999999991137,
+   1400.0000000100285,
+   196.34954084941543,
+   936.0000000000094
+  ],
+  "cells": 346,
+  "vertices": 538,
+  "gap": 1.5094229346116812,
+  "cm": [
+   50.03678918779312,
+   7.573097150069065,
+   6.214804350186704e-06
+  ],
+  "omitted": 1.0407743917192691e-05,
+  "inertia_error": 0.003755084471262627,
+  "lattice": "36cdc14f4a71804c194a6b15dbef9a818ceccb5b14364a5f69dd9224f45161a2"
+ },
+ "mesh_sha": "3577e99d2b7557e2eee5eb8ef32ceb0ec97e50e7afaedf5388ef03845a851e5b",
+ "java_sha": "a936af90d8bbcc09e345cf48795c437c20a01d5dc97e28a52d0c95d5333e62c3",
+ "geometry": {
+  "total": {
+   "by_surface_um": [
+    85.50120330087198,
+    48.78970492805894,
+    53.86548460798345
+   ],
+   "rms_um": 64.78781136632878,
+   "peak_um": 252.12720373739427
+  },
+  "step": {
+   "by_surface_um": [
+    85.50120330087198,
+    48.78970492805894,
+    53.86548460798345
+   ],
+   "rms_um": 64.78781136632878,
+   "peak_um": 252.12720373739427
+  },
+  "gap": 1.5094229346116812,
+  "hashes": [
+   "9b2d4810ff65f84ae9f1bfbbcf0799854ad9fc42d1fb9add840fe28c5ebc0a1c",
+   "42fc732ccc7c7a10f2f1e9c763dec4cdccabcdb345f4f60aadd622f22bfb116d",
+   "5c36ecf989ccaa35c415888ab7a4b4a02e644bcdc773207f456c857c9434f02a"
+  ]
+ }
+}

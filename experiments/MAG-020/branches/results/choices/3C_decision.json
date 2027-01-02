@@ -1,0 +1,53 @@
+{
+ "parent": "G2C1m",
+ "selected": "G2C1m",
+ "accepted": false,
+ "role": "hold",
+ "same_as_primary": false,
+ "candidates": [
+  {
+   "case": "Z3C0m",
+   "role": "primary",
+   "usable": false,
+   "benefit": -2.291433449793396,
+   "gain": 0.014135104845479862
+  },
+  {
+   "case": "T3CC",
+   "role": "corrected",
+   "usable": false,
+   "benefit": -2.316243792140466,
+   "gain": -0.010675237501590384
+  },
+  {
+   "case": "G3C0p",
+   "role": "probe",
+   "usable": false,
+   "benefit": -2.318367213929807,
+   "gain": -0.012798659290931269
+  },
+  {
+   "case": "G3C0m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -2.223752358207105,
+   "gain": 0.08181619643177074
+  },
+  {
+   "case": "Z3C0p",
+   "role": "probe",
+   "usable": false,
+   "benefit": -2.3280824445811117,
+   "gain": -0.02251388994223591
+  },
+  {
+   "case": "Z3C0m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -2.291433449793396,
+   "gain": 0.014135104845479862
+  }
+ ],
+ "ratio": null,
+ "next_radius": 0.4418208
+}

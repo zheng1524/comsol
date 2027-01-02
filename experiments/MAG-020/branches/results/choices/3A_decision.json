@@ -1,0 +1,39 @@
+{
+ "parent": "Z2A0p",
+ "selected": "Z3A0p",
+ "accepted": true,
+ "role": "probe",
+ "same_as_primary": false,
+ "candidates": [
+  {
+   "case": "G3A0p",
+   "role": "probe",
+   "usable": false,
+   "benefit": 5.1226863124249995,
+   "gain": -0.08368290693999825
+  },
+  {
+   "case": "G3A0m",
+   "role": "probe",
+   "usable": false,
+   "benefit": 5.016182544074998,
+   "gain": -0.19018667528999966
+  },
+  {
+   "case": "Z3A0p",
+   "role": "probe",
+   "usable": true,
+   "benefit": 5.216789784609999,
+   "gain": 0.010420565245000901
+  },
+  {
+   "case": "Z3A0m",
+   "role": "probe",
+   "usable": false,
+   "benefit": 5.103236293609998,
+   "gain": -0.10313292575499933
+  }
+ ],
+ "ratio": null,
+ "next_radius": 0.7008192000000001
+}

@@ -1,0 +1,53 @@
+{
+ "parent": "G2B1m",
+ "selected": "Z3B0p",
+ "accepted": true,
+ "role": "corrected",
+ "same_as_primary": true,
+ "candidates": [
+  {
+   "case": "Z3B0p",
+   "role": "primary",
+   "usable": true,
+   "benefit": -0.1323626456560004,
+   "gain": 0.41378910318118933
+  },
+  {
+   "case": "Z3B0p",
+   "role": "corrected",
+   "usable": true,
+   "benefit": -0.1323626456560004,
+   "gain": 0.41378910318118933
+  },
+  {
+   "case": "G3B1p",
+   "role": "probe",
+   "usable": true,
+   "benefit": -0.12445414687770007,
+   "gain": 0.4216976019594897
+  },
+  {
+   "case": "G3B1m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.9112945963555059,
+   "gain": -0.36514284751831616
+  },
+  {
+   "case": "Z3B0p",
+   "role": "probe",
+   "usable": true,
+   "benefit": -0.1323626456560004,
+   "gain": 0.41378910318118933
+  },
+  {
+   "case": "Z3B0m",
+   "role": "probe",
+   "usable": false,
+   "benefit": -0.8939749343644919,
+   "gain": -0.3478231855273022
+  }
+ ],
+ "ratio": 1.0365952901745528,
+ "next_radius": 1.19232
+}
