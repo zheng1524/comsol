@@ -201,6 +201,86 @@
    "edfb10a60dd2e40e0e0602c2b54f3447eef14fd586c9093180753ac1c74d00c2"
   ]
  },
+ "G3A0m": {
+  "sha": "be3d0d26724fe37bd7c0554e65dd51f0904719d59cac798e59b4dceed5613e3f",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "f05ae3f8d722674447fcc655baf9cd1320f0bdd72da261d0ace8074b4642adf0",
+   "21177da57372e359b38841315955dc3eb107f2087eadfa7d33317c47aa950f1a",
+   "80c60233160271790e56f2dd348098066b2798c5bc4859a4a9659f79e168c960"
+  ]
+ },
+ "G3A0p": {
+  "sha": "dcb6fd9ec06d12571610d65df9fbc874fac86e926dd44dd1a52fd4fada7fddb9",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "d65211b8e742eddb85231b5d30cdbe02d962552e39372a1d261386c9ce9d226f",
+   "1bd0039f6efd36f4bceb62e70427d87cf35eec9a37ba56c2246b37e46fd51b1f",
+   "d4fdf8e088e0de0e06c0db94d65c69eac33bfc19ac748dc24f4321a259b39511"
+  ]
+ },
+ "G3A1m": {
+  "sha": "edf32060a4ec21662902c84510bbb31af074eeeea0586140210b256b3db38285",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "501298cf0281a6b7981d2503e15ccd02ba2e1aaacad6148a1308ad9a7890ef9d",
+   "310b6f8d24de1f336c2f7d5a44a28c5981965cc30e4b499db15a6512e79951a6",
+   "5607302c932e20357951cb355c840e80836b027bbafade0f27452efb93ae12d4"
+  ]
+ },
+ "G3A1p": {
+  "sha": "5eaae16f2f800f40e8471b045a18fd06e8f02b4db86812212e41f97e78f01b63",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "d1aca81218995cb5b551579fdd6c6cc39dd60a1954c71d83aa669d9ab79c0766",
+   "e88543692255b026ec9d3e0d74fc7cb7e568fa40d437c336a6d7a7c22c966717",
+   "d1372d7eeab4ee943afff6ebff8237198b515340e6486ce7b9099b28933e17db"
+  ]
+ },
+ "G3B0m": {
+  "sha": "e354d35e79de8e2bfeb859111876e63b96cc69fbcd127e0c70dd2475540e93cc",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "c08f2d2f49d5af3cc4537fe4311ca56f3e751f2b19312781ae714efdabb6dec1",
+   "e9e19c5e3a57c945299dae3b9de65e2b372bb5b2ff0b411eb42c75fdbd436d2b",
+   "8c12d63fae01d8108a21d3ee661f5c9f4923ad3f3f1f76c22f228871e7936d02"
+  ]
+ },
+ "G3B0p": {
+  "sha": "e439c9bf98226b909be9b56ed28603cda0ab2cf7a76911493466fa11e1ec8525",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "49af11515b04f03afde965f33c315ad81d2906744fe9fd1b3825ab45c6e0ab0f",
+   "7c086f1e049fe7dce935d967e23ac2f3a4a1555a2f8deeceb7ddf47f17148837",
+   "5bc5a3feaf866379fe6d7ee0e867e826c76e1b43a41f3bf96f985036b1aa774c"
+  ]
+ },
+ "G3B1m": {
+  "sha": "a4b6dc66e8ec3c486479e444e7fb43d5b33e694d6c36fcd9a8078df884f37fec",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "656adef3cad596b1eef54c4774dfef5edb93605431fec2712701887c68894fc7",
+   "fd7a2fa27bc7676daa2f4d45bd68ae462828e15e52628423227a62bf139e227c",
+   "b72292558baa0e4acf93ed03156eb9b4cac8755c206d7e844dc4f41f070238a1"
+  ]
+ },
+ "G3B1p": {
+  "sha": "3406e12db49e728683488254a7ab3981f4ec24c60ad5dca75adb65e29f5faf33",
+  "physical": true,
+  "fail": [],
+  "hashes": [
+   "1a27fbd872eb8f00616adf9a69f3fb93778db9a61c0936bddd5d6885f56f1560",
+   "d72a72e24dad2bccc8b0c0032067a7820f05b5235b1419633e923c5b2559651a",
+   "c7a15c264024f964b4c4f97f3878b756ab01b0930a7fee9614a0a5155c64e9c8"
+  ]
+ },
  "G3m": {
   "sha": "b4b6969e0c6205fce0b3301eac6600cf1004c4c1d21777ed67ea18c56d78013f",
   "physical": true,
